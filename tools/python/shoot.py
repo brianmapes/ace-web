@@ -20,6 +20,7 @@ def main():
     p.add_argument("--js", action="append", default=[], help="JS to evaluate after load (repeatable)")
     p.add_argument("--after", type=float, default=2, help="seconds to wait after each --js")
     p.add_argument("--size", default="1400x900")
+    p.add_argument("--downloads", help="folder where page downloads (e.g. Save figure) are written")
     p.add_argument("--drag", action="append", default=[], help="mouse drag x0,y0,x1,y1[,shift] (repeatable)")
     a = p.parse_args()
     exe = next((b for b in BROWSERS if os.path.exists(b)), None)
@@ -65,6 +66,8 @@ def main():
                     print(f"[{e['level']}] {e['text']} {e.get('url', '')}")
 
         send("Runtime.enable"); send("Log.enable"); send("Page.enable")
+        if a.downloads:
+            send("Browser.setDownloadBehavior", behavior="allow", downloadPath=os.path.abspath(a.downloads))
         send("Emulation.setDeviceMetricsOverride", width=int(w), height=int(h), deviceScaleFactor=1, mobile=False)
         send("Page.navigate", url=a.url)
 

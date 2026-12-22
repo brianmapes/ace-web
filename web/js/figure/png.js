@@ -1,4 +1,4 @@
-// PNG metadata: write tEXt chunks (the ACE link and session) and a pHYs chunk
+// PNG metadata: write iTXt (UTF-8) text chunks (the ACE link and session) and a pHYs chunk
 // (the print resolution), and read the session back from a dropped figure.
 
 const CRC = (() => {
@@ -11,9 +11,6 @@ function crc32(bytes) {
   for (const b of bytes) c = CRC[(c ^ b) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
-// ASCII only (tEXt is Latin-1): escape anything else the JSON way
-const ascii = (s) => s.replace(/[^\x20-\x7e\n]/g, (ch) => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'));
-
 function chunk(type, data) {
   const out = new Uint8Array(12 + data.length), dv = new DataView(out.buffer);
   dv.setUint32(0, data.length);
@@ -22,10 +19,13 @@ function chunk(type, data) {
   dv.setUint32(8 + data.length, crc32(out.subarray(4, 8 + data.length)));
   return out;
 }
+// iTXt: UTF-8 text, uncompressed, no language tag
 function textChunk(key, value) {
-  const s = `${key}\0${ascii(value)}`, b = new Uint8Array(s.length);
-  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
-  return chunk('tEXt', b);
+  const k = new TextEncoder().encode(key), v = new TextEncoder().encode(value);
+  const d = new Uint8Array(k.length + 5 + v.length);
+  d.set(k, 0);                                  // keyword, then \0, compression flag 0, method 0, '' \0, '' \0
+  d.set(v, k.length + 5);
+  return chunk('iTXt', d);
 }
 
 // Insert chunks after IHDR. texts: {key: value}; dpi: number
@@ -43,17 +43,21 @@ export async function pngWithMetadata(blob, texts, dpi) {
   return new Blob(parts, { type: 'image/png' });
 }
 
-// Read all tEXt chunks of a PNG -> {key: value}
+// Read all text chunks (tEXt, iTXt uncompressed) of a PNG -> {key: value}
 export function readPngText(buf) {
   const b = new Uint8Array(buf), dv = new DataView(b.buffer, b.byteOffset, b.byteLength), out = {};
   if (b[1] !== 0x50 || b[2] !== 0x4e || b[3] !== 0x47) return out;
   for (let p = 8; p + 8 <= b.length;) {
     const len = dv.getUint32(p), type = String.fromCharCode(...b.subarray(p + 4, p + 8));
+    const data = b.subarray(p + 8, p + 8 + len), z = data.indexOf(0);
     if (type === 'tEXt') {
-      const data = b.subarray(p + 8, p + 8 + len), z = data.indexOf(0);
       let s = '';
       for (let i = z + 1; i < data.length; i++) s += String.fromCharCode(data[i]);
       out[String.fromCharCode(...data.subarray(0, z))] = s;
+    } else if (type === 'iTXt' && data[z + 1] === 0) {
+      let q = data.indexOf(0, z + 3);              // end of language tag
+      q = data.indexOf(0, q + 1);                  // end of translated keyword
+      out[new TextDecoder().decode(data.subarray(0, z))] = new TextDecoder().decode(data.subarray(q + 1));
     }
     if (type === 'IEND') break;
     p += 12 + len;
