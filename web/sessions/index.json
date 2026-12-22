@@ -1,6 +1,6 @@
 {
  "format": "ace-session-index/1",
- "generated": "2026-12-22T06:23:00Z",
+ "generated": "2026-12-22T20:06:02Z",
  "folders": [
   "Start here",
   "IDL sessions (2006)",
@@ -428,50 +428,6 @@
    }
   },
   {
-   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/a_florida_mexico_gauge_HFanomalies.ace.json",
-   "id": "66771ebb-9ba4-54c6-8eb1-9ea49e8a7267",
-   "title": "florida mexico gauge HFanomalies",
-   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
-   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/a_florida_mexico_gauge_HFanomalies.ACE.sav` (saved Sat Aug  5 23:15:32 2006).\n\nNeeds dataset precip.0.nam, which is not in the store yet.\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
-   "created": "2006-08-05T23:15:32",
-   "modified": "2026-12-22T03:19:42Z",
-   "state": {
-    "ds": "precip.0.nam",
-    "int": [
-     216,
-     54
-    ],
-    "box": [
-     11.0,
-     29.0,
-     258.0,
-     280.0
-    ],
-    "mapzoom": [
-     10.5,
-     53.5,
-     229.5,
-     295.5
-    ],
-    "lonc": 180,
-    "disp": "anom",
-    "kind": "fall",
-    "band": [
-     25,
-     140
-    ],
-    "sig": 0.99,
-    "nharm": 2
-   },
-   "source": {
-    "name": "a_florida_mexico_gauge_HFanomalies",
-    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/a_florida_mexico_gauge_HFanomalies.ACE.sav",
-    "idl_dataset": "precip.0.nam",
-    "converted_by": "aceprep sessions import-idl"
-   },
-   "order": 0
-  },
-  {
    "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/b_florida_mexico_CMAP_HFanomalies.ace.json",
    "id": "eb3e0bfc-93de-546f-b7d8-26f23ab57746",
    "title": "florida mexico CMAP HFanomalies",
@@ -594,50 +550,6 @@
     "name": "d_Atlantic_SLP_GulfMex_animate",
     "idl_file": "Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_animate.ACE.sav",
     "idl_dataset": "slp.0.NCEP",
-    "converted_by": "aceprep sessions import-idl"
-   },
-   "order": 3
-  },
-  {
-   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/d_Atlantic_SLP_GulfMex_GFDLmodel.ace.json",
-   "id": "5be6f908-b75c-531d-8d35-0855e5c0f78c",
-   "title": "Atlantic SLP GulfMex GFDLmodel",
-   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
-   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_GFDLmodel.ACE.sav` (saved Sat Aug  5 23:28:24 2006).\n\nNeeds dataset slp.0.GFDL, which is not in the store yet.\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
-   "created": "2006-08-05T23:28:24",
-   "modified": "2026-12-22T03:19:42Z",
-   "state": {
-    "ds": "slp.0.GFDL",
-    "int": [
-     207,
-     52
-    ],
-    "box": [
-     19.8674,
-     27.6326,
-     268.125,
-     284.375
-    ],
-    "mapzoom": [
-     1.25,
-     58.75,
-     -123.75,
-     3.75
-    ],
-    "lonc": 0,
-    "disp": "mean",
-    "kind": "fall",
-    "band": [
-     25,
-     140
-    ],
-    "sig": 0.99,
-    "nharm": 2
-   },
-   "source": {
-    "name": "d_Atlantic_SLP_GulfMex_GFDLmodel",
-    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_GFDLmodel.ACE.sav",
-    "idl_dataset": "slp.0.GFDL",
     "converted_by": "aceprep sessions import-idl"
    },
    "order": 3
@@ -1277,49 +1189,6 @@
    }
   },
   {
-   "path": "idl-sessions-2006/miscellaneous/EPAC_jet_split_spring_ts_animate_it.ace.json",
-   "id": "e960fa46-3663-51f3-934a-fafce106c0a1",
-   "title": "EPAC jet split spring ts animate it",
-   "folder": "IDL sessions (2006)/Miscellaneous",
-   "notes": "Converted from the IDL ACE session file `Miscellaneous/EPAC_jet_split_spring_ts_animate_it.ACE.sav` (saved Wed Aug  2 17:23:38 2006).\n\nNeeds dataset uwnd.150.NCEP, which is not in the store yet.\n\nThis view was meant to be animated through the season (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.97.",
-   "created": "2006-08-02T17:23:38",
-   "modified": "2026-12-22T03:19:42Z",
-   "state": {
-    "ds": "uwnd.150.NCEP",
-    "int": [
-     128,
-     65
-    ],
-    "box": [
-     22.5,
-     22.5,
-     200.0,
-     200.0
-    ],
-    "mapzoom": [
-     -1.25,
-     61.25,
-     153.75,
-     266.25
-    ],
-    "lonc": 180,
-    "disp": "mean",
-    "kind": "fall",
-    "band": [
-     25,
-     140
-    ],
-    "sig": 0.97,
-    "nharm": 2
-   },
-   "source": {
-    "name": "EPAC_jet_split_spring_ts_animate_it",
-    "idl_file": "Miscellaneous/EPAC_jet_split_spring_ts_animate_it.ACE.sav",
-    "idl_dataset": "uwnd.150.NCEP",
-    "converted_by": "aceprep sessions import-idl"
-   }
-  },
-  {
    "path": "idl-sessions-2006/miscellaneous/Guatemala_midsummer_drought_readMagana1999.ace.json",
    "id": "054ba914-c089-5402-b5d0-3cd247681566",
    "title": "Guatemala midsummer drought readMagana1999",
@@ -1359,43 +1228,6 @@
     "name": "Guatemala_midsummer_drought_readMagana1999",
     "idl_file": "Miscellaneous/Guatemala_midsummer_drought_readMagana1999.ACE.sav",
     "idl_dataset": "precip.0.CMAP",
-    "converted_by": "aceprep sessions import-idl"
-   }
-  },
-  {
-   "path": "idl-sessions-2006/miscellaneous/Guatemala_midsummer_drought_velocity_potential.ace.json",
-   "id": "9ce6c8d6-89a0-517e-8710-d212624997ff",
-   "title": "Guatemala midsummer drought velocity potential",
-   "folder": "IDL sessions (2006)/Miscellaneous",
-   "notes": "Converted from the IDL ACE session file `Miscellaneous/Guatemala_midsummer_drought_velocity_potential.ACE.sav` (saved Wed Aug  2 23:48:52 2006).\n\nNeeds dataset chi.250.NCEP, which is not in the store yet.\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
-   "created": "2006-08-02T23:48:52",
-   "modified": "2026-12-22T03:19:43Z",
-   "state": {
-    "ds": "chi.250.NCEP",
-    "int": [
-     212,
-     52
-    ],
-    "box": [
-     -20.0,
-     30.0,
-     267.5,
-     312.5
-    ],
-    "lonc": 0,
-    "disp": "anom",
-    "kind": "fall",
-    "band": [
-     25,
-     140
-    ],
-    "sig": 0.99,
-    "nharm": 2
-   },
-   "source": {
-    "name": "Guatemala_midsummer_drought_velocity_potential",
-    "idl_file": "Miscellaneous/Guatemala_midsummer_drought_velocity_potential.ACE.sav",
-    "idl_dataset": "chi.250.NCEP",
     "converted_by": "aceprep sessions import-idl"
    }
   },
