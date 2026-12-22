@@ -130,6 +130,9 @@ Options: `--name` sets the dataset name, `--var` chooses the variable when a fil
 the units label. For multi-year daily output, average to a 365-day climatology first. `aceprep ingest` will do this
 step, and regridding, directly.
 
+The [developer manual](DEVELOPER-MANUAL.md) covers every `aceprep` command, the store format, publishing
+your own site and extending the app.
+
 ## 7. Curating and publishing a library (advanced)
 
 The published library is a folder of plain session files in the source repository, `web/sessions/<folder>/*.ace.json`,

@@ -14,6 +14,7 @@ editions.yaml (repo root) says which datasets go into each edition:
       config.json                                      one source: data/store
       .nojekyll                                        so GitHub Pages serves every file as is
       README.md, USER-GUIDE.md, img/                   the user guide (docs/ACE-user-guide.md)
+      DEVELOPER-MANUAL.md, session-format.md          docs/ACE-developer-manual.md, docs/session-format.md
 
 The folder is a complete static site: serve it with any web server, or
 commit and push it to a GitHub Pages repository.
@@ -40,6 +41,9 @@ repository and publish again.
 Open it at {url}
 
 User guide: [USER-GUIDE.md](USER-GUIDE.md)
+
+Build, curate and share your own ACE: [DEVELOPER-MANUAL.md](DEVELOPER-MANUAL.md)
+(session file format: [session-format.md](session-format.md))
 """
 
 
@@ -109,6 +113,9 @@ def publish(edition: str, out: str, store: str = "ace_store", editions_file: str
     if os.path.exists(guide):                      # shown on the site repository's page on GitHub
         shutil.copy2(guide, os.path.join(out, "USER-GUIDE.md"))
         shutil.copytree(os.path.join(REPO, "docs", "img"), os.path.join(out, "img"))
+    for src, dst in (("ACE-developer-manual.md", "DEVELOPER-MANUAL.md"), ("session-format.md", "session-format.md")):
+        if os.path.exists(os.path.join(REPO, "docs", src)):
+            shutil.copy2(os.path.join(REPO, "docs", src), os.path.join(out, dst))
     with open(os.path.join(out, "README.md"), "w") as f:
         f.write(SITE_README.format(edition=edition, url=ed.get("url", "(not set)")))
 
