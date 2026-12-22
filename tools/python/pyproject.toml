@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aceprep"
+version = "0.1.0"
+description = "Build the ACE (Annual Cycle Explorer) browser database from daily climatologies"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "netCDF4", "zarr>=3"]
+
+[project.scripts]
+aceprep = "aceprep.cli:main"
+
+[tool.setuptools]
+packages = ["aceprep"]

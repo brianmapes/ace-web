@@ -1,0 +1,11 @@
+name: ace
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - xarray
+  - netcdf4
+  - zarr>=3
+  - pytest

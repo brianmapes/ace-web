@@ -1,0 +1,6 @@
+sample_data/
+.DS_Store
+ace_store/
+__pycache__/
+*.egg-info/
+.pytest_cache/
