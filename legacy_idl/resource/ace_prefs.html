@@ -1,0 +1,91 @@
+<HTML>
+   <HEAD>
+      <TITLE>ACE -- the Annual Cycle Explorer</TITLE>
+      <LINK REL="stylesheet" HREF="ace.css" TYPE="text/css" />
+   </HEAD>
+   <BODY BGCOLOR='lightblue'>
+      <H1><CENTER>ACE Preferences</CENTER></H1>
+      <TABLE CELLPADDING=8>
+         <TR COLUMNS=3 VALIGN='top'>
+            <TD>
+               <br />
+               <A HREF="ace.html">About ACE</A><br />
+               <A HREF="ace_using.html">ACE Quick Start</A><br />
+               <A HREF="ace_interface.html">The ACE Interface</A><br />
+               <A HREF="ace_windows.html">Analysis Windows</A><br />
+               <A HREF="ace_datasets.html">Datasets</A><br />
+               <A HREF="ace_prefs.html">Preferences</A><br />
+               <A HREF="ace_export.html">Exporting Images</A><br />
+               <A HREF="ace_batch.html">Batch Mode</A><br />
+               <A HREF="ace_install.html">Running ACE</A><br />
+               <A HREF="ace_trouble.html">Troubleshooting</A><br />
+            </TD>
+            <TD>
+               &nbsp;
+            </TD>
+            <TD>
+               <P>ACE allows you to save information about the ACE
+               environment and settings in <i>preferences</i>. To
+               display the preferences dialog, select
+               <b>Preferences</b> from the <b>File</b> menu. The ACE
+               preferences are:</P>
+               <H3>Autoredraw</H3>
+               <P>Set this preference to <b>Yes</b> to have ACE
+               automatically redraw your analysis windows when you
+               change a setting, select a new region in the main
+               window, select a new date range in the Time Series
+               window, or zoom the display. If ACE runs slowly on
+               your system, you may want to set this preference to
+               <b>No</b> to prevent the automatic redrawing. You can
+               always manually force ACE to redraw the analysis
+               windows by selecting <b>Refresh Plots</b> from the
+               <b>Plot</b> menu or clicking the <b>Refresh Plots</b>
+               toolbar button.</P>
+               <H3>Data Directory</H3>
+               <P>Click <b>Change</b> to open a file selection dialog
+               that allows you to specify where ACE will look for data
+               files. By default, this preference is set to the
+               <b>data</b> directory in the ACE distribution.<P>
+               <H3>Interannual Data Directory</H3>
+               <P>Click <b>Change</b> to open a file selection dialog
+               that allows you to specify where ACE will look for
+               interannual data files. By default, this preference is
+               set to the <b>interann</b> directory in the ACE
+               distribution.<P>
+               <H3>Output Directory</H3>
+               <P>Click <b>Change</b> to open a file selection dialog
+               that allows you to specify where ACE will place output
+               image and PostScript files.  By default, this preference
+               is set to the <b>output</b> directory in the ACE
+               distribution.<P>
+               <H3>Color Table</H3>
+               <P>Select an IDL color table from this drop-down list
+               to change the color scheme used by ACE. Click <b>Use
+                  Default</b> to restore the default color scheme.</P>
+               <H3>Image Format</H3>
+               <P>Select an image format from this drop-down list to
+               change the type of file created when you export ACE
+               windows to image files.</P>
+               <H3>PostScript Output</H3>
+               <P>Select "Black+White" to create greyscale PostScript
+               output, or "Color" to create color output.</P>
+               <H2>What else is saved?</H2>
+               <P>In addition to the preference settings described
+               above, ACE stores the name of the data file you loaded
+               last. When you re-start ACE, this file will be loaded
+               automatically, if possible.</P>
+               <H2>Where are preferences stored?</H2>
+               <P>Preferences are stored in a file named
+               <code>.ace2prefs</code> in your $HOME directory. On
+               Windows systems, this is usually your user directory in
+               the "Documents and Settings" directory.</P>
+               <H2>Resetting to defaults</H2>
+               <P>To reset your preferences to the ACE defaults,
+               delete the <code>.ace2prefs</code> file in your $HOME
+               directory.</P>
+            </TD>
+         </TR>
+      </TABLE>
+   </BODY>
+</HTML>
+

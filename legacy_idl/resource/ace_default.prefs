@@ -1,0 +1,50 @@
+# ACE preferences file
+#
+# This file contains key-value pairs that represent ACE
+# preferences that are to be saved between sessions.
+#
+# Format is key=value. Leading/trailing whitespace is discarded.
+# Keys and values are both strings. Lines beginning with #
+# and blanks are discarded; all other lines must have the correct
+# format.
+# 
+# ACE Preferences start here -----------------------------------
+ 
+# Set autoredraw to 1 to automatically call the draw routine
+# on mouse up when dragging rubberband boxes.
+AUTOREDRAW = 1
+
+# Paths
+DATADIR = ''
+INTERANNDIR = ''
+OUTPUTDIR = ''
+YEARFILE = ''
+WAVEFILE = ''
+
+# Miscellany
+COLORTABLE = 39
+PSCOLOR = 1
+IMAGEFORMAT = GIF
+
+# Window sizes and positions.
+EOFWIN_XSIZE = 600
+EOFWIN_YSIZE = 700
+EOFWIN_XOFFSET = 10
+EOFWIN_YOFFSET = 0
+INTWIN_XSIZE = 600
+INTWIN_YSIZE = 600
+INTWIN_XOFFSET = 10
+INTWIN_YOFFSET = 0
+LLTWIN_XSIZE = 600
+LLTWIN_YSIZE = 600
+LLTWIN_XOFFSET = 10
+LLTWIN_YOFFSET = 0
+MAPWIN_XSIZE = 700
+MAPWIN_YSIZE = 400
+MAPWIN_XOFFSET = 10
+MAPWIN_YOFFSET = 0
+TSWIN_XSIZE = 407
+TSWIN_YSIZE = 475
+TSWIN_XOFFSET = 850
+TSWIN_YOFFSET = 0
+

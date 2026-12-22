@@ -1,0 +1,118 @@
+<HTML>
+   <HEAD>
+      <TITLE>ACE -- the Annual Cycle Explorer</TITLE>
+      <LINK REL="stylesheet" HREF="ace.css" TYPE="text/css" />
+   </HEAD>
+   <BODY BGCOLOR='lightblue'>
+      <H1><CENTER>ACE Batch Mode</CENTER></H1>
+      <TABLE CELLPADDING=8>
+         <TR COLUMNS=3 VALIGN='top'>
+            <TD>
+               <br />
+               <A HREF="ace.html">About ACE</A><br />
+               <A HREF="ace_using.html">ACE Quick Start</A><br />
+               <A HREF="ace_interface.html">The ACE Interface</A><br />
+               <A HREF="ace_windows.html">Analysis Windows</A><br />
+               <A HREF="ace_datasets.html">Datasets</A><br />
+               <A HREF="ace_prefs.html">Preferences</A><br />
+               <A HREF="ace_export.html">Exporting Images</A><br />
+               <A HREF="ace_batch.html">Batch Mode</A><br />
+               <A HREF="ace_install.html">Running ACE</A><br />
+               <A HREF="ace_trouble.html">Troubleshooting</A><br />
+            </TD>
+            <TD>
+               &nbsp;
+            </TD>
+            <TD>
+               <H2>What is Batch Mode?</H2>
+               <P>ACE <I>batch mode</i> allows you to use ACE to
+               create PostScript output for a dataset without
+               interacting with (or even displaying) the ACE graphical
+               user interface. This can be useful if you want to
+               generate ACE plots of one or more datasets in an
+               automated fashion.</P>
+               <H2>Requirements for Batch Mode</H2>
+               <P>To use ACE batch mode, you must:</P>
+               <UL>
+                  <LI>Have an IDL license. Batch mode requires a
+                  regular IDL session, and will not operate in Virtual
+                  Machine mode.</LI>
+                  <LI>Have an saved ACE session file that defines the
+                  map region to be plotted and the output parameters
+                  (plot type, overlays, etc.) of the region to be
+                  plotted.</LI>
+               </UL>
+               <H2>Batch Mode Syntax</H2>
+               <P>To run ACE in batch mode, use the following IDL
+               syntax:</P>
+               <PRE>ACE_BATCH, savefile, datafile, [/MAKE_WAVEFILE]</PRE>
+               <P>where</P>
+               <P><b>savefile</b><br/>
+               is .sav file created by ACE. The file name must match
+               *.ACE.sav. Most settings (min/max latitude/longitude,
+               plot type, other plotting parameters) will be taken
+               from the savefile.</P>
+               <P><b>datafile</b><br/>
+               is a NetCDF file containing ACE data. File name must match
+               *.ltm.nc. Data from this file will be combined with the
+               settings from the savefile to create new plots.</P>
+               <P><b>MAKE_WAVEFILE</b><br />
+               is an optional keyword. Set MAKE_WAVEFILE to create an
+               annual wave file from <i>datafile</i>. No PostScript
+               files will be produced. <b>WARNING:</b> this may take a
+               long time.</P>
+               
+               <H2>Using Batch Mode</H2>
+               <P>To use batch mode, first create an ACE session file
+               that encapsulates the settings you wish to use for each
+               plot. Then create an IDL batch file or procedure file
+               that contains one or more calls to the ACE_BATCH
+               routine.</P>
+               <P>For example, suppose you have created an ACE session
+               file named <code>myACEsession.ACE.sav</code>, and you
+               want to generate PostScript plots for the following
+               datasets</P>
+               <PRE>
+               /home/mydir/data/file1.ltm.nc
+               /home/mydir/data/file2.ltm.nc
+               /home/mydir/data/file3.ltm.nc
+               /home/mydir/data/file4.ltm.nc
+               /home/mydir/data/file5.ltm.nc
+               /home/mydir/data/file6.ltm.nc
+               /home/mydir/data/file7.ltm.nc
+               </PRE>
+               <P>using the parameters saved in the session
+               file. You could create the following IDL procedure:</P>
+               <PRE>
+               PRO myACEbatch
+
+                  sessionfile = 'myACEsession.ACE.sav'
+
+                  datafiles = $
+                  ['/home/mydir/data/file1.ltm.nc', $
+                   '/home/mydir/data/file2.ltm.nc', $
+                   '/home/mydir/data/file3.ltm.nc', $
+                   '/home/mydir/data/file4.ltm.nc', $
+                   '/home/mydir/data/file5.ltm.nc', $
+                   '/home/mydir/data/file6.ltm.nc', $
+                   '/home/mydir/data/file7.ltm.nc']
+
+                  FOR i = 0, N_ELEMENTS(datafiles)-1 DO $
+                     ACE_BATCH, sessionfile, datafiles[i]
+
+               END
+               </PRE>
+               <P>After saving this procedure in a file named
+               <code>myACEbatch.pro,</code>, call IDL with the -e flag
+               at the command line:</P>
+               <PRE>idl -e "myACEbatch.pro"</PRE>
+               <H2>Where are the Plots?</H2>
+               <P>PostScript output created by ACE_BATCH is placed in
+               the Output directory defined in the ACE <A
+                  HREF="ace_prefs.html">preferences</A>.</TD>
+            </TD>
+         </TR>
+      </TABLE>
+   </BODY>
+</HTML>
+

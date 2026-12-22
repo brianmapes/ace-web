@@ -1,0 +1,142 @@
+<HTML>
+   <HEAD>
+      <TITLE>ACE -- the Annual Cycle Explorer</TITLE>
+      <LINK REL="stylesheet" HREF="ace.css" TYPE="text/css" />
+   </HEAD>
+   <BODY BGCOLOR='lightblue'>
+      <H1><CENTER>Installing and Running ACE</CENTER></H1>
+      <TABLE CELLPADDING=8>
+         <TR COLUMNS=3 VALIGN='top'>
+            <TD>
+               <br />
+               <A HREF="ace.html">About ACE</A><br />
+               <A HREF="ace_using.html">ACE Quick Start</A><br />
+               <A HREF="ace_interface.html">The ACE Interface</A><br />
+               <A HREF="ace_windows.html">Analysis Windows</A><br />
+               <A HREF="ace_datasets.html">Datasets</A><br />
+               <A HREF="ace_prefs.html">Preferences</A><br />
+               <A HREF="ace_export.html">Exporting Images</A><br />
+               <A HREF="ace_batch.html">Batch Mode</A><br />
+               <A HREF="ace_install.html">Running ACE</A><br />
+               <A HREF="ace_trouble.html">Troubleshooting</A><br />
+            </TD>
+            <TD>
+               &nbsp;
+            </TD>
+            <TD>
+               <H2>Installation Options</H2>
+               <P>The ACE CD-ROM or DVD-ROM contains a partial
+               installation of IDL (Interactive Data Language) from
+               ITT Visual Information Solutions (formerly Research
+               Systems, Inc.) If you have a computer running Windows,
+               Macintosh OS/X, or Linux, you can run ACE directly from the
+               distribution disc. If you use a different operating
+               system, or to get better performance,  you can install
+               ACE on your computer's hard drive.</P>
+               <P>ACE is designed to run in the IDL <i>Virtual
+                  Machine</i>, which allows programs written in IDL to
+               run in a free runtime environment. It can also run in
+               an IDL development environment if IDL is installed and
+               licensed.</P>
+               <H2>Run from CD or DVD</H2>
+               <P>If you have a computer running Windows, Macintosh
+               OS/X, or Linux, you can run ACE directly from the
+               distribution disc. Do the following:
+               <H3>Windows</H3>
+               <OL>
+                  <LI>Insert the disc.</LI>
+                  <LI>Browse to the top directory of the disc in
+                  Windows Explorer.</LI>
+                  <LI>Double-click on the <b>start_ace_windows.exe</b>
+                  icon.</LI>
+                  <LI>When the IDL Virtual Machine dialog appears,
+                  click on the dialog to start ACE.</LI>
+               </OL>
+               <H3>Macintosh</H3>
+               <OL>
+                  <LI>Insert the disc.</LI>
+                  <LI>Click on the disc icon to open it in the
+                  Finder.</LI>
+                  <LI>Click on the <b>start_ace_mac</b> icon.</LI>
+                  <LI>When the IDL Virtual Machine dialog appears,
+                  click on the dialog to start ACE.</LI>
+               </OL>
+               <P><b>Note:</b> If you use <i>Fast User Switching</i> and
+               have more than one login session open, the applescript
+               launched by the ACE icon will only work properly in the
+               first session started (where the DISPLAY environment
+               variable is set to <code>0.0</code></P>
+               <H3>Linux</H3>
+               <OL>
+                  <LI>Insert the disc.</LI>
+                  <LI>Double-click on the disc icon that appears on
+                  the desktop.</LI>
+                  <LI>Double-click on the <b>start_ace_linux</b>
+                  icon.</LI>
+                  <LI>Click <b>Run</b>.
+                  <LI>When the IDL Virtual Machine dialog appears,
+                  click on the dialog to start ACE.</LI>
+               </OL>
+
+               <H2>Run from local hard drive</H2>
+               <P>ACE will start and load data more quickly if you
+               install it on your local hard drive.</P>
+               <H3>If you do not have IDL installed</H3>
+               <P>If you do not have a copy of IDL already installed
+               on your system, simply copy the entire contents of the
+               CD or DVD to your local hard drive. Then navigate to
+               the directory where you've installed the ACE files and
+               launch ACE as described above.</P>
+               <H3>If you already have IDL installed</H3>
+               <P>If you already have a copy of IDL 6.0 or later
+               installed on your system (with or without a license),
+               you can use your existing IDL installation rather than
+               copying the installation on the ACE disc. To install
+               only the ACE files:
+               <OL>
+                  <LI>Insert the disc.</LI>
+                  <LI>Copy the entire ACE directory to your local hard
+                  drive.</LI>
+               </OL>
+               <P>Then, to run ACE:</P>
+               <H4>Windows</H4>
+               <P>Use Windows Explorer to navigate to the ACE
+               directory and double-click on the ace.sav file.<P>
+               <H4>Macintosh</H4>
+               <OL>
+                  <LI>Launch an X11 terminal window.</LI>
+                  <LI>Change directories to the ACE directory.</LI>
+                  <LI>Enter the following at the shell prompt:<br/>
+                  <code>idl -vm=ace.sav</code></LI>
+               </OL>
+               <H4>Linux</H4>
+               <OL>
+                  <LI>Open a shell window.</LI>
+                  <LI>Change directories to the ACE directory.</LI>
+                  <LI>Enter the following at the shell prompt:<br/>
+                  <code>idl -vm=ace.sav</code></LI>
+               </OL>
+               <P>Alternately, on any system:</P>
+               <OL>
+                  <LI>Launch IDL.</LI>
+                  <LI>In IDL, change directories to the ACE
+                  directory.</LI>
+                  <LI>Enter <code>ace</code> at the IDL prompt.</LI>
+               </OL>
+
+               <H2>Version and License Issues</H2>
+               <P>ACE was built to run in the IDL Virtual Machine,
+               version 6.0 and later. Note, however, the following
+               limitations:</P>
+               <UL>
+                  <LI>If ACE runs in the IDL Virtual Machine, the
+                  IDL development environment is not available, and
+                  there is no IDL command line.</LI>
+                  <LI>If ACE runs in IDL 6.0, keyboard accelerators
+                  for menu items are not available.
+            </TD>
+         </TR>
+      </TABLE>
+   </BODY>
+</HTML>
+

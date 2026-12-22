@@ -1,0 +1,107 @@
+<HTML>
+   <HEAD>
+      <TITLE>ACE -- the Annual Cycle Explorer</TITLE>
+      <LINK REL="stylesheet" HREF="ace.css" TYPE="text/css" />
+   </HEAD>
+   <BODY BGCOLOR='lightblue'>
+      <H1><CENTER>ACE Import and Export Options</CENTER></H1>
+      <TABLE CELLPADDING=8>
+         <TR COLUMNS=3 VALIGN='top'>
+            <TD>
+               <br />
+               <A HREF="ace.html">About ACE</A><br />
+               <A HREF="ace_using.html">ACE Quick Start</A><br />
+               <A HREF="ace_interface.html">The ACE Interface</A><br />
+               <A HREF="ace_windows.html">Analysis Windows</A><br />
+               <A HREF="ace_datasets.html">Datasets</A><br />
+               <A HREF="ace_prefs.html">Preferences</A><br />
+               <A HREF="ace_export.html">Exporting Images</A><br />
+               <A HREF="ace_batch.html">Batch Mode</A><br />
+               <A HREF="ace_install.html">Running ACE</A><br />
+               <A HREF="ace_trouble.html">Troubleshooting</A><br />
+            </TD>
+            <TD>
+               &nbsp;
+            </TD>
+            <TD>
+               <H2>Saving an ACE session</H2>
+               <P>To save your the current state of your ACE session
+               so that you can come back to it at a later date or
+               share it with a colleague, select <b>Save ACE
+                  session</b> from the ACE <b>File</b> menu. The file
+               name you choose <b>must</b> end in
+               <code>.ACE.sav</code>.</P>
+               <P>The session file you save will contain all of the
+               settings that define the appearance of the ACE windows,
+               along with the <i>name</i> of the current data file,
+               but it will <i>not</i> contain the data itself. This
+               means that if you want to share an ACE session file
+               with a colleague, your colleague must have access to
+               the same ACE data file used in your session.</P>
+               <H2>Loading a saved ACE session</H2>
+               <P>To load a saved ACE session file, select <b>Load
+                  Saved ACE session</b> from the ACE <b>File</b> menu.
+               If the data file that was in use when the session file
+               was created is not available, you will be prompted to
+               locate it.</P>
+               <H2>Exporting image files from ACE</H2>
+               <P>To create image files (e.g. .GIF or .JPEG files)
+               from ACE windows, do one of the following:
+               <UL>
+                  <LI>Select an entry from the <b>Export to Image
+                     File</b> submenu of the <b>File</b> menu.</LI>
+                  <LI>Right-click on the ACE window you wish to export
+                  and select <b>Export this window to image file</b>
+                  or <b>Export all windows to image files</b>.</LI>
+               </UL>
+               <P>If you choose to export a single window to an image
+               file, you will be prompted for a name for the
+               individual file. If you choose to export all of the
+               analysis windows, you will be prompted for a name that
+               will be used as the base name for all of the exported
+               files.<P>
+               <P>Exported image files are placed in the directory
+               specified by the <b>Output directory</b> <a
+                  href="ace_prefs.html">preference</a>.</P>
+               <P>You can specify the format for image files in the
+               <b>Image format</b> <a href="ace_prefs.html">preference</a>.</P>
+               <P><B>Note:</b> The Interannual Plots window is not
+               output when you select <b>Export all windows to image
+                  files</b>. Creating the Interannual window may be
+               slow; if you want to create an image file from it,
+               create it first and then select <b>Export this window
+                  to image file</b> from the context men.</P>
+               <H2>Exporting PostScript files from ACE</H2>
+               <P>To create a multi-page PostScript file containing
+               all of current ACE windows, do one of the following:
+               <UL>
+                  <LI>Select an entry from the <b>Export to PostScript
+                     File</b> submenu of the <b>File</b> menu.</LI>
+                  <LI>Right-click on the ACE window you wish to export
+                  and select <b>Export all windows to PostScript files</b>.</LI>
+               </UL>
+               <P> You will be prompted for a name for the PostScript file.
+               Exported image files are placed in the directory
+               specified by the <b>Output directory</b> <a
+                  href="ace_prefs.html">preference</a>.</P>
+               <P>You can specify whether PostScript files should be
+               in color or greyscale via the <b>PostScript output</b>
+               <a href="ace_prefs.html">preference</a>.</P>
+               <P><B>Note:</b> The Interannual Plots window is not
+               output when you select <b>Export all windows to image
+                  files</b>. Creating the Interannual window may be
+               slow; if you want to create an image file from it,
+               create it first and then select <b>Export this window
+                  to PostScript file</b> from the context men.</P>
+               <H2>Exporting interannual analysis data</H2>
+               <P>If you have created an Interannual plot, you can
+               save the time series data used to generate the plot in
+               a NetCDF file. Select <b>Save interannual data as
+                  NetCDF file</b> from either the <b>File</b> menu or
+               the Internannaul plot window's context menu.</P>
+            </TD>
+         </TR>
+      </TABLE>
+   </BODY>
+</HTML>
+

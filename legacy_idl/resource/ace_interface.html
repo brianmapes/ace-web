@@ -1,0 +1,412 @@
+<HTML>
+   <HEAD>
+      <TITLE>ACE -- the Annual Cycle Explorer</TITLE>
+      <LINK REL="stylesheet" HREF="ace.css" TYPE="text/css" />
+   </HEAD>
+   <BODY BGCOLOR='lightblue'>
+      <H1><CENTER>The ACE Interface</CENTER></H1>
+      <TABLE CELLPADDING=8>
+         <TR COLUMNS=3 VALIGN='top'>
+            <TD>
+               <br />
+               <A HREF="ace.html">About ACE</A><br />
+               <A HREF="ace_using.html">ACE Quick Start</A><br />
+               <A HREF="ace_interface.html">The ACE Interface</A><br />
+               <A HREF="ace_windows.html">Analysis Windows</A><br />
+               <A HREF="ace_datasets.html">Datasets</A><br />
+               <A HREF="ace_prefs.html">Preferences</A><br />
+               <A HREF="ace_export.html">Exporting Images</A><br />
+               <A HREF="ace_batch.html">Batch Mode</A><br />
+               <A HREF="ace_install.html">Running ACE</A><br />
+               <A HREF="ace_trouble.html">Troubleshooting</A><br />
+            </TD>
+            <TD>
+               &nbsp;
+            </TD>
+            <TD>
+               <P>The ACE user interface consists of the
+               following:</P>
+               <UL>
+                  <LI><A HREF="#mainwin">Main window</A></LI>
+                  <LI><A HREF="#menus">Menus</A></LI>
+                  <LI><A HREF="#toolbar">Toolbar</A></LI>
+                  <LI><A HREF="#selection">Selection Boxes</A></LI>
+                  <LI><A HREF="ace_windows.html">Analysis Windows</A></LI>
+               </UL>
+               <H2><A NAME="mainwin">Main Window</A></H2>
+               <P>The ACE <i>main window</i> displays a map of all or
+               part of the globe, superimposed with the atmospheric
+               data you have selected. A set of <i>menus</i> running across
+               the top of the window allow you to control ACE options,
+               and <i>toolbar buttons</i> provide shortcut access to
+               the most often used menu options.</P>
+               <P>A dotted red <i>selection box</i> shows the area of
+               the globe that is currently selected for analysis in
+               the other windows.
+               <P>At the bottom of the main window, a legend displays
+               the range of values represented in the current map
+               display.</P>
+               <H2><A NAME="#menus">Menus</A></H2>
+               <P>The ACE main window presents the following
+               menu options. On systems that support keyboard
+               accelerators, the accelerator key combinations are
+               displayed to the right of the menu option name.</P>
+               <TABLE CELLSPACING=0 CELLPADDING=3>
+                  <TR COLUMNS=3 VALIGN='top' BGCOLOR='#6699FF'>
+                     <TD COLSPAN=3><H3>File Menu</H3></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD>&nbsp;&nbsp;&nbsp;</TD>
+                     <TD><H4>New ACE Window Set</H4></TD>
+                     <TD>Opens a new instance of ACE with all windows.
+                     While the new window set initially uses the same data
+                     and settings as the original window set, after
+                     creation the it is completely independent of the
+                     original. Changes made to one window set will
+                     <i>not</i> be reflected in the others.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Load Dataset</H4></TD>
+                     <TD>Allows you to select a new <A
+                        HREF="ace_datasets.html">dataset</A>. The
+                     directory opened initially in the file browser is
+                     controlled by a <A
+                        HREF="ace_prefs.html">preference</A>.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Load Saved ACE Session</H4></TD>
+                     <TD>Allows you to select a saved ACE session.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Save ACE Session</H4></TD>
+                     <TD>Allows you to save all of the current ACE
+                     settings in an ACE saved session file
+                     (<code>*.ACE.sav</code>). Only the settings (plot
+                     type, zoom region, <i>etc.</i>) and the dataset
+                     name are saved; the file can be transferred to
+                     another ACE user who has access to the dataset
+                     files.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Export to Image File</H4></TD>
+                     <TD>Allows you to export the contents of the various
+                        ACE windows to one or more image files. See
+                        <A HREF="ace_export.html">Exporting Images</A>
+                        for details.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Export to PostScript File</H4></TD>
+                     <TD>Allows you to export the contents of the
+                        various ACE windows to a single PostScript file.
+                        See <A HREF="ace_export.html">Exporting
+                           Images</A> for details.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Save Interannual Data as NetCDF
+                     File</H4></TD>
+                     <TD>Allows you to export the result of the
+                        Interannual Plot operation (see description
+                        under Plot menu) to a NetCDF file.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Preferences</H4></TD>
+                     <TD>Open the <A HREF="ace_prefs.html">preferences</A>
+                        dialog.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Exit</H4></TD>
+                     <TD>Close ACE</TD>
+                  </TR>
+                  <TR COLUMNS=3 VALIGN='top' BGCOLOR='#6699FF'>
+                     <TD COLSPAN=3><H3>Plot Menu</H3></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Plot Types</H4></TD>
+                     <TD>Allows you to select the type of analysis to
+                        be performed on the selected dataset. Options
+                        include:
+                        <UL>
+                           <LI>Mean over selected dates</LI>
+                           <LI>High Frequency Anomalies (physical or
+                           normalized units</LI>
+                           <LI>Harmonics (amplitude or phase, annual
+                           or semiannual)</LI>
+                           <LI>Wavelet analysis (by date or as a
+                           sum)</LI>
+                        </UL>
+                     </TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Overlays</H4></TD>
+                     <TD>Allows you to select polylines to be drawn
+                        over the map display. Options include:
+                        <UL>
+                           <LI>Country boundaries</LI>
+                           <LI>State boundaries</LI>
+                           <LI>Rivers</LI>
+                           <LI>Wind vectors</LI>
+                        </UL>
+                        Select the menu item once to turn the overlay
+                        on; select the same item again to turn the
+                        overlay off.<br /><br />
+                        Note that overlays can only be applied when
+                        the full extent of the map is displayed (no
+                        zoom), but the display can be zoomed after
+                        applying the overlay. Note also that overlays
+                        can only be applied when the map display is
+                        centered on the prime meridian.
+                     </TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Smoothing</H4></TD>
+                     <TD>Allows you to select a smoothing window to be
+                        applied to the dataset.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Animate Plot</H4></TD>
+                     <TD>Creates an animation that cycles through the
+                        selected dates.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Time Shift 182 Days</H4></TD>
+                     <TD>Shifts the display to show data for the
+                        season "opposite" the currently selected
+                        dates.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Longitude Shift 180 Degrees</H4></TD>
+                     <TD>Shifts the display of the center of the map
+                        between 0 and 180 degrees longitude. Longitude
+                        cannot be shifted when overlays are applied.
+                     </TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Freeze Contour Levels</H4></TD>
+                     <TD>Normally, data values are scaled to fit into
+                        the full available range of colors. When you
+                        select a new date range or zoom, the data
+                        values associated with individual colors
+                        change. "Freeze" the contour levels before
+                        selecting a new date range or zoom area to
+                        keep the association of particular colors with
+                        particular data values.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Interannual Plots</H4></TD>
+                     <TD>Some datasets include data collected over
+                        multiple years. Select this menu item to
+                        analyze the multi-year data and display the <A
+                           HREF="#intwin">Interannual Analysis
+                           Window</A>. <B>Warning:</B> depending on
+                        the speed of your computer, the analysis may
+                        take a significant amount of time.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Refresh Plots</H4></TD>
+                     <TD>Select this menu item to redraw the plot
+                        windows to display changes you have made. By
+                        default, ACE windows are set to refresh
+                        automatically when you change a the selection
+                        box, choose a new plot type, or otherwise
+                        alter the display settings. If this automatic
+                        redrawing is too slow on your system, set the
+                        <B>Autoredraw</B>
+                        <A HREF="ace_prefs.html">preference</A> to
+                        "No".</TD>
+                  </TR>
+                  <TR COLUMNS=3 VALIGN='top' BGCOLOR='#6699FF'>
+                     <TD COLSPAN=3><H3>Wavelets Menu</H3></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Set Periods to Display</H4></TD>
+                     <TD>Allows you to specify the lower and upper
+                        limits for wavelet analysis.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Select Type of Event</H4></TD>
+                     <TD>Allows you to select which wavelet events to
+                        display:
+                        <UL>
+                           <LI>Maxima</LI>
+                           <LI>Minima</LI>
+                           <LI>Falls</LI>
+                           <LI>Rises</LI>
+                        </UL></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Select Significance Threshold</H4></TD>
+                     <TD>Allows you to specify the minimum
+                        significance value for the events
+                        displayed.</TD>
+                  </TR>
+                  <TR COLUMNS=3 VALIGN='top' BGCOLOR='#6699FF'>
+                     <TD COLSPAN=3><H3>Window Menu</H3></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Zoom Map Window</H4></TD>
+                     <TD>Select <b>Zoom in</b> to select a new <i>zoom
+                           region</i> within the ACE main window. The
+                        cursor will change to diagonal crossing
+                        arrows; click and drag to define the region
+                        that should fill the main window. You can zoom
+                        in multiple times.<br /><br />
+                        Select <b>Zoom out</b> to display the entire
+                        dataset.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Individual windows</H4></TD>
+                     <TD>Select an entry to bring the selected window
+                        to the front. Options are:
+                        <UL>
+                           <LI>Time Series Window</LI>
+                           <LI>Lat-Time / Lon-Time Window</LI>
+                           <LI>HF Anomalies Window</LI>
+                           <LI>Interannual Analysis Window</LI>
+                        </UL></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Dataset Information</H4></TD>
+                     <TD>Select this item to display information about
+                        the currently displayed dataset gleaned from
+                        the dataset's NetCDF file.</TD>
+                  </TR>
+                  <TR COLUMNS=3 VALIGN='top' BGCOLOR='#6699FF'>
+                     <TD COLSPAN=3><H3>Help Menu</H3></TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Help with ACE</H4></TD>
+                     <TD>Display these help screens.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Display Log File</H4></TD>
+                     <TD>Display a log of all operations performed by
+                        ACE during the current session.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>About ACE</H4></TD>
+                     <TD>Display basic information about ACE.</TD>
+                  </TR>
+                  <TR COLUMNS=3 VALIGN='top' BGCOLOR='#6699FF'>
+                     <TD COLSPAN=3><H3>Context Menus</H3>
+                     Clicking the right mouse button in the various
+                     ACE windows displays a <i>context menu</i> with
+                     items appropriate to that window.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Export this window to image
+                           file</H4></TD>
+                     <TD>Save the current window as an image
+                        file. See <A HREF="ace_export.html">Exporting
+                           Images</A> for details.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Export all windows to image
+                           files</H4></TD>
+                     <TD>Save the contents of the Main, Time Series,
+                        Latitude/Longitude-Time, and HF Principal
+                        Components windows to image files. See <A
+                           HREF="ace_export.html">Exporting
+                           Images</A>i for details.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD></TD><TD><H4>Export all windows to PostScript
+                           file</H4></TD>
+                     <TD>Export the contents of the Main, Time Series,
+                        Latitude/Longitude-Time, and HF Principal
+                        Components windows to a PostScript file. See
+                        <A HREF="ace_export.html">Exporting Images</A>
+                        for details.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD></TD><TD><H4>Save interannual data as NetCDF
+                           file</H4></TD>
+                     <TD>(Interannual Analysis window only) Save the
+                        results of the interannual computation to a
+                        NetCDF file.</TD> 
+                  </TR>
+               </TABLE>
+               <H2><A NAME="toolbar">Toolbar</A></H2>
+               <P>The ACE toolbar provides easy access commonly used
+               menu items. Clicking the toolbar button is equivalent
+               to selecting the corresponding menu item.</P>
+               <TABLE CELLSPACING=0 CELLPADDING=3>
+                  <TR COLUMNS=2 VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD><img src="./open.bmp"></TD>
+                     <TD>Allows you to select a new <A
+                        HREF="ace_datasets.html">dataset</A>. The
+                     directory opened initially in the file browser is
+                     controlled by a <A
+                        HREF="ace_prefs.html">preference</A>.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD><img src="./importf.bmp"></TD>
+                     <TD>Allows you to select a saved ACE session.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD><img src="./save.bmp"></TD>
+                     <TD>Allows you to save all of the current ACE
+                     settings in an ACE saved session file
+                     (<code>*.ACE.sav</code>). Only the settings (plot
+                     type, zoom region, <i>etc.</i>) and the dataset
+                     name are saved; the file can be transferred to
+                     another ACE user who has access to the dataset
+                     files.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD><img src="./zoom_in.bmp"></TD>
+                     <TD>Select to select a new <i>zoom region</i>
+                        within the ACE main window. The
+                        cursor will change to diagonal crossing
+                        arrows; click and drag to define the region
+                        that should fill the main window. You can zoom
+                        in multiple times.</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD><img src="./zoom_out.bmp"></TD>
+                     <TD>Select to display the entire
+                        dataset.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD><img src="./colorbar.bmp"><br/>
+                        <img src="./colorbar_frozen.bmp"></TD>
+                     <TD>Select to "Freeze" or "Unfreeze" the
+                        contour levels</TD>
+                  </TR>
+                  <TR VALIGN='top' BGCOLOR='#66CCFF'>
+                     <TD><img src="./animate.bmp"></TD>
+                     <TD>Select to create an animation.</TD>
+                  </TR>
+                  <TR VALIGN='top'>
+                     <TD><img src="./image.bmp"></TD>
+                     <TD>Select to redraw the plot windows.</TD>
+                  </TR>
+                  </TABLE>
+
+
+               <H2><A NAME="selection">Selection Boxes</A></H2>
+               <P><I>Selection boxes</I> define a region in space or
+               time to be analyzed. To create a selection, place the
+               mouse pointer in the Main ACE window or the Time Series
+               window, hold down the left mouse button, and drag the
+               mouse cursor. Releasing the mouse button fixes the size
+               of the selection box.</P>
+               <P>In the Main window, the selection box defines a
+               region on the surface of the globe for which data are
+               displayed in the Time Series window.</P>
+               <P>In the Time Series Window, the selection box defines
+               a range of dates for which data are displayed in the
+               Main window.</P>
+               <P>When you select <I>Zoom In</I> in the Main window,
+               the cursor changes to a set of diagonal crossing
+               arrows and the selection box changes to a <i>zoom
+                  selection box</i>. In this mode, hold down the left
+               mouse button and drag the mouse cursor to define a new
+               <i>zoom region</i>. When you release the mouse button,
+               the Main window will be redrawn to display only the region
+               you have selected.</P>
+            </TD>
+         </TR>
+      </TABLE>
+   </BODY>
+</HTML>
+

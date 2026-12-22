@@ -1,0 +1,66 @@
+<HTML>
+   <HEAD>
+      <TITLE>ACE -- the Annual Cycle Explorer</TITLE>
+      <LINK REL="stylesheet" HREF="ace.css" TYPE="text/css" />
+   </HEAD>
+   <BODY BGCOLOR='lightblue'>
+      <H1><CENTER>Troubleshooting</CENTER></H1>
+      <TABLE CELLPADDING=8>
+         <TR COLUMNS=3 VALIGN='top'>
+            <TD>
+               <br />
+               <A HREF="ace.html">About ACE</A><br />
+               <A HREF="ace_using.html">ACE Quick Start</A><br />
+               <A HREF="ace_interface.html">The ACE Interface</A><br />
+               <A HREF="ace_windows.html">Analysis Windows</A><br />
+               <A HREF="ace_datasets.html">Datasets</A><br />
+               <A HREF="ace_prefs.html">Preferences</A><br />
+               <A HREF="ace_export.html">Exporting Images</A><br />
+               <A HREF="ace_batch.html">Batch Mode</A><br />
+               <A HREF="ace_install.html">Running ACE</A><br />
+               <A HREF="ace_trouble.html">Troubleshooting</A><br />
+            </TD>
+            <TD>
+               &nbsp;
+            </TD>
+            <TD>
+               <P>The following are some common issues that arise
+               while using ACE:</P>
+               <P><I>The selection box is offset from the cursor in
+                  the Map or Time Series window.</I></P>
+               <P>Some window managers may modify the position of
+               windows on-screen without notifying the underlying
+               application. If this happens, ACE may have an erroneous
+               idea about the location of the window.  Resize the Map or
+               Time Series window slightly using the mouse. This will
+               resynchronize ACE's idea of where the window is
+               located, solving the display problem.</P>
+               <P><i>I selected some things in the Load Dataset
+                  dialog, but there doesn't appear to be any
+                  data.</I></P>
+               <P>ACE datasets are large, and only a small number fit
+               on a CD-ROM. More datasets are available; see <A
+                  HREF="ace_datasets.html">Datasets</A> for
+               information.</P>
+               <P><I>I try to run ACE by clicking on the
+                  <b>start_ace_mac</b> icon, but nothing
+                  happens.</i></P>
+               <P>Your DISPLAY environment variable may be set to
+               something other than <code>0.0</code>. To run ACE on a
+               Macintosh if your DISPLAY environment variable is not
+               <code>0.0</code>, do the following:
+               <OL>
+                  <LI>Launch an X11 terminal window.</LI>
+                  <LI>Change directories to the
+                  <code>idl/idl_6.3/bin</code> directory on the ACE
+                  CD-ROM.</LI>
+                  <LI>Enter the following at the shell prompt:<br/>
+                  <code>./idl -vm=../../../ACE/ace.sav</code></LI>
+               </OL>
+
+            </TD>
+         </TR>
+      </TABLE>
+   </BODY>
+</HTML>
+
