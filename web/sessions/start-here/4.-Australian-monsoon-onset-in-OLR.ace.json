@@ -1,0 +1,26 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "80926c7c-c42b-55fc-9c6c-dd58f29b3f07",
+      "title": "4. Australian monsoon onset in OLR",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "Southern-hemisphere onset, November–December: the OLR fall arrives over northern Australia and the islands to its north. The time axis starts on 1 July so the southern summer sits in the middle.\n\nAfter Fig. 6c of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "box": [-17.5, -12.5, 130, 135],
+        "mapzoom": [-30, 5, 110, 160],
+        "disp": "onset",
+        "kind": "fall",
+        "int": [320, 51],
+        "t0": 181,
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

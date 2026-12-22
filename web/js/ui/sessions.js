@@ -83,7 +83,7 @@ class Workspace {
 }
 
 // ---------------------------------------------------------------- main
-export function initSessions(state, lib, { arrivedWithHash, initialRef, status }) {
+export function initSessions(state, lib, { arrivedWithHash, initialRef, shortLink, status }) {
   const ws = new Workspace();
   let library = [];          // [{...session, path}]
   let libFolders = [];
@@ -212,6 +212,12 @@ export function initSessions(state, lib, { arrivedWithHash, initialRef, status }
     const hit = byRef(openedRef);
     if (!hit) { bar.hidden = true; return; }
     const { s } = hit;
+    // a short link (#s=lib:path with no state) opens that session's view, once
+    if (shortLink && openedRef === initialRef && s.state) {
+      shortLink = false;
+      location.replace(stateHash(s.state, initialRef));
+      return;
+    }
     bar.hidden = false;
     bar.innerHTML = `<details><summary><b>${esc(s.title)}</b>
       <span class="muted">${esc(s.folder || '')}${s.author ? ' · ' + esc(s.author) : ''}${hit.where === 'lib' ? ' · library' : ' · workspace'}</span>

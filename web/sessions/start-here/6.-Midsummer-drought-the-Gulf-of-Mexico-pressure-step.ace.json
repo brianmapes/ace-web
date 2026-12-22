@@ -1,0 +1,25 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "727546a7-8370-5939-8445-ccc5cb49aeb7",
+      "title": "6. Midsummer drought: the Gulf of Mexico pressure step",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "Sea-level pressure averaged over 20 May – 13 June. The box covers the Gulf of Mexico; its series shows a sharp HF **rise** in pressure in late June to July, the westward push of the Atlantic subtropical high that goes with the midsummer drought (veranillo, canícula) of Mexico and Central America.\n\nTry dragging the interval to 4–28 July and compare the map: the high has expanded west over the Gulf.\n\nAfter Figs. 8 and 9a of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "slp.0.NCEP",
+        "box": [20, 30, 265, 277.5],
+        "mapzoom": [5, 35, 255, 325],
+        "disp": "mean",
+        "int": [151, 25],
+        "kind": "rise",
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

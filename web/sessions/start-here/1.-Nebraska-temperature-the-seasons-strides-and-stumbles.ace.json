@@ -1,0 +1,24 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "64b85a25-c223-58fc-8c22-c2d27d5531d8",
+      "title": "1. Nebraska temperature: the seasons' strides and stumbles",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "One 2.5° cell in Nebraska (42.5N, 102.5W). The black curve is the average year of surface air temperature; the blue dashed curve is the smooth seasonal fit (annual + semiannual harmonics, the **strides**). The orange HF component is what is left: the wiggles the wavelet panel analyses.\n\nLook at the strong January–February wavelet power, near a 30-day period: is it a real feature of climate or a sampling accident? (See session 9.)\n\nThe map shows the phase of the annual harmonic as days after local summer solstice: oceans lag the sun by ~2 months, continents by ~1 month. Note the colour break at the equator, by definition.\n\nAfter Fig. 2 (series and wavelet) and Fig. 3 (map) of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "air.0.NCEP",
+        "box": [42.5, 42.5, 257.5, 257.5],
+        "disp": "a1phase",
+        "int": [181, 41],
+        "sig": 0.9,
+        "kind": "rise",
+        "band": [25, 140],
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

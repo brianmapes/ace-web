@@ -1,0 +1,26 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "73a7cebf-4481-584a-a145-4833175263e3",
+      "title": "9. The January Thaw: real or a statistical phantom?",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "Surface air temperature over North America coast to coast, 32.5–62.5N. The HF curve has a small warm bump in late January, the old “January Thaw” (Marvin 1919), with wavelet power near 30 days in January–February. Compare session 1, a single Nebraska cell, from a different period.\n\nThe manuscript's verdict: roughly a 10% chance that the match is a coincidence, far from conventional significance; climatology cannot be confidently told apart from “fortuitously recurrent events”. A good lesson in reading I_sig as a screening aid, not proof.\n\nAfter Fig. 12 of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "air.0.NCEP",
+        "box": [32.5, 62.5, 235, 295],
+        "mapzoom": [10, 80, 190, 330],
+        "disp": "anom",
+        "int": [22, 15],
+        "t0": 181,
+        "sig": 0.9,
+        "kind": "crest",
+        "band": [25, 140],
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

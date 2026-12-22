@@ -1,6 +1,7 @@
 // Time-series panel: box mean, harmonic fit and fit + deviations, with the
 // interval shaded and the EOF window (feature plus wings) marked.
 import { timeAxis, drawMonthAxis, bindTimeInteraction, TM } from './timeaxis.js';
+import { fitText } from './text.js';
 import { niceTicks } from './colormaps.js';
 import { NDAYS, intervalDays, dayLabel } from '../state.js';
 
@@ -84,9 +85,11 @@ export class SeriesView {
     c.save(); c.translate(12, (y0 + y1) / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center';
     c.fillText(units || '', 0, 0); c.restore();
     // title + legend
-    const legendLeft = this.legend(c, [['#111', 'box mean'], ['#1f5fa8', `${this.data.nharm}-harmonic fit`], ['#e07b00', 'mean + deviations']]);
+    const narrow = this.w < 620;
+    const legendLeft = this.legend(c, narrow ? [['#111', 'mean'], ['#1f5fa8', 'fit'], ['#e07b00', '+HF']]
+      : [['#111', 'box mean'], ['#1f5fa8', `${this.data.nharm}-harmonic fit`], ['#e07b00', 'mean + HF']]);
     c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 12px system-ui, sans-serif'; c.fillStyle = '#222';
-    c.fillText(title || '', TM.left, TOP / 2, Math.max(40, legendLeft - TM.left - 12));
+    fitText(c, title || '', TM.left, TOP / 2, legendLeft - TM.left - 12);
   }
 
   legend(c, items) {

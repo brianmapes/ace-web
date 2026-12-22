@@ -1,6 +1,7 @@
 // Map panel: pixel image of a field in lat-lon or polar projection, with
 // coastlines, graticule, colour bar, box rubber-banding, zoom and hover readout.
 import { makeProjection } from './projection.js';
+import { fitText } from './text.js';
 import { MAPS, niceTicks, degreeTicks } from './colormaps.js';
 import { dayLabel } from '../state.js';
 
@@ -27,7 +28,11 @@ export class MapView {
   setCoast(lines) { this.coast = lines; this.redraw(); }
 
   // data: {ds, field, cmap, vmin, vmax, title, units}
-  setData(data) { this.data = data; this.image = null; this.redraw(); }
+  setData(data) {
+    this.data = data; this.image = null;
+    this.canvas.setAttribute('aria-label', `Map: ${data.title || ''}. Arrow keys move the box, shift+arrows resize it, plus and minus zoom.`);
+    this.redraw();
+  }
   setState(st) {
     const keys = ['proj', 'lonc', 'mapzoom', 'pedge'];
     const viewChanged = !this.st || keys.some((k) => JSON.stringify(this.st[k]) !== JSON.stringify(st[k]));
@@ -48,7 +53,7 @@ export class MapView {
   }
 
   proj() {
-    return makeProjection(this.st, { x0: M.left, y0: M.top, w: this.w - M.left - M.right, h: this.h - M.top - M.bottom });
+    return makeProjection(this.st, { x0: M.left, y0: M.top, w: this.w - M.left - M.right, h: this.h - M.top - (this.data?.kind2d ? 72 : M.bottom) });
   }
 
   // ---------------------------------------------------------------- render
@@ -121,7 +126,7 @@ export class MapView {
 
   drawTitle(c) {
     c.fillStyle = '#222'; c.font = '600 13px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.fillText(this.data.title || '', M.left, M.top / 2 + 1, this.w - M.left - M.right);
+    fitText(c, this.data.title || '', M.left, M.top / 2 + 1, this.w - M.left - M.right);
   }
 
   drawColorbar(c) {
@@ -331,6 +336,7 @@ export class MapView {
       this.redraw();
     });
     cv.addEventListener('dblclick', () => this.cb.onZoom?.(null));
+    cv.addEventListener('keydown', (e) => this.onKey(e));
     cv.addEventListener('wheel', (e) => {
       if (!this.P) return;
       e.preventDefault();
@@ -352,6 +358,37 @@ export class MapView {
       const r = Math.hypot(d.x1 - P.cx, d.y1 - P.cy) / P.s;
       this.cb.onZoom?.([+Math.max(0.05, r).toFixed(4)]);
     }
+  }
+
+  // Keyboard: arrows move the box one cell, shift+arrows resize it, + - 0 zoom.
+  onKey(e) {
+    if (!this.P || !this.data || e.metaKey || e.ctrlKey || e.altKey) return;
+    const P = this.P;
+    if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_') {
+      const cx = P.kind === 'll' ? P.frame.x0 + P.frame.w / 2 : P.cx, cy = P.kind === 'll' ? P.frame.y0 + P.frame.h / 2 : P.cy;
+      this.wheelZoom(P, cx, cy, e.key === '+' || e.key === '=' ? 0.8 : 1.25);
+      e.preventDefault(); return;
+    }
+    if (e.key === '0') { this.cb.onZoom?.(null); e.preventDefault(); return; }
+    const dir = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+    if (!dir || !this.st.box) return;
+    e.preventDefault();
+    const ds = this.data.ds, b = this.st.box;
+    let j0 = ds.latIndex(Math.min(b[0], b[1])), j1 = ds.latIndex(Math.max(b[0], b[1]));
+    let lo0 = Math.min(b[2], b[3]), lo1 = Math.max(b[2], b[3]);
+    if (j0 < 0 || j1 < 0) return;
+    const top = ds.nlat - 1, d = ds.dlon;
+    if (e.shiftKey) {                       // resize from the north and east edges
+      if (dir[0]) j1 = Math.max(j0, Math.min(top, j1 + dir[0]));
+      if (dir[1] > 0 && lo1 - lo0 + d < 360) lo1 += d;
+      if (dir[1] < 0 && lo1 - d >= lo0 - 1e-9) lo1 -= d;
+    } else {
+      if (dir[0] > 0 && j1 < top) { j0++; j1++; }
+      if (dir[0] < 0 && j0 > 0) { j0--; j1--; }
+      lo0 += dir[1] * d; lo1 += dir[1] * d;
+    }
+    if (lo0 >= 360) { lo0 -= 360; lo1 -= 360; } else if (lo0 < 0) { lo0 += 360; lo1 += 360; }
+    this.cb.onBox?.([ds.lat[j0], ds.lat[j1], +lo0.toFixed(4), +lo1.toFixed(4)]);
   }
 
   wheelZoom(P, x, y, factor) {
@@ -430,4 +467,4 @@ export function lonLabel(t) {
   const L = +(((t % 360) + 540) % 360 - 180).toFixed(6);
   return L === 0 ? '0°' : Math.abs(L) === 180 ? '180°' : `${Math.abs(L)}°${L > 0 ? 'E' : 'W'}`;
 }
-function fmtTick(t) { return Math.abs(t) >= 1000 || (Math.abs(t) < 0.01 && t !== 0) ? t.toExponential(1) : String(+t.toPrecision(4)); }
+function fmtTick(t) { return Math.abs(t) >= 1e5 || (Math.abs(t) < 0.01 && t !== 0) ? t.toExponential(1) : String(+t.toPrecision(4)); }

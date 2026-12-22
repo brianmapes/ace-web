@@ -1,0 +1,25 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "23294e15-76b8-5d9a-9d05-48292b5ae741",
+      "title": "3. North American monsoon onset in OLR",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "The same onset map for the Americas. The North American monsoon (NAM) onset marches north-west along the Mexican Sierra Madre to Arizona by early July (red). Over the Caribbean and western Atlantic is a possible east-of-the-Americas counterpart (ENASM?), poorly known. The box is north-west Mexico.\n\nAfter Fig. 6b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "box": [25, 32.5, 250, 255],
+        "mapzoom": [5, 45, 235, 315],
+        "disp": "onset",
+        "kind": "fall",
+        "int": [150, 81],
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "73d68654-0331-5a43-a0d9-de4306fecbfe",
+      "title": "8. Wet March in the South Atlantic convergence zone",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "CMAP rainfall: HF anomaly (data minus the 2-harmonic fit) for March. The SACZ box (15–25S, 45–25W) is wetter in March than the smooth seasonal curve says, after a relatively dry February: a seasonal **stumble**. The manuscript checks it year by year (pentad histograms); that view will come with the Interannual tab.\n\nAfter Fig. 11a–b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "box": [-23.75, -16.25, 316.25, 333.75],
+        "mapzoom": [-42.5, -2.5, 275, 345],
+        "lonc": 0,
+        "disp": "anom",
+        "int": [74, 31],
+        "t0": 181,
+        "kind": "crest",
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

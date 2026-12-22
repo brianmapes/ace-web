@@ -11,7 +11,7 @@ import { dayLabel, NDAYS } from './state.js';
 
 const fieldSelect = (key, val) => `<label>Field <select data-key="${key}">
   <option value="total"${val === 'total' ? ' selected' : ''}>total</option>
-  <option value="dev"${val === 'dev' ? ' selected' : ''}>deviation from harmonic fit</option></select></label>`;
+  <option value="dev"${val === 'dev' ? ' selected' : ''}>HF (data − harmonic fit)</option></select></label>`;
 
 // Box block, optionally as deviations from the fit.
 async function boxField(ds, st, which) {
@@ -53,7 +53,7 @@ function hovTab(id, label, alongLat) {
           rows[y * NDAYS + t] = den ? num / den : NaN;
         }
       }
-      const what = st.tfield === 'dev' ? `deviation from ${st.nharm}-harmonic fit` : 'total';
+      const what = st.tfield === 'dev' ? `HF (data − ${st.nharm}-harmonic fit)` : 'total';
       view.setData({ rows, yv: alongLat ? b.latv : b.lonv, ...colourSpec(rows, st.tfield), units: ds.units,
         title: `${ds.name} ${what}: ${alongLat ? 'latitude' : 'longitude'} × day of year` });
     },
@@ -86,7 +86,7 @@ export const TABS = [
         const m = r.modes[+s.dataset.frac - 1]; s.textContent = m ? ` ${(m.frac * 100).toFixed(0)}%` : '';
       });
       const info = ctx.toolbarEl.querySelector('[data-info]');
-      if (info) info.textContent = `${kept} ${r.f > 1 ? `blocks of ${r.f}×${r.f} cells` : 'cells'} × ${r.nt} days (interval ± its span) · ${st.efield === 'dev' ? `deviations from ${st.nharm}-harmonic fit` : 'total field'}, window mean removed, √cos(lat) weights`;
+      if (info) info.textContent = `${kept} ${r.f > 1 ? `blocks of ${r.f}×${r.f} cells` : 'cells'} × ${r.nt} days (interval ± its span) · ${st.efield === 'dev' ? `HF (data − ${st.nharm}-harmonic fit)` : 'total field'}, window mean removed, √cos(lat) weights`;
     },
   },
   {

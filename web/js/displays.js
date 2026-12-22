@@ -18,7 +18,7 @@ export const DISPLAYS = [
     },
   },
   {
-    id: 'anom', label: 'Deviation from harmonic fit', cmap: 'diverging', symmetric: true,
+    id: 'anom', label: 'HF anomaly (data − harmonic fit)', cmap: 'diverging', symmetric: true,
     async compute(ds, st) {
       const days = intervalDays(st.int);
       const [mean, h] = await Promise.all([ds.meanMap(days), ds.harm()]);
@@ -34,7 +34,7 @@ export const DISPLAYS = [
         out[i] = mean[i] - fit;
       }
       return { field: out, units: ds.units,
-        title: `${ds.name} deviation from ${st.nharm}-harmonic fit, ${intervalTitle(st)}` };
+        title: `${ds.name} HF anomaly (data − ${st.nharm}-harmonic fit), ${intervalTitle(st)}` };
     },
   },
   {
@@ -47,7 +47,7 @@ export const DISPLAYS = [
       const days = intervalDays(st.int), pos = new Int16Array(365).fill(-1);
       days.forEach((d, k) => { pos[d] = k; });
       const want = { crest: [0, 1], dip: [0, -1], rise: [1, -1], fall: [1, 1] }[st.kind] || [1, -1];
-      const [b0, b1] = st.band || [25, 140], minsig = st.sig ?? 0.99;
+      const [b0, b1] = st.band || [25, 140], minsig = st.sig ?? 0.8;
       const n = ds.nlat * ds.nlon;
       const amp = new Float32Array(n), when = new Float32Array(n).fill(NaN);
       for (let r = 0; r < P.n; r++) {
@@ -63,7 +63,7 @@ export const DISPLAYS = [
       return {
         field: when, amp, amax, days, pos, valid, bg: st.bg || 'white', count: vals.length, units2: ds.units,
         units: 'date', hover: (i) => (!valid[i] ? 'no data' : amp[i] > 0 ? `${st.kind} on ${dayLabel(when[i])}, amplitude ${+amp[i].toPrecision(3)} ${ds.units}` : `no ${st.kind} event`),
-        title: `${ds.name}: ${st.kind} events, periods ${b0}–${b1} d, sig ≥ ${minsig}, ${intervalTitle(st)} (${vals.length} cells)`,
+        title: `${ds.name}: ${st.kind} events, periods ${b0}–${b1} d, I_sig ≥ ${minsig}, ${intervalTitle(st)} (${vals.length} cells)`,
       };
     },
   },

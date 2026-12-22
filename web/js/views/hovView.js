@@ -2,6 +2,7 @@
 // axis, with the interval marked. Dragging sets the interval and shift-drag or
 // the wheel zooms time, as in the series panel.
 import { timeAxis, drawMonthAxis, bindTimeInteraction } from './timeaxis.js';
+import { fitText } from './text.js';
 import { MAPS, niceTicks, degreeTicks } from './colormaps.js';
 import { NDAYS, intervalDays } from '../state.js';
 
@@ -109,7 +110,7 @@ export class HovView {
     for (const t of niceTicks(vmin, vmax, 5)) c.fillText(String(+t.toPrecision(4)), bx + bw + 3, y1 - (t - vmin) / span * (y1 - y0));
     c.textBaseline = 'bottom'; c.fillText(units || '', bx - 4, y0 - 3);
     c.font = '600 12px system-ui, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#222';
-    c.fillText(title || '', ax.x0, TOP / 2, ax.w - 10);
+    fitText(c, title || '', ax.x0, TOP / 2, ax.w - 10);
   }
 
   drawInterval(c, ax, y0, y1) {

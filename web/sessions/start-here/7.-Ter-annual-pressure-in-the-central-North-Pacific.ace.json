@@ -1,0 +1,24 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "71a58f7d-8a8d-5143-82c1-38a79855b7ca",
+      "title": "7. Ter-annual pressure in the central North Pacific",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "Sea-level pressure in the central North Pacific (30–50N, 170E–155W). The HF component has three bumps a year, a large ter-annual (~120-day) signal that the annual and semiannual harmonics cannot represent. The map shows the semiannual amplitude for comparison.\n\nAfter Fig. 9b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "slp.0.NCEP",
+        "box": [30, 50, 170, 205],
+        "mapzoom": [0, 70, 120, 260],
+        "disp": "a2amp",
+        "int": [181, 41],
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

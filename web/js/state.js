@@ -13,9 +13,9 @@ export const DEFAULTS = {
   t0: 0,                  // first day shown on time axes
   disp: 'mean',
   nharm: 2,
-  kind: 'rise', band: [25, 140], sig: 0.99, bg: 'white',
+  kind: 'rise', band: [25, 140], sig: 0.8, bg: 'white',
   tab: 'lattime',
-  tfield: 'total',        // lat-time / lon-time field: 'total' | 'dev' (deviation from the fit)
+  tfield: 'total',        // lat-time / lon-time field: 'total' | 'dev' (HF: data minus the harmonic fit)
   efield: 'dev',          // EOF field: 'dev' | 'total'
   emode: 1,               // EOF mode shown (1-3)
 };

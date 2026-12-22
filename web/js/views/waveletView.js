@@ -1,6 +1,7 @@
 // Wavelet panel: |W| of the deviations over (day, period), long periods at the
 // top, significant peaks marked by event type. Shares the series' time axis.
 import { timeAxis, drawMonthAxis, bindTimeInteraction, TM } from './timeaxis.js';
+import { fitText } from './text.js';
 import { MAPS, robustRange } from './colormaps.js';
 import { NDAYS, dayLabel } from '../state.js';
 
@@ -104,7 +105,7 @@ export class WaveletView {
     // interval
     this.drawIntervalLines(c, ax, y0, y1);
     // peaks with sig >= st.sig
-    const minsig = this.st.sig ?? 0.99;
+    const minsig = this.st.sig ?? 0.8;
     for (const p of peaks) {
       if (p.sig < minsig) continue;
       const ev = EVENTS[eventOf(p)];
@@ -122,14 +123,16 @@ export class WaveletView {
     c.fillText('period (days)', 0, 0); c.restore();
     // title, legend, note
     c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '600 12px system-ui, sans-serif'; c.fillStyle = '#222';
-    c.fillText(`Wavelet |W| of deviations · peaks with sig ≥ ${minsig}`, TM.left, TOP / 2, this.w * 0.5);
     let x = this.w - TM.right;
     c.font = '11px system-ui, sans-serif';
+    const narrow = this.w < 620;
     for (const key of ['fall', 'rise', 'dip', 'crest']) {
-      const ev = EVENTS[key], tw = c.measureText(ev.label).width;
-      x -= tw; c.fillStyle = '#333'; c.fillText(ev.label, x, TOP / 2);
-      x -= 10; marker(c, x, TOP / 2, ev, 4); x -= 12;
+      const ev = EVENTS[key], tw = narrow ? 0 : c.measureText(ev.label).width;
+      x -= tw; c.fillStyle = '#333'; if (!narrow) c.fillText(ev.label, x, TOP / 2);
+      x -= 10; marker(c, x, TOP / 2, ev, 4); x -= narrow ? 6 : 12;
     }
+    c.font = '600 12px system-ui, sans-serif'; c.fillStyle = '#222';
+    fitText(c, narrow ? `Wavelet |W| · I_sig ≥ ${minsig}` : `Wavelet |W| of HF · peaks with I_sig ≥ ${minsig}`, TM.left, TOP / 2, x - TM.left - 8);
     if (this.note) {
       c.font = '600 11px system-ui, sans-serif'; c.textAlign = 'left'; c.textBaseline = 'middle';
       const tw = c.measureText(this.note).width;
@@ -163,7 +166,7 @@ export class WaveletView {
     const j = Math.max(0, Math.min(ns - 1, Math.round((lp - lp0) / (lp1 - lp0) * (ns - 1))));
     let near = null, best = 12;
     for (const p of peaks) {
-      if (p.sig < (this.st.sig ?? 0.99)) continue;
+      if (p.sig < (this.st.sig ?? 0.8)) continue;
       for (const du of this.ax.copies(p.day)) {
         const dist = Math.hypot(this.ax.toX(du) - h.x, this.periodY(p.period) - h.y);
         if (dist < best) { best = dist; near = p; }

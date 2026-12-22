@@ -71,10 +71,10 @@ when a box crosses the map seam.
 | `nharm` | `2` | harmonics in the fit: 1 (annual) or 2 (annual + semiannual) |
 | `kind` | `rise` | onset map event: `rise`, `fall`, `crest`, `dip` |
 | `band` | `[25, 140]` | onset map: wavelet periods (days) |
-| `sig` | `0.99` | wavelet peaks shown, and onset events used, at this local significance or above |
+| `sig` | `0.8` | wavelet peaks shown, and onset events used, at this significance index (I_sig) or above. A screening aid, not a p-value |
 | `bg` | `white` | onset map background: `white` or `black` |
 | `tab` | `lattime` | lower tab: `lattime`, `lontime`, `eof`, `interann` |
-| `tfield` | `total` | lat-time / lon-time field: `total` or `dev` (deviation from the fit) |
+| `tfield` | `total` | lat-time / lon-time field: `total` or `dev` (the HF component: data minus the harmonic fit) |
 | `efield` | `dev` | EOF field: `dev` or `total` |
 | `emode` | `1` | EOF mode shown: 1, 2 or 3 |
 

@@ -19,7 +19,7 @@
   <label title="Physical field">Field <select id="pick-field"></select></label>
   <label title="Level in hPa; 0 means surface or column-integrated">Level <select id="pick-level"></select></label>
   <label title="What the map shows">Display <select id="pick-disp"></select></label>
-  <label title="Harmonics removed for deviations and the wavelet residual">Fit
+  <label title="Harmonics removed to leave the HF (high-frequency) component that the wavelet analyses">Fit
     <select id="pick-nharm"><option value="2">annual + semiannual</option><option value="1">annual only</option></select></label>
   <span id="onset-ctl" hidden>
     <label title="Which wavelet event to map: rise = steepest increase, fall = steepest decrease, crest = local maximum, dip = local minimum">event
@@ -35,7 +35,7 @@
   <span id="int-label" class="muted"></span>
   <label title="First day shown on the time axes">year from
     <select id="pick-t0"><option value="0">1 Jan</option><option value="181">1 Jul</option></select></label>
-  <label title="Wavelet peaks shown when their local significance is at least this">peaks sig ≥
+  <label title="Significance index I_sig: a screening aid against red noise, not a p-value. Events at or above this are shown.">peaks I<sub>sig</sub> ≥
     <select id="pick-sig"><option>0.8</option><option>0.9</option><option>0.95</option><option>0.99</option></select></label>
   <span class="sep"></span>
   <label title="Map projection">Map
@@ -45,6 +45,8 @@
   <button id="btn-fullmap" title="Zoom the map back out (or double-click the map)">⤢ full map</button>
   <span class="grow"></span>
   <span id="status" class="muted" aria-live="polite"></span>
+  <a id="lnk-help" class="hbtn" href="help.html" target="_blank" rel="noopener" title="Help (opens in a new tab; key ?)">Help</a>
+  <button id="btn-about" title="About ACE, its data and how to cite it">About</button>
 </header>
 <div id="resume" class="notice" hidden></div>
 <div id="sessionbar" hidden></div>
@@ -67,6 +69,14 @@
   <p class="small muted drawer-foot">Sessions are plain <code>.ace.json</code> text files: export them to keep, email or publish them.
     Cmd/Ctrl-click a title to open it in a new tab.</p>
 </aside>
+
+<dialog id="dlg-about" aria-labelledby="about-title">
+  <form method="dialog">
+    <h3 id="about-title">ACE: the Annual Cycle Explorer</h3>
+    <div id="about-body"></div>
+    <div class="buttons"><a href="help.html" target="_blank" rel="noopener">Help</a><button class="primary">Close</button></div>
+  </form>
+</dialog>
 
 <dialog id="dlg-save">
   <form method="dialog">
@@ -113,6 +123,7 @@
 <main id="layout">
   <section id="panel-map" class="panel">
     <div class="panel-body" id="map"></div>
+    <a class="qhelp" href="help.html#map" target="_blank" rel="noopener" title="Help: the map" aria-label="Help: the map">?</a>
     <div class="readout" id="map-readout">Drag on the map to choose a box · shift-drag or wheel to zoom · double-click to zoom out</div>
   </section>
   <div class="divider v" data-split="cols" title="Drag to resize"></div>
@@ -120,10 +131,12 @@
     <div class="panel-body" id="series"></div>
     <div class="divider h inner" data-split="right" title="Drag to resize"></div>
     <div class="panel-body" id="wavelet"></div>
+    <a class="qhelp" href="help.html#series" target="_blank" rel="noopener" title="Help: time series and wavelet" aria-label="Help: time series and wavelet">?</a>
     <div class="readout" id="ts-readout">Drag across the time series or wavelet to choose an interval · shift-drag or wheel to zoom time · double-click to zoom out</div>
   </section>
   <div class="divider h" data-split="rows" title="Drag to resize"></div>
   <section id="panel-tabs" class="panel">
+    <a class="qhelp top" href="help.html#tabs" target="_blank" rel="noopener" title="Help: lower tabs" aria-label="Help: lower tabs">?</a>
     <nav class="tabs" role="tablist" id="tabbar"></nav>
     <div class="panel-body" id="tabbody"></div>
   </section>

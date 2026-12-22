@@ -1,12 +1,344 @@
 {
  "format": "ace-session-index/1",
- "generated": "2026-12-22T03:23:27Z",
+ "generated": "2026-12-22T06:23:00Z",
  "folders": [
+  "Start here",
   "IDL sessions (2006)",
   "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
   "IDL sessions (2006)/Miscellaneous"
  ],
  "sessions": [
+  {
+   "path": "start-here/1.-Nebraska-temperature-the-seasons-strides-and-stumbles.ace.json",
+   "id": "64b85a25-c223-58fc-8c22-c2d27d5531d8",
+   "title": "1. Nebraska temperature: the seasons' strides and stumbles",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "One 2.5° cell in Nebraska (42.5N, 102.5W). The black curve is the average year of surface air temperature; the blue dashed curve is the smooth seasonal fit (annual + semiannual harmonics, the **strides**). The orange HF component is what is left: the wiggles the wavelet panel analyses.\n\nLook at the strong January–February wavelet power, near a 30-day period: is it a real feature of climate or a sampling accident? (See session 9.)\n\nThe map shows the phase of the annual harmonic as days after local summer solstice: oceans lag the sun by ~2 months, continents by ~1 month. Note the colour break at the equator, by definition.\n\nAfter Fig. 2 (series and wavelet) and Fig. 3 (map) of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "air.0.NCEP",
+    "box": [
+     42.5,
+     42.5,
+     257.5,
+     257.5
+    ],
+    "disp": "a1phase",
+    "int": [
+     181,
+     41
+    ],
+    "sig": 0.9,
+    "kind": "rise",
+    "band": [
+     25,
+     140
+    ],
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/2.-Asian-monsoon-onset-in-OLR.ace.json",
+   "id": "fffcdb67-0ca4-5def-9408-e50922c2d1b2",
+   "title": "2. Asian monsoon onset in OLR",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "An onset map: each cell is coloured by the date of its strongest significant HF **fall** in outgoing longwave radiation (OLR drop = deep clouds arriving) between about late April and early July. Hue = date, colour density = size of the step, white = no event with I_sig ≥ 0.8 at periods of 25–140 days.\n\nFollow the arrows of the manuscript: the Indian summer monsoon (ISM) sweeps north over the Arabian Sea and the Bay of Bengal; the East Asian (EASM) onset moves north to China, Korea and Japan; the western North Pacific monsoon (WNPM) spreads east later. The box (Arabian Sea, 10–20N, 65–75E) shows the abrupt late-May drop in its series.\n\nAfter Figs. 5 and 6a of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "box": [
+     10,
+     20,
+     65,
+     75
+    ],
+    "mapzoom": [
+     0,
+     45,
+     45,
+     160
+    ],
+    "disp": "onset",
+    "kind": "fall",
+    "int": [
+     150,
+     81
+    ],
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/3.-North-American-monsoon-onset-in-OLR.ace.json",
+   "id": "23294e15-76b8-5d9a-9d05-48292b5ae741",
+   "title": "3. North American monsoon onset in OLR",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "The same onset map for the Americas. The North American monsoon (NAM) onset marches north-west along the Mexican Sierra Madre to Arizona by early July (red). Over the Caribbean and western Atlantic is a possible east-of-the-Americas counterpart (ENASM?), poorly known. The box is north-west Mexico.\n\nAfter Fig. 6b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "box": [
+     25,
+     32.5,
+     250,
+     255
+    ],
+    "mapzoom": [
+     5,
+     45,
+     235,
+     315
+    ],
+    "disp": "onset",
+    "kind": "fall",
+    "int": [
+     150,
+     81
+    ],
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/4.-Australian-monsoon-onset-in-OLR.ace.json",
+   "id": "80926c7c-c42b-55fc-9c6c-dd58f29b3f07",
+   "title": "4. Australian monsoon onset in OLR",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "Southern-hemisphere onset, November–December: the OLR fall arrives over northern Australia and the islands to its north. The time axis starts on 1 July so the southern summer sits in the middle.\n\nAfter Fig. 6c of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "box": [
+     -17.5,
+     -12.5,
+     130,
+     135
+    ],
+    "mapzoom": [
+     -30,
+     5,
+     110,
+     160
+    ],
+    "disp": "onset",
+    "kind": "fall",
+    "int": [
+     320,
+     51
+    ],
+    "t0": 181,
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/5.-The-European-monsoon.ace.json",
+   "id": "d7c85b50-e1e3-550b-9613-b99a79834f4e",
+   "title": "5. The “European monsoon”",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "Even Europe has an onset of sorts (Roediger 1929, “Der Europäische Monsun”): the date of the strongest HF OLR fall in May–June progresses from the south-west to the north-east. Is it real? Check the series in a few boxes and compare neighbouring cells.\n\nAfter Fig. 6d of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "box": [
+     50,
+     55,
+     10,
+     20
+    ],
+    "mapzoom": [
+     35,
+     65,
+     -12.5,
+     42.5
+    ],
+    "lonc": 0,
+    "disp": "onset",
+    "kind": "fall",
+    "int": [
+     132,
+     55
+    ],
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/6.-Midsummer-drought-the-Gulf-of-Mexico-pressure-step.ace.json",
+   "id": "727546a7-8370-5939-8445-ccc5cb49aeb7",
+   "title": "6. Midsummer drought: the Gulf of Mexico pressure step",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "Sea-level pressure averaged over 20 May – 13 June. The box covers the Gulf of Mexico; its series shows a sharp HF **rise** in pressure in late June to July, the westward push of the Atlantic subtropical high that goes with the midsummer drought (veranillo, canícula) of Mexico and Central America.\n\nTry dragging the interval to 4–28 July and compare the map: the high has expanded west over the Gulf.\n\nAfter Figs. 8 and 9a of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "slp.0.NCEP",
+    "box": [
+     20,
+     30,
+     265,
+     277.5
+    ],
+    "mapzoom": [
+     5,
+     35,
+     255,
+     325
+    ],
+    "disp": "mean",
+    "int": [
+     151,
+     25
+    ],
+    "kind": "rise",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/7.-Ter-annual-pressure-in-the-central-North-Pacific.ace.json",
+   "id": "71a58f7d-8a8d-5143-82c1-38a79855b7ca",
+   "title": "7. Ter-annual pressure in the central North Pacific",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "Sea-level pressure in the central North Pacific (30–50N, 170E–155W). The HF component has three bumps a year, a large ter-annual (~120-day) signal that the annual and semiannual harmonics cannot represent. The map shows the semiannual amplitude for comparison.\n\nAfter Fig. 9b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "slp.0.NCEP",
+    "box": [
+     30,
+     50,
+     170,
+     205
+    ],
+    "mapzoom": [
+     0,
+     70,
+     120,
+     260
+    ],
+    "disp": "a2amp",
+    "int": [
+     181,
+     41
+    ],
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/8.-Wet-March-in-the-South-Atlantic-convergence-zone.ace.json",
+   "id": "73d68654-0331-5a43-a0d9-de4306fecbfe",
+   "title": "8. Wet March in the South Atlantic convergence zone",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "CMAP rainfall: HF anomaly (data minus the 2-harmonic fit) for March. The SACZ box (15–25S, 45–25W) is wetter in March than the smooth seasonal curve says, after a relatively dry February: a seasonal **stumble**. The manuscript checks it year by year (pentad histograms); that view will come with the Interannual tab.\n\nAfter Fig. 11a–b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "box": [
+     -23.75,
+     -16.25,
+     316.25,
+     333.75
+    ],
+    "mapzoom": [
+     -42.5,
+     -2.5,
+     275,
+     345
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "int": [
+     74,
+     31
+    ],
+    "t0": 181,
+    "kind": "crest",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
+  {
+   "path": "start-here/9.-The-January-Thaw-real-or-a-statistical-phantom.ace.json",
+   "id": "73a7cebf-4481-584a-a145-4833175263e3",
+   "title": "9. The January Thaw: real or a statistical phantom?",
+   "folder": "Start here",
+   "author": "B. Mapes",
+   "notes": "Surface air temperature over North America coast to coast, 32.5–62.5N. The HF curve has a small warm bump in late January, the old “January Thaw” (Marvin 1919), with wavelet power near 30 days in January–February. Compare session 1, a single Nebraska cell, from a different period.\n\nThe manuscript's verdict: roughly a 10% chance that the match is a coincidence, far from conventional significance; climatology cannot be confidently told apart from “fortuitously recurrent events”. A good lesson in reading I_sig as a screening aid, not proof.\n\nAfter Fig. 12 of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "created": "2026-12-21T00:00:00Z",
+   "state": {
+    "ds": "air.0.NCEP",
+    "box": [
+     32.5,
+     62.5,
+     235,
+     295
+    ],
+    "mapzoom": [
+     10,
+     80,
+     190,
+     330
+    ],
+    "disp": "anom",
+    "int": [
+     22,
+     15
+    ],
+    "t0": 181,
+    "sig": 0.9,
+    "kind": "crest",
+    "band": [
+     25,
+     140
+    ],
+    "nharm": 2
+   },
+   "modified": "2026-12-22T06:22:58Z"
+  },
   {
    "path": "idl-sessions-2006/Brazil_wetseason_CMAP.ace.json",
    "id": "40998417-58df-587d-bb7e-f99fa7484c6c",

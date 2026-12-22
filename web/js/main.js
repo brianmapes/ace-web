@@ -12,6 +12,7 @@ import { SeriesView } from './views/seriesView.js';
 import { WaveletView } from './views/waveletView.js';
 import { dayLabel, parseHash } from './state.js';
 import { initSessions } from './ui/sessions.js';
+import { initAbout } from './ui/about.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (msg, err) => { const s = $('status'); s.textContent = msg; s.className = err ? 'error' : 'muted'; };
@@ -21,6 +22,7 @@ async function main() {
   const h = parseHash(location.hash);
   const arrivedWithHash = Object.keys(h).length > 0;
   const initialRef = h.s || null;
+  const shortLink = !!h.s && Object.keys(h).length === 1;   // #s=lib:path alone: open that session's view
   const state = new State();
   initDividers($('layout'));
 
@@ -38,7 +40,8 @@ async function main() {
     if (want) status(`Dataset ${want} is not in the available sources; showing ${state.get('ds')}.`, true);
   }
   initControls(lib, state);
-  initSessions(state, lib, { arrivedWithHash, initialRef, status });
+  initSessions(state, lib, { arrivedWithHash, initialRef, shortLink, status });
+  initAbout(lib);
 
   const readout = $('map-readout');
   const map = new MapView($('map'), {
@@ -55,6 +58,23 @@ async function main() {
   coast.then((lines) => lines && map.setCoast(lines));
 
   let token = 0;
+  let lastMap = null;          // last scalar map, so a zoom can rescale its colours without recomputing
+  // Colour range from the cells in view: a zoomed map gets its own contrast.
+  function visibleField(ds, field, st) {
+    const z = st.mapzoom;
+    if (st.proj !== 'll' || !z || z.length !== 4) return field;
+    const { lats, lons } = ds.boxCells(z);
+    if (!lats.length || !lons.length) return field;
+    const out = [];
+    for (const j of lats) for (const i of lons) out.push(field[j * ds.nlon + i]);
+    return out;
+  }
+  function drawScalarMap() {
+    const { ds, disp, res } = lastMap, st = state.all;
+    let [vmin, vmax] = disp.range || robustRange(visibleField(ds, res.field, st));
+    if (disp.symmetric) { const m = Math.max(Math.abs(vmin), Math.abs(vmax)); vmin = -m; vmax = m; }
+    map.setData({ ds, field: res.field, cmap: disp.cmap, vmin, vmax, title: res.title, units: res.units });
+  }
   async function refreshMap() {
     const my = ++token;
     const st = state.all;
@@ -65,13 +85,13 @@ async function main() {
       const res = await disp.compute(ds, st);
       if (my !== token) return;              // a newer request superseded this one
       if (disp.kind2d) {
+        lastMap = null;
         map.setData({ ds, kind2d: true, ...res });
         status(`${ds.name} · ${res.count} cells with events · ${lib.byName.get(ds.name).source.name}`);
         return;
       }
-      let [vmin, vmax] = disp.range || robustRange(res.field);
-      if (disp.symmetric) { const m = Math.max(Math.abs(vmin), Math.abs(vmax)); vmin = -m; vmax = m; }
-      map.setData({ ds, field: res.field, cmap: disp.cmap, vmin, vmax, title: res.title, units: res.units });
+      lastMap = { ds, disp, res };
+      drawScalarMap();
       status(`${ds.name} · ${ds.nlat}×${ds.nlon} · ${lib.byName.get(ds.name).source.name}`);
     } catch (e) {
       if (my === token) status(String(e.message || e), true);
@@ -98,7 +118,7 @@ async function main() {
     onHover: (h) => {
       if (!h) { tsReadout.textContent = tsHint; return; }
       let s = `${dayLabel(h.day)} · period ${h.period.toFixed(1)} d · |W| ${fmt(h.absW)}`;
-      if (h.peak) s += `  ·  ${h.event} peak: ${dayLabel(h.peak.day)}, period ${h.peak.period.toFixed(1)} d, amp ${fmt(h.peak.amp)}, sig ${h.peak.sig.toFixed(3)}`;
+      if (h.peak) s += `  ·  ${h.event} peak: ${dayLabel(h.peak.day)}, period ${h.peak.period.toFixed(1)} d, amp ${fmt(h.peak.amp)}, I_sig ${h.peak.sig.toFixed(3)}`;
       tsReadout.textContent = s;
     },
   });
@@ -148,6 +168,29 @@ async function main() {
     }
   }
 
+  // keyboard on the time panels: arrows move / resize the interval
+  for (const cv of [series.canvas, wavelet.canvas]) {
+    cv.tabIndex = 0;
+    cv.setAttribute('aria-label', 'Time series and wavelet. Left and right arrows move the interval, up and down change its length.');
+    cv.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      let [c, n] = state.get('int');
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') c += (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 7 : 1);
+      else if (e.key === 'ArrowUp') n = Math.min(365, n + 2);
+      else if (e.key === 'ArrowDown') n = Math.max(1, n - 2);
+      else return;
+      e.preventDefault();
+      state.set({ int: [((c % 365) + 365) % 365, n] });
+    });
+  }
+  // global keys: ? help, / search sessions (not while typing)
+  document.addEventListener('keydown', (e) => {
+    const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (typing || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
+    if (e.key === '?') { e.preventDefault(); window.open('help.html', '_blank', 'noopener'); }
+    if (e.key === '/') { e.preventDefault(); if ($('drawer').hidden) $('btn-sessions').click(); $('drawer-search').focus(); }
+  });
+
   map.setState(state.all);
   series.setState(state.all);
   wavelet.setState(state.all);
@@ -157,6 +200,7 @@ async function main() {
     wavelet.setState(st);
     const onsetKeys = state.get('disp') === 'onset' ? ['kind', 'band', 'sig', 'bg'] : [];
     if (changed.some((k) => ['ds', 'disp', 'int', 'nharm', ...onsetKeys].includes(k))) refreshMap();
+    else if (lastMap && changed.some((k) => ['mapzoom', 'proj'].includes(k))) drawScalarMap();
     if (changed.some((k) => ['ds', 'box', 'nharm'].includes(k))) refreshBox();
   });
   refreshMap();

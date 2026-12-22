@@ -113,3 +113,30 @@ dialog td input { width: 100%; box-sizing: border-box; font: inherit; }
 body.dropping::after { content: 'Drop .ace.json session files to import them'; position: fixed; inset: 0; z-index: 50;
   display: flex; align-items: center; justify-content: center; font-size: 22px; background: rgba(31,95,168,.15);
   border: 4px dashed #1f5fa8; pointer-events: none; }
+
+/* help and about */
+.panel { position: relative; }
+.qhelp { position: absolute; right: 6px; bottom: 3px; z-index: 2; width: 18px; height: 18px; line-height: 18px; text-align: center;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: #1f5fa8; font-weight: 600; font-size: 12px; text-decoration: none; }
+.qhelp:hover, .qhelp:focus { background: #eef3fa; }
+.qhelp.top { top: 6px; bottom: auto; }
+.readout { padding-right: 30px; }
+a.hbtn { color: inherit; text-decoration: none; border: 1px solid #bbb; border-radius: 3px; padding: 1px 8px; background: #f6f6f6; }
+a.hbtn:hover { background: #eaeaea; }
+#dlg-about { max-width: 640px; }
+#about-body p { margin: 6px 0; }
+#about-body ul { margin: 4px 0; padding-left: 20px; }
+#about-body li { margin: 3px 0; font-size: 14px; }
+#about-body h4 { margin: 12px 0 2px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+dialog .buttons a { align-self: center; margin-right: auto; }
+:focus-visible { outline: 2px solid #1f5fa8; outline-offset: 1px; }
+canvas:focus-visible { outline-offset: -2px; }
+
+/* compact header: the status line shrinks instead of taking a row of its own */
+#controls .grow { display: none; }
+#status { flex: 1 1 120px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+@media (max-width: 1200px) {
+  #controls { gap: 4px 8px; padding: 4px 8px; font-size: 12px; }
+  #controls .sep { display: none; }
+  #int-label { display: none; }
+}

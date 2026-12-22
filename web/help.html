@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE help: Annual Cycle Explorer</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #666; --line: #ddd; --accent: #1f5fa8; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); margin: 0; background: #fafafa; }
+  .wrap { display: grid; grid-template-columns: 230px minmax(0, 760px); gap: 40px; max-width: 1080px; margin: 0 auto; padding: 24px; }
+  nav { position: sticky; top: 16px; align-self: start; font-size: 14px; }
+  nav a { display: block; padding: 3px 0; color: var(--accent); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav .back { margin-bottom: 14px; font-weight: 600; }
+  main { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 36px 40px; }
+  h1 { font-size: 28px; margin: 20px 0 4px; }
+  h2 { font-size: 21px; margin: 36px 0 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p, li { max-width: 68ch; }
+  .lede { color: var(--muted); font-size: 18px; margin-top: 0; }
+  code, kbd { font: 14px ui-monospace, Menlo, monospace; background: #f1f1f3; padding: 1px 5px; border-radius: 4px; }
+  kbd { border: 1px solid #ccc; border-bottom-width: 2px; }
+  table { border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 10px; border-bottom: 1px solid var(--line); }
+  th { background: #f6f6f8; }
+  .tip { background: #eef3fa; border-left: 4px solid var(--accent); padding: 8px 14px; border-radius: 4px; }
+  .marks span { display: inline-block; width: 1.4em; text-align: center; font-weight: bold; }
+  a { color: var(--accent); }
+  @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } nav { position: static; } main { padding: 4px 18px 30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Help contents">
+  <a class="back" href="./">← Back to ACE</a>
+  <a href="#start">Quick start</a>
+  <a href="#map">The map</a>
+  <a href="#series">Time series</a>
+  <a href="#wavelet">Wavelet panel</a>
+  <a href="#tabs">Lower tabs</a>
+  <a href="#displays">Map displays</a>
+  <a href="#onset">Onset (event-date) maps</a>
+  <a href="#method">How the analysis works</a>
+  <a href="#sessions">Sessions: saving and sharing</a>
+  <a href="#compare">Comparing datasets</a>
+  <a href="#keys">Mouse and keyboard</a>
+  <a href="#data">Data and editions</a>
+  <a href="#trouble">Troubleshooting</a>
+</nav>
+<main>
+<h1>Annual Cycle Explorer</h1>
+<p class="lede">ACE explores the average year: the daily climatology of a weather or climate field at every place on Earth.
+It helps you find and map the sharp changes inside the annual cycle, such as monsoon onsets, midsummer droughts and
+jet-stream jumps, which a smooth seasonal curve hides.</p>
+
+<p>Everything is visual and linked. Choose a place on the map and see its year as a time series. Choose a time of
+year on the series and see it as a map. Every view has its own link, and you can save any view with notes as a
+<em>session</em>.</p>
+
+<h2 id="start">Quick start</h2>
+<ol>
+  <li><b>Pick data</b> in the header: <i>Source</i> (e.g. NCEP reanalysis, CMAP rainfall, NOAA OLR), <i>Field</i> and
+    <i>Level</i> (in hPa; 0 means the surface or a column total).</li>
+  <li><b>Drag a box on the map.</b> The time-series panel shows that box's average year, and the wavelet panel below
+    it shows where in the year the sharp changes happen.</li>
+  <li><b>Drag across the time series</b> to choose a time of year (the <i>interval</i>). The map shows that interval.</li>
+  <li><b>Change the display</b> (header, <i>Display</i>) to see the mean, the HF anomaly (the departure from the smooth seasonal curve),
+    harmonic amplitudes and phases, or an <a href="#onset">onset map</a>.</li>
+  <li><b>Open a session</b> from <i>☰ Sessions</i> to see worked examples (the <i>Start here</i> folder walks through the classic cases), or save your own with <i>Save view…</i>.</li>
+</ol>
+<p class="tip">Lost? Double-click the map or the time series to zoom back out. The link in the address bar always
+reproduces exactly what you see, so you can bookmark it or send it to someone.</p>
+
+<h2 id="map">The map</h2>
+<p>A pixel map of the chosen field, one colour per grid cell, with coastlines. The title says what is shown and for
+which interval, and the colour bar underneath gives the values. Hover over the map to read the value of a cell
+in the line below the map.</p>
+<ul>
+  <li><b>Drag</b> to select the analysis box (the black-and-white rectangle). It snaps to grid cells. A click without
+    dragging selects a single cell.</li>
+  <li><b>Shift-drag</b> or use the <b>scroll wheel</b> to zoom. <b>Double-click</b>, or press <i>⤢ full map</i>, to zoom out.</li>
+  <li><i>Map</i> chooses the projection: lat–lon, or north or south polar views (Lambert equal-area, so high-latitude
+    regions keep their true areas). In polar views you still drag a latitude–longitude box; it appears as a sector.</li>
+  <li><i>centre</i> sets the longitude in the middle of the map. A box may cross the edge of the map: it wraps around.</li>
+</ul>
+
+<h2 id="series">Time series</h2>
+<p>The box average for each day of the year, weighted by the area of each grid cell (cosine of latitude), skipping
+missing values.</p>
+<ul>
+  <li><b>Black:</b> the box mean. <b>Blue dashed:</b> the smooth seasonal curve, a fit of the annual harmonic, or the annual plus
+    semiannual harmonics (header <i>Fit</i>). <b>Orange:</b> the mean plus the <em>HF</em> (high-frequency) component, the data minus that fit: the
+    sharper features the wavelet analyses.</li>
+  <li>The shaded band is the <b>interval</b>. The dotted lines on either side mark the <b>EOF window</b>: the
+    interval plus one interval-length on each side.</li>
+  <li><b>Drag</b> to choose a new interval; <b>shift-drag</b> or the wheel zooms the time axis; double-click zooms out.
+    The interval can also be typed in the header (<i>Interval</i> = centre day, <i>± span</i> = length in days).</li>
+  <li><i>year from</i> starts the time axis on 1 January or 1 July. Choose 1 July for southern-hemisphere summers.
+    Intervals may run across the end of the year.</li>
+</ul>
+
+<h2 id="wavelet">Wavelet panel</h2>
+<p>A map of where in the year, and at what time scale, the HF component (the deviations from the seasonal curve) varies most. Time runs
+across (shared with the series above), and the period of the wavelet (in days) runs up, with long periods at the
+top. Bright colours mean strong variation. The dashed lines mark the 10- and 180-day limits used for events.</p>
+<p>Symbols mark the strongest <b>events</b>: local maxima of the wavelet, shown when their significance index I<sub>sig</sub> is at
+least <i>peaks I<sub>sig</sub> ≥</i> (default 0.8).</p>
+<table class="marks">
+  <tr><th>Symbol</th><th>Event</th><th>Meaning</th></tr>
+  <tr><td><span style="color:#d40000">◆</span></td><td>crest</td><td>a local maximum of the HF component</td></tr>
+  <tr><td><span style="color:#1f4fd8">◆</span></td><td>dip</td><td>a local minimum</td></tr>
+  <tr><td><span style="color:#14803c">■</span></td><td>rise</td><td>the steepest increase</td></tr>
+  <tr><td><span style="color:#e07b00">■</span></td><td>fall</td><td>the steepest decrease</td></tr>
+</table>
+<p>Hover to read the date, period, wavelet amplitude and the details of the nearest event. When the box is a single
+grid cell, a ✓ badge confirms that the browser's calculation reproduces the stored survey for that cell exactly:
+the box analysis and the maps use the same algorithm.</p>
+
+<h2 id="tabs">Lower tabs</h2>
+<h3>Lat–time and Lon–time</h3>
+<p>The box's field over the year as a function of latitude (averaged over the box's longitudes) or of longitude
+(averaged over its latitudes, area-weighted). <i>Field</i> chooses the total or the HF component (data minus the seasonal fit).
+These panels share the time axis of the series, and you can drag in them to set the interval. Use a tall box for
+lat–time (e.g. monsoon rain bands moving north) and a wide box for lon–time.</p>
+<h3>EOF</h3>
+<p>The main patterns of change inside the box during the EOF window (the interval and one interval-length on each
+side). EOF 1 is the pattern that explains the most variance, then EOF 2 and EOF 3. The percentage of variance is on
+each button.</p>
+<ul>
+  <li><b>Left:</b> the pattern, in field units per standard deviation of its time series (red and blue have
+    opposite signs). <b>Right:</b> the principal component (PC), its time series in standard-deviation units, with the
+    interval shaded.</li>
+  <li>Details: the HF component (or the total field) have each cell's window mean removed and are weighted by
+    √cos(latitude). Boxes larger than 250 cells are first averaged into blocks of cells. The sign is chosen so that the
+    area-weighted pattern is positive overall.</li>
+</ul>
+<h3>Interannual</h3>
+<p>Reserved for day-of-year × year anomaly plots, which need multi-year data. It will work with datasets that
+include them, in Pro mode first.</p>
+
+<h2 id="displays">Map displays</h2>
+<table>
+  <tr><th>Display</th><th>Shows</th></tr>
+  <tr><td>Mean over interval</td><td>The average over the days of the interval.</td></tr>
+  <tr><td>Deviation from harmonic fit</td><td>The interval mean minus the smooth seasonal curve over the same days.
+    Red is above the curve, blue below.</td></tr>
+  <tr><td>Annual / semiannual amplitude</td><td>The full amplitude of each harmonic (half the peak-to-trough range of that sine wave).</td></tr>
+  <tr><td>Annual / semiannual phase</td><td>When the harmonic peaks, in days after the <em>local</em> summer solstice:
+    21 June north of the equator, 21 December south of it. So the colours break at the equator by design.</td></tr>
+  <tr><td>Event dates (onset map)</td><td>See below.</td></tr>
+</table>
+
+<h2 id="onset">Onset (event-date) maps</h2>
+<p>For each grid cell, the date of its strongest significant wavelet event of a chosen type within the interval.
+This is how ACE maps monsoon onsets and other sudden seasonal transitions.</p>
+<ul>
+  <li><b>Colour (hue)</b> is the date within the interval, from early (purple-blue) to late (red). <b>Lightness</b> is the size of the
+    event: weak events fade into the background (white or black, header <i>bg</i>). The two-dimensional colour bar
+    shows both.</li>
+  <li><i>event</i> chooses rise, fall, crest or dip. For example, a monsoon onset is a <b>rise</b> in rainfall or a
+    <b>fall</b> in outgoing longwave radiation (OLR).</li>
+  <li><i>periods</i> limits the time scale of the events (default 25–140 days, which keeps the seasonal changes and drops brief
+    weather), and <i>peaks I<sub>sig</sub> ≥</i> sets the significance index required (default 0.8, as in Mapes et al. 2005).</li>
+  <li>Cells with no qualifying event show the background colour; cells with no data are grey.</li>
+</ul>
+
+<h2 id="method">How the analysis works</h2>
+<p>Every map and every box use exactly the same steps, so a single-cell box reproduces the map values.</p>
+<ol>
+  <li><b>Climatology.</b> Each dataset is a long-term daily average year of 365 days. Pentad (5-day) data are spread
+    to daily values first.</li>
+  <li><b>Seasonal fit.</b> The mean and the first two harmonics (periods of 365 and 182.5 days) are taken from the
+    Fourier transform. The <em>HF</em> (high-frequency) component is the data minus the mean, the annual harmonic, and, unless <i>Fit</i> says
+    annual only, the semiannual harmonic. In the language of Mapes et al. (2005) the harmonics are the seasons'
+    <em>strides</em>; the HF component holds the <em>steps</em> (rapid onsets) and <em>stumbles</em> (brief reversals).</li>
+  <li><b>Wavelet.</b> The HF component is analysed with a Paul wavelet (order 4), treating the year as periodic: 61 scales from
+    2 days, 8 per octave, following Torrence &amp; Compo (1998).</li>
+  <li><b>Events.</b> Local maxima of the wavelet's real part squared (crests and dips) and imaginary part squared
+    (rises and falls), with periods from 10 to 180 days. (The 2005 manuscript tested 8–140 days; the stored surveys use the wider range,
+    and the onset maps default to 25–140.)</li>
+  <li><b>Significance.</b> Each event is tested against red noise with the lag-1 autocorrelation and the variance of
+    a 91-day window around it, giving the significance index I<sub>sig</sub> between 0 and 1 (a chi-square test with one degree of freedom on the
+    real or imaginary power). The stored surveys keep events at 0.80 or above.</li>
+  <li><b>A word of caution.</b> I<sub>sig</sub> is a <em>screening</em> aid for finding features worth a closer look,
+    not proof that a feature is real. Thousands of cells and dates are searched, so some events pass by chance. A real
+    feature should look coherent in space, make physical sense, and show up in the individual years, not only in the
+    average. Climatology is shaggy; read it with a critical eye.</li>
+</ol>
+<p>The per-cell results are precomputed by <code>aceprep</code>, the Python preparation tool, which was checked
+against the original IDL program. Box analyses are computed in your browser with a line-by-line port. The test page
+(<a href="tests.html">tests.html</a>) compares the two.</p>
+
+<h2 id="sessions">Sessions: saving and sharing</h2>
+<p>A session is a saved view (dataset, box, interval, display and the rest) with a title, a folder and notes. Sessions
+are plain text files ending in <code>.ace.json</code>: you can email them, keep them in a shared folder, or edit them in
+a text editor. Their format is documented in <code>docs/session-format.md</code>.</p>
+<ul>
+  <li><b>☰ Sessions</b> opens the list. <b>Library</b> holds the published sessions, including the original 2006 ACE
+    sessions. <b>Workspace</b> holds the ones you saved in this browser. Search looks through titles, notes, folders, authors and
+    datasets.</li>
+  <li><b>Save view…</b> adds the current view to your workspace and can also download it as a file. The workspace lives only in
+    this browser, so <b>export</b> sessions you want to keep (the list says how many are not exported yet).</li>
+  <li><b>Import…</b>, or drop <code>.ace.json</code> files onto the page, to bring in sessions from colleagues. You can review
+    them first, and choose what happens when you already have one.</li>
+  <li><b>Select… → Export</b> downloads chosen sessions as one file. <b>Export for library…</b> also assigns library
+    folders, for whoever curates the published library.</li>
+  <li><b>Copy link</b> copies a link to exactly this view. Every session title is a link too: Cmd-click (Mac) or
+    Ctrl-click opens it in a new tab.</li>
+  <li>If you come back without a link, ACE offers to resume where you left off.</li>
+</ul>
+
+<h2 id="compare">Comparing datasets</h2>
+<p><b>Open with…</b> opens the same box, interval and display with another dataset (another source or level of the same
+field, or another field) in a new browser tab. Switch between the tabs to compare, for example, a model with
+observations.</p>
+
+<h2 id="keys">Mouse and keyboard</h2>
+<table>
+  <tr><th>Where</th><th>Action</th><th>Does</th></tr>
+  <tr><td>Map</td><td>drag · click</td><td>select box · select one cell</td></tr>
+  <tr><td></td><td>shift-drag · wheel · double-click</td><td>zoom in · zoom · zoom out</td></tr>
+  <tr><td></td><td><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td>move the box one cell</td></tr>
+  <tr><td></td><td><kbd>Shift</kbd> + arrows</td><td>make the box wider/narrower, taller/shorter</td></tr>
+  <tr><td></td><td><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></td><td>zoom in, zoom out, full map</td></tr>
+  <tr><td>Series, wavelet, lat/lon–time</td><td>drag · shift-drag · wheel · double-click</td><td>set interval · zoom time · zoom · full year</td></tr>
+  <tr><td>Series, wavelet</td><td><kbd>←</kbd> <kbd>→</kbd></td><td>move the interval a day (with <kbd>Shift</kbd>: a week)</td></tr>
+  <tr><td></td><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>lengthen or shorten the interval by 2 days</td></tr>
+  <tr><td>Anywhere</td><td><kbd>?</kbd> · <kbd>/</kbd> · <kbd>Esc</kbd></td><td>this help · search sessions · close panels</td></tr>
+</table>
+<p>Use <kbd>Tab</kbd> to move between the controls and panels; the map and series must have focus for their keys.
+Hover readouts also appear as text below each panel.</p>
+
+<h2 id="data">Data and editions</h2>
+<p>ACE reads one or more <em>sources</em>, each a folder of prepared datasets:</p>
+<ul>
+  <li><b>Starter</b>: a small, fast set published with the web app.</li>
+  <li><b>Full library</b>: all datasets, including climate models, on a public data host, with a citable archive.</li>
+  <li><b>Pro / local</b>: any folder on your own computer, served with <code>aceprep serve --source FOLDER</code>. This is how
+    work in progress and large or multi-year data are explored.</li>
+</ul>
+<p>Datasets are named <code>field.level.source</code>, e.g. <code>uwnd.200.NCEP</code> is the eastward wind at 200 hPa
+from the NCEP reanalysis. If a session needs a dataset that the current sources don't have, ACE says so. New datasets are
+prepared from any daily climatology (or multi-year daily data) with <code>aceprep build</code>; see
+<code>tools/python/README.md</code>.</p>
+<p>Units are those of the original files (e.g. CMAP rainfall in cm/day). Pentad datasets have their dates at the pentad
+centres in this version; the original IDL ACE placed them about 2 days earlier.</p>
+
+<h2 id="trouble">Troubleshooting</h2>
+<ul>
+  <li><b>The map or series says “the box contains no grid cells”</b>: the box is outside the dataset's region. Drag a new box.</li>
+  <li><b>“Dataset … is not in the available sources”</b>: the link or session uses a dataset from another edition. Try
+    <i>Open with…</i> for a similar one, or run ACE in Pro mode with the dataset's folder.</li>
+  <li><b>An onset map is nearly empty</b>: lower <i>peaks I<sub>sig</sub> ≥</i>, widen the <i>periods</i>, or lengthen the interval;
+    check the event type (an OLR drop is a <i>fall</i>).</li>
+  <li><b>Colours look washed out</b>: the colour scale skips the most extreme 2% at each end, so a few outliers don't hide
+    everything else, and it is taken from the area in view: zoom in for more contrast. Hover to read exact values.</li>
+  <li><b>My saved sessions are gone</b>: the workspace is kept by this browser only, and clearing site data removes it. Keep
+    exported <code>.ace.json</code> files.</li>
+</ul>
+<p style="color:var(--muted);margin-top:30px">References: Mapes, B. E., N. Buenning, and co-authors, 2005: Strides, steps
+and stumbles in the march of the seasons. Unpublished manuscript (submitted to <i>Bull. Amer. Meteor. Soc.</i>, 2004;
+revised 2005). The <i>Start here</i> sessions reproduce several of its figures.<br>Torrence, C. and G. P. Compo, 1998: A practical guide to wavelet analysis.
+<i>Bull. Amer. Meteor. Soc.</i>, 79, 61–78.</p>
+</main>
+</div>
+</body>
+</html>

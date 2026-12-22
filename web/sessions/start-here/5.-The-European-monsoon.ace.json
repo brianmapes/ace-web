@@ -1,0 +1,26 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "d7c85b50-e1e3-550b-9613-b99a79834f4e",
+      "title": "5. The “European monsoon”",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "Even Europe has an onset of sorts (Roediger 1929, “Der Europäische Monsun”): the date of the strongest HF OLR fall in May–June progresses from the south-west to the north-east. Is it real? Check the series in a few boxes and compare neighbouring cells.\n\nAfter Fig. 6d of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "box": [50, 55, 10, 20],
+        "mapzoom": [35, 65, -12.5, 42.5],
+        "lonc": 0,
+        "disp": "onset",
+        "kind": "fall",
+        "int": [132, 55],
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}

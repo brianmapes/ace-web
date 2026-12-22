@@ -1,0 +1,25 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "fffcdb67-0ca4-5def-9408-e50922c2d1b2",
+      "title": "2. Asian monsoon onset in OLR",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "An onset map: each cell is coloured by the date of its strongest significant HF **fall** in outgoing longwave radiation (OLR drop = deep clouds arriving) between about late April and early July. Hue = date, colour density = size of the step, white = no event with I_sig ≥ 0.8 at periods of 25–140 days.\n\nFollow the arrows of the manuscript: the Indian summer monsoon (ISM) sweeps north over the Arabian Sea and the Bay of Bengal; the East Asian (EASM) onset moves north to China, Korea and Japan; the western North Pacific monsoon (WNPM) spreads east later. The box (Arabian Sea, 10–20N, 65–75E) shows the abrupt late-May drop in its series.\n\nAfter Figs. 5 and 6a of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+      "created": "2026-12-21T00:00:00Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "box": [10, 20, 65, 75],
+        "mapzoom": [0, 45, 45, 160],
+        "disp": "onset",
+        "kind": "fall",
+        "int": [150, 81],
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "modified": "2026-12-22T06:22:58Z"
+    }
+  ]
+}
