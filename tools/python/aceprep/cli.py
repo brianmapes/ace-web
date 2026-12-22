@@ -131,6 +131,12 @@ def main(argv=None):
     s.set_defaults(func=lambda a: __import__("aceprep.serve", fromlist=["serve"]).serve(
         a.source, a.port, not a.no_browser))
 
+    pb = sub.add_parser("publish", help="assemble the static web site for an edition (see editions.yaml)")
+    pb.add_argument("edition", help="edition name in editions.yaml, e.g. starter")
+    pb.add_argument("--out", required=True, help="site folder (e.g. a clone of the GitHub Pages repository)")
+    pb.add_argument("--store", default="ace_store")
+    pb.set_defaults(func=lambda a: __import__("aceprep.publish", fromlist=["cmd_publish"]).cmd_publish(a))
+
     l = sub.add_parser("list", help="list datasets in the store")
     l.add_argument("--store", default="ace_store")
     l.set_defaults(func=cmd_list)

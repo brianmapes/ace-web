@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f5fa8%22/%3E%3Cpath d=%22M2 11 C5 11 6 4 9 4 S12 9 14 8%22 stroke=%22white%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACE help: Annual Cycle Explorer</title>
 <style>
@@ -42,6 +43,7 @@
   <a href="#onset">Onset (event-date) maps</a>
   <a href="#method">How the analysis works</a>
   <a href="#sessions">Sessions: saving and sharing</a>
+  <a href="#figures">Figures for publication</a>
   <a href="#compare">Comparing datasets</a>
   <a href="#keys">Mouse and keyboard</a>
   <a href="#data">Data and editions</a>
@@ -207,6 +209,22 @@ a text editor. Their format is documented in <code>docs/session-format.md</code>
   <li><b>Copy link</b> copies a link to exactly this view. Every session title is a link too: Cmd-click (Mac) or
     Ctrl-click opens it in a new tab.</li>
   <li>If you come back without a link, ACE offers to resume where you left off.</li>
+</ul>
+
+<h2 id="figures">Figures for publication</h2>
+<p><b>Figure…</b> (header) turns the current view into a figure file. It redraws the panels you choose at a journal
+size, independent of how the panels are sized on screen.</p>
+<ul>
+  <li><b>Panels</b>: tick map, time series, wavelet and the current lower tab, top to bottom, and set each one's height in
+    centimetres. They are stacked and labelled (a), (b), (c).</li>
+  <li><b>Width</b> 8.5 cm (one journal column), 12 cm or 17.5 cm (two columns); <b>text size</b> in points as printed.</li>
+  <li><b>SVG</b> keeps lines and text as vectors (with the data images embedded) for Illustrator or Inkscape, which can also
+    save PDF or EPS. <b>PNG</b> at 300 or 600 dpi has the print resolution recorded in the file.</li>
+  <li>Every figure file carries the link to its view and the view itself (as an ACE session) in its metadata, and can print
+    the link under the figure. <b>Drop a figure file on ACE</b> (or use <i>Import…</i>) to reopen exactly that view: a
+    figure is its own recipe.</li>
+  <li>A <b>suggested caption</b> describes what each panel shows, with the dataset, box, dates, fit and threshold. Edit it
+    and copy it.</li>
 </ul>
 
 <h2 id="compare">Comparing datasets</h2>

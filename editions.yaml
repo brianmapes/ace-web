@@ -1,0 +1,27 @@
+# Which datasets go into each published edition of ACE.
+# `aceprep publish <edition> --out FOLDER` assembles that edition as a static site.
+# Session library: every published edition includes all of web/sessions/.
+
+starter:
+  url: https://brianmapes.github.io/ace/        # public address; figures and links point here
+  source_name: ACE library
+  datasets:
+    # observations and reanalysis (1968-96 / 1979-96 / 1979-2002 climatologies from the 2006 ACE DVD)
+    - olr.0.NOAA
+    - precip.0.CMAP
+    - air.0.NCEP
+    - slp.0.NCEP
+    - vwnd.0.NCEP
+    - uwnd.850.NCEP
+    - uwnd.500.NCEP
+    - uwnd.200.NCEP
+    - vwnd.200.NCEP
+    - hgt.500.NCEP
+    - psi.850.NCEP
+    - psi.200.NCEP
+    - chi.200.NCEP
+    # computed: top-of-atmosphere insolation for a real orbit (derived_climatologies/code/insolation.py)
+    - insol.0.AD2000
+    - insol.0.LGM
+    - insol.0.LGMdiff
+  # kept local for now (experimental): Ks.200.NCEP raylat.200.NCEP raywest.200.NCEP rws.200.NCEP eady.700.NCEP

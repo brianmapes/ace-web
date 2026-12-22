@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f5fa8%22/%3E%3Cpath d=%22M2 11 C5 11 6 4 9 4 S12 9 14 8%22 stroke=%22white%22 stroke-width=%221.8%22 fill=%22none%22/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACE: Annual Cycle Explorer</title>
 <link rel="stylesheet" href="css/ace.css">
@@ -12,6 +13,7 @@
   <button id="btn-sessions" aria-expanded="false" aria-controls="drawer" title="Saved views: the published library and your workspace">☰ Sessions</button>
   <button id="btn-save" title="Save this view, with a title and notes">Save view…</button>
   <button id="btn-link" title="Copy a link to exactly this view">Copy link</button>
+  <button id="btn-figure" title="Save chosen panels as a publication figure (SVG or PNG) that carries its own link">Figure…</button>
   <span class="popwrap"><button id="btn-openwith" title="Open this view with another dataset in a new tab (for comparisons)">Open with…</button>
     <div id="openwith" class="popover" hidden></div></span>
   <span class="sep"></span>
@@ -57,7 +59,7 @@
   </div>
   <div class="drawer-tools">
     <button id="btn-import" title="Bring in .ace.json files (you can also drop them onto the page)">Import…</button>
-    <input id="import-file" type="file" accept=".json,application/json" multiple hidden>
+    <input id="import-file" type="file" accept=".json,application/json,.png,.svg" multiple hidden>
     <button id="btn-select" title="Tick sessions to export them">Select…</button>
     <span id="select-tools" hidden>
       <span id="sel-count" class="muted small"></span>

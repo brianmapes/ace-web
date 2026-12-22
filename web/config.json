@@ -1,7 +1,6 @@
 {
-  "about": "Data sources, tried in order; a dataset is taken from the first source that has it. `aceprep serve --source DIR` adds local folders in Pro mode.",
+  "about": "Development config: data sources, tried in order; a dataset is taken from the first source that has it. `aceprep serve --source DIR` adds local folders (Pro mode). `aceprep publish` writes the published site's own config.json.",
   "sources": [
-    {"name": "Starter", "url": "data/store"},
     {"name": "Dev store (repo ace_store/)", "url": "../ace_store"}
   ]
 }

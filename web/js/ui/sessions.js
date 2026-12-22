@@ -4,6 +4,7 @@
 //   Workspace - sessions saved in this browser (localStorage), exported to files
 // Every entry is an <a href="#state"> link, so Cmd/Ctrl/middle-click opens a
 // new tab in any browser. Unknown fields in sessions are kept.
+import { sessionTextFromFigure } from '../figure/png.js';
 import { DEFAULTS, parseHash, toHash } from '../state.js';
 import { fetchJSON } from '../zarr.js';
 
@@ -338,7 +339,12 @@ export function initSessions(state, lib, { arrivedWithHash, initialRef, shortLin
     const rows = [], errors = [];
     for (const f of files) {
       try {
-        for (const s of parseSessionFile(await f.text(), f.name)) rows.push({ s, file: f.name });
+        let text;
+        if (/\.(png|svg)$/i.test(f.name) || /^image\/(png|svg)/.test(f.type)) {      // an ACE figure carries its session
+          text = await sessionTextFromFigure(f);
+          if (!text) throw new Error(`${f.name}: no ACE view embedded in this image`);
+        } else text = await f.text();
+        for (const s of parseSessionFile(text, f.name)) rows.push({ s, file: f.name });
       } catch (e) { errors.push(String(e.message || e)); }
     }
     if (!rows.length) return status(errors.join('; ') || 'No sessions found.', true);
@@ -419,5 +425,5 @@ export function initSessions(state, lib, { arrivedWithHash, initialRef, shortLin
     }
   }
   showOpened();
-  return { workspace: ws };
+  return { workspace: ws, current: () => byRef(openedRef)?.s || null };
 }

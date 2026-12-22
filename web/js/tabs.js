@@ -149,4 +149,5 @@ export function initTabs(bar, body, state, ctx) {
     if (changed.some((k) => (tab.keys || []).includes(k))) refresh();
   });
   show();
+  return { current: () => (tab ? { id: tab.id, label: tab.label, view } : null) };
 }

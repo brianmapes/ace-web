@@ -13,6 +13,7 @@ import { WaveletView } from './views/waveletView.js';
 import { dayLabel, parseHash } from './state.js';
 import { initSessions } from './ui/sessions.js';
 import { initAbout } from './ui/about.js';
+import { initFigures } from './figure/figure.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (msg, err) => { const s = $('status'); s.textContent = msg; s.className = err ? 'error' : 'muted'; };
@@ -40,7 +41,7 @@ async function main() {
     if (want) status(`Dataset ${want} is not in the available sources; showing ${state.get('ds')}.`, true);
   }
   initControls(lib, state);
-  initSessions(state, lib, { arrivedWithHash, initialRef, shortLink, status });
+  const sessions = initSessions(state, lib, { arrivedWithHash, initialRef, shortLink, status });
   initAbout(lib);
 
   const readout = $('map-readout');
@@ -135,7 +136,11 @@ async function main() {
     const id = ++boxToken; pending.set(id, resolve);
     worker.postMessage({ id, job: 'eof', ...msg });
   });
-  initTabs($('tabbar'), $('tabbody'), state, { dataset: () => lib.dataset(state.get('ds')), runEOF, coast, timeCallbacks });
+  const tabs = initTabs($('tabbar'), $('tabbody'), state, { dataset: () => lib.dataset(state.get('ds')), runEOF, coast, timeCallbacks });
+  const figures = initFigures({ state, lib, config: lib.config || {}, views: { map, series, wavelet },
+    currentTab: () => tabs.current(), currentSession: () => sessions.current() });
+  $('btn-figure').addEventListener('click', () => figures.open());
+  window.ace = { state, figures };        // for scripting and tests from the console
 
   let boxReq = 0;
   async function refreshBox() {
