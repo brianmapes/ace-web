@@ -77,6 +77,20 @@ def main(argv=None):
     c.add_argument("--minsig", type=float, help="default: inferred from the legacy file")
     c.set_defaults(func=cmd_compare)
 
+    t = sub.add_parser("export-test", help="write reference answers for web/tests.html")
+    t.add_argument("--store", default="ace_store")
+    t.add_argument("--out", default="web/tests/golden.json")
+    t.set_defaults(func=lambda a: print(
+        f"wrote {len(__import__('aceprep.golden', fromlist=['export']).export(a.store, a.out)['cases'])} cases to {a.out}"))
+
+    s = sub.add_parser("serve", help="run the web app locally (Pro mode)")
+    s.add_argument("--source", action="append", default=[],
+                   help="store folder to add (repeatable; default: the repo's ace_store/)")
+    s.add_argument("--port", type=int, default=8765)
+    s.add_argument("--no-browser", action="store_true")
+    s.set_defaults(func=lambda a: __import__("aceprep.serve", fromlist=["serve"]).serve(
+        a.source, a.port, not a.no_browser))
+
     l = sub.add_parser("list", help="list datasets in the store")
     l.add_argument("--store", default="ace_store")
     l.set_defaults(func=cmd_list)

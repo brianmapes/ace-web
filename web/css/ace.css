@@ -1,0 +1,61 @@
+:root {
+  --bg: #f6f6f4; --panel: #fff; --ink: #222; --muted: #777; --line: #d0d0cc; --accent: #1f5fa8;
+  --col-left: 58%; --row-top: 68%; --right-top: 50%;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+  font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display: flex; flex-direction: column; }
+
+#controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 10px;
+  border-bottom: 1px solid var(--line); background: var(--panel); }
+#controls label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#controls select, #controls input, #controls button { font: inherit; padding: 2px 4px; }
+#controls input[type=number] { width: 4.2em; }
+.brand { font-weight: 700; letter-spacing: 0.08em; color: var(--accent); margin-right: 4px; }
+.sep { width: 1px; height: 18px; background: var(--line); }
+.grow { flex: 1; }
+.muted { color: var(--muted); }
+
+#layout { flex: 1; min-height: 0; display: grid; padding: 6px; gap: 0;
+  grid-template-columns: var(--col-left) 6px 1fr;
+  grid-template-rows: var(--row-top) 6px 1fr;
+  grid-template-areas: "map dv right" "dh dh dh" "tabs tabs tabs"; }
+#panel-map { grid-area: map; }
+#panel-right { grid-area: right; display: grid; grid-template-rows: var(--right-top) 6px 1fr auto; }
+#panel-tabs { grid-area: tabs; }
+.divider.v { grid-area: dv; cursor: col-resize; }
+.divider.h { grid-area: dh; cursor: row-resize; }
+.divider.h.inner { grid-area: auto; }
+.divider:hover, .divider.active { background: #c9d7ea; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; overflow: hidden; }
+#panel-right.panel { display: grid; }
+.panel-body { flex: 1; min-height: 0; position: relative; }
+.panel-body canvas { position: absolute; inset: 0; touch-action: none; }
+.mapcanvas { cursor: crosshair; }
+.readout { padding: 3px 8px; border-top: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-style: italic; padding: 1em; text-align: center; }
+
+.tabs { display: flex; gap: 2px; padding: 4px 6px 0; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; border: 1px solid var(--line); border-bottom: none; background: var(--bg);
+  padding: 3px 12px; border-radius: 4px 4px 0 0; cursor: pointer; }
+.tabs button[aria-selected=true] { background: var(--panel); font-weight: 600; position: relative; top: 1px; }
+
+.error { color: #a40000; }
+#onset-ctl:not([hidden]) { display: contents; }
+#band-lo, #band-hi { width: 3.4em; }
+
+#tabbody { display: flex; flex-direction: column; }
+.tabtools { display: flex; align-items: center; gap: 10px; padding: 4px 8px; flex-wrap: wrap; min-height: 28px; }
+.tabtools select, .tabtools button { font: inherit; padding: 1px 4px; }
+.tabtools .seg button { border: 1px solid var(--line); background: var(--bg); margin-right: -1px; cursor: pointer; padding: 2px 8px; }
+.tabtools .seg button[aria-pressed=true] { background: #dbe6f5; font-weight: 600; }
+.tabtools .frac { color: var(--muted); font-weight: normal; }
+.tabview { flex: 1; min-height: 0; position: relative; }
+.tabview canvas { position: absolute; inset: 0; touch-action: none; }
+.tabreadout { padding: 2px 8px; border-top: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums; min-height: 1.4em; }

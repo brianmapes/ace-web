@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACE tests: JS analysis vs aceprep (Python)</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 2em; max-width: 60em; }
+  .pass { color: #0a7a2f; } .fail { color: #b00020; font-weight: 600; }
+  td, th { padding: 2px 10px; text-align: left; border-bottom: 1px solid #ddd; vertical-align: top; }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>ACE tests</h1>
+<p>Runs the browser's analysis on the same inputs as the Python survey
+(<code>aceprep export-test</code> → <code>tests/golden.json</code>) and compares.
+Values must agree to 1e-4 (relative) and peak lists must be identical.</p>
+<p id="summary">running…</p>
+<table id="results"><thead><tr><th>Test</th><th>Result</th><th>Detail</th></tr></thead><tbody></tbody></table>
+<script type="module">
+import { analyze, erf } from './js/analysis/core.js';
+import { Library } from './js/data.js';
+import { fetchJSON } from './js/zarr.js';
+import { deviations, reduceCells, eofModes, windowDays } from './js/analysis/eof.js';
+
+const rows = document.querySelector('#results tbody');
+let npass = 0, nfail = 0;
+function report(name, ok, detail = '') {
+  ok ? npass++ : nfail++;
+  rows.insertAdjacentHTML('beforeend',
+    `<tr><td>${name}</td><td class="${ok ? 'pass' : 'fail'}">${ok ? 'pass' : 'FAIL'}</td><td><code>${detail}</code></td></tr>`);
+}
+const rel = (a, b, scale) => Math.abs(a - b) / Math.max(scale, 1e-12);
+const key = (p) => `${p.kind}|${p.period.toFixed(2)}|${p.day}`;
+
+function comparePeaks(mine, ref) {
+  const A = new Map(mine.map((p) => [key(p), p])), B = new Map(ref.map((p) => [key(p), p]));
+  const onlyMine = [...A.keys()].filter((k) => !B.has(k)), onlyRef = [...B.keys()].filter((k) => !A.has(k));
+  let ampd = 0, sigd = 0;
+  const ampScale = Math.max(...ref.map((p) => Math.abs(p.amp)), 1e-12);
+  for (const [k, p] of B) if (A.has(k)) {
+    ampd = Math.max(ampd, rel(A.get(k).amp, p.amp, ampScale));
+    sigd = Math.max(sigd, Math.abs(A.get(k).sig - p.sig));
+  }
+  return { same: !onlyMine.length && !onlyRef.length, onlyMine, onlyRef, ampd, sigd };
+}
+
+async function run() {
+  // erf against known values
+  const erfCases = [[0.5, 0.5204998778130465], [1, 0.8427007929497149], [2.5, 0.9995930479825550], [3.5, 0.9999992569016276]];
+  const erfErr = Math.max(...erfCases.map(([x, v]) => Math.abs(erf(x) - v)));
+  report('erf accuracy', erfErr < 1e-13, `max error ${erfErr.toExponential(2)}`);
+
+  const golden = await fetchJSON('tests/golden.json');
+  const lib = await new Library().load('config.json');
+  for (const c of golden.cases) {
+    const label = `${c.name} · ${c.label}`;
+    // 1. analysis on the identical series
+    const t0 = performance.now();
+    const r = analyze(Float64Array.from(c.series), c.nharm);
+    const ms = performance.now() - t0;
+    const cs = Math.max(...c.coeffs.map(Math.abs));
+    const cerr = Math.max(...r.coeffs.map((v, k) => rel(v, c.coeffs[k], cs)));
+    report(`${label}: harmonics`, cerr < 1e-6, `max rel diff ${cerr.toExponential(2)}`);
+    const pk = comparePeaks(r.peaks, c.peaks);
+    report(`${label}: peaks (${c.peaks.length})`, pk.same && pk.ampd < 1e-4 && pk.sigd < 1e-4,
+      pk.same ? `amp ${pk.ampd.toExponential(1)}, sig ${pk.sigd.toExponential(1)}, ${ms.toFixed(0)} ms`
+        : `only JS: ${pk.onlyMine.slice(0, 4)} · only Python: ${pk.onlyRef.slice(0, 4)}`);
+    // 2. box series gathered by the browser from the store
+    try {
+      const ds = await lib.dataset(c.name);
+      const { series, ncells } = await ds.boxSeries(c.box);
+      const ss = Math.max(...c.series.map(Math.abs));
+      const serr = Math.max(...Array.from(series, (v, t) => rel(v, c.series[t], ss)));
+      report(`${label}: box series from store (${ncells} cells)`, serr < 1e-6, `max rel diff ${serr.toExponential(2)}`);
+      // 3. one-cell self-check against the stored survey
+      if (c.stored_peaks) {
+        const { lats, lons } = ds.boxCells(c.box);
+        const stored = await ds.pixelPeaks(lats[0], lons[0]);
+        const s1 = comparePeaks(stored, c.stored_peaks);
+        report(`${label}: stored peaks read by browser`, s1.same && s1.ampd < 1e-6, `${stored.length} peaks`);
+        const s2 = comparePeaks(r.peaks, stored);
+        report(`${label}: one-cell box reproduces stored survey`, s2.same && s2.ampd < 1e-4 && s2.sigd < 1e-4,
+          s2.same ? `amp ${s2.ampd.toExponential(1)}, sig ${s2.sigd.toExponential(1)}`
+            : `only box: ${s2.onlyMine.slice(0, 4)} · only stored: ${s2.onlyRef.slice(0, 4)}`);
+      }
+    } catch (e) {
+      report(`${label}: store access`, false, String(e));
+    }
+  }
+  // EOF over a box: browser gathering + JS eigen-solver vs numpy eigh
+  for (const c of golden.eof_cases || []) {
+    const label = `EOF ${c.name} · ${c.label}`;
+    try {
+      const ds = await lib.dataset(c.name);
+      const t0 = performance.now();
+      const b = await ds.boxBlock(c.box);
+      const nla = b.lats.length, nlo = b.lons.length;
+      const F = c.field === 'dev' ? deviations(b.block, await ds.harmCells(b.lats, b.lons), nla, nlo, c.nharm) : b.block;
+      const red = reduceCells(F, b.latv, nla, nlo);
+      const days = windowDays(c.int);
+      const r = eofModes(red.blocks, red.blat, days, 3);
+      const ms = performance.now() - t0;
+      const sameDays = days.length === c.days.length && days.every((d, k) => d === c.days[k]);
+      report(`${label}: window and reduction`, sameDays && red.f === c.factor && r.keep.reduce((a, v) => a + v, 0) === c.nkeep,
+        `${days.length} days, factor ${red.f}, ${c.nkeep} blocks kept`);
+      c.modes.forEach((m, k) => {
+        const mm = r.modes[k];
+        const fd = Math.abs(mm.frac - m.frac);
+        const ms_ = Math.max(...m.map.filter((v) => v !== null).map(Math.abs));
+        let md = 0; m.map.forEach((v, i) => { if (v !== null) md = Math.max(md, Math.abs(mm.map[i] - v) / ms_); });
+        let pd = 0; m.pc.forEach((v, t) => { pd = Math.max(pd, Math.abs(mm.pc[t] - v)); });
+        report(`${label}: mode ${k + 1} (${(m.frac * 100).toFixed(1)}%)`, fd < 1e-4 && md < 1e-4 && pd < 1e-3,
+          `frac ${fd.toExponential(1)}, map ${md.toExponential(1)}, pc ${pd.toExponential(1)}${k === 0 ? `, ${ms.toFixed(0)} ms` : ''}`);
+      });
+    } catch (e) {
+      report(`${label}`, false, String(e));
+    }
+  }
+  document.getElementById('summary').innerHTML =
+    `<span class="${nfail ? 'fail' : 'pass'}">${npass} passed, ${nfail} failed</span>`;
+  window.__testResult = { npass, nfail };
+}
+run().catch((e) => { document.getElementById('summary').textContent = 'error: ' + e; window.__testResult = { error: String(e) }; });
+</script>
+</body>
+</html>

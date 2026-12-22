@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACE: Annual Cycle Explorer</title>
+<link rel="stylesheet" href="css/ace.css">
+</head>
+<body>
+<header id="controls">
+  <span class="brand" title="Annual Cycle Explorer">ACE</span>
+  <label title="Data source (reanalysis, observations or model)">Source <select id="pick-source"></select></label>
+  <label title="Physical field">Field <select id="pick-field"></select></label>
+  <label title="Level in hPa; 0 means surface or column-integrated">Level <select id="pick-level"></select></label>
+  <label title="What the map shows">Display <select id="pick-disp"></select></label>
+  <label title="Harmonics removed for deviations and the wavelet residual">Fit
+    <select id="pick-nharm"><option value="2">annual + semiannual</option><option value="1">annual only</option></select></label>
+  <span id="onset-ctl" hidden>
+    <label title="Which wavelet event to map: rise = steepest increase, fall = steepest decrease, crest = local maximum, dip = local minimum">event
+      <select id="pick-kind"><option>rise</option><option>fall</option><option>crest</option><option>dip</option></select></label>
+    <label title="Range of wavelet periods (days) whose events are mapped">periods <input id="band-lo" type="number" min="10" max="180" step="1"> –
+      <input id="band-hi" type="number" min="10" max="180" step="1"> d</label>
+    <label title="Background: weak events fade toward this colour">bg
+      <select id="pick-bg"><option value="white">white</option><option value="black">black</option></select></label>
+  </span>
+  <span class="sep"></span>
+  <label title="Centre day of the time interval">Interval <input id="int-centre" type="number" min="0" max="364" step="1"></label>
+  <label title="Length of the interval in days">± span <input id="int-span" type="number" min="1" max="365" step="1"></label>
+  <span id="int-label" class="muted"></span>
+  <label title="First day shown on the time axes">year from
+    <select id="pick-t0"><option value="0">1 Jan</option><option value="181">1 Jul</option></select></label>
+  <label title="Wavelet peaks shown when their local significance is at least this">peaks sig ≥
+    <select id="pick-sig"><option>0.8</option><option>0.9</option><option>0.95</option><option>0.99</option></select></label>
+  <span class="sep"></span>
+  <label title="Map projection">Map
+    <select id="pick-proj"><option value="ll">Lat–lon</option><option value="np">North polar</option><option value="sp">South polar</option></select></label>
+  <label title="Longitude at the centre of the map">centre <select id="pick-lonc">
+    <option value="0">0°</option><option value="90">90°E</option><option value="180">180°</option><option value="270">90°W</option></select></label>
+  <button id="btn-fullmap" title="Zoom the map back out (or double-click the map)">⤢ full map</button>
+  <span class="grow"></span>
+  <span id="status" class="muted" aria-live="polite"></span>
+</header>
+
+<main id="layout">
+  <section id="panel-map" class="panel">
+    <div class="panel-body" id="map"></div>
+    <div class="readout" id="map-readout">Drag on the map to choose a box · shift-drag or wheel to zoom · double-click to zoom out</div>
+  </section>
+  <div class="divider v" data-split="cols" title="Drag to resize"></div>
+  <section id="panel-right" class="panel">
+    <div class="panel-body" id="series"></div>
+    <div class="divider h inner" data-split="right" title="Drag to resize"></div>
+    <div class="panel-body" id="wavelet"></div>
+    <div class="readout" id="ts-readout">Drag across the time series or wavelet to choose an interval · shift-drag or wheel to zoom time · double-click to zoom out</div>
+  </section>
+  <div class="divider h" data-split="rows" title="Drag to resize"></div>
+  <section id="panel-tabs" class="panel">
+    <nav class="tabs" role="tablist" id="tabbar"></nav>
+    <div class="panel-body" id="tabbody"></div>
+  </section>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

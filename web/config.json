@@ -1,0 +1,7 @@
+{
+  "about": "Data sources, tried in order; a dataset is taken from the first source that has it. `aceprep serve --source DIR` adds local folders in Pro mode.",
+  "sources": [
+    {"name": "Starter", "url": "data/store"},
+    {"name": "Dev store (repo ace_store/)", "url": "../ace_store"}
+  ]
+}

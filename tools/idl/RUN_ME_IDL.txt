@@ -1,0 +1,37 @@
+ACE: convert the old session files to JSON  (one IDL run, about a minute)
+==========================================================================
+
+What this does
+  Reads the 32 old ACE session files (*.ACE.sav) in
+    ACEworld/ACE/DVD_Apr2011/ACE/ACE/session_files/   (and its subfolders)
+  and writes one plain-text .session.json file per session into
+    ACEworld/ACE/session_json/                        (same subfolders)
+  Nothing in session_files/ is changed.
+
+Before you start
+  Box Drive must be running and the ACEworld/ACE folder must be synced on
+  this machine. If your Box folder is not at ~/Library/CloudStorage/Box-Box,
+  replace that part of the paths below with where it is.
+
+Paste these lines into the IDL prompt, one at a time
+----------------------------------------------------------------------
+.compile ~/Library/CloudStorage/Box-Box/ACEworld/ACE/ace_sessions_to_json.pro
+ace_sessions_to_json, '~/Library/CloudStorage/Box-Box/ACEworld/ACE/DVD_Apr2011/ACE/ACE/session_files', OUTDIR='~/Library/CloudStorage/Box-Box/ACEworld/ACE/session_json'
+----------------------------------------------------------------------
+
+If .compile complains it cannot find the file, IDL did not expand the ~.
+Type the full path instead, e.g.
+  .compile /Users/YOURNAME/Library/CloudStorage/Box-Box/ACEworld/ACE/ace_sessions_to_json.pro
+
+What success looks like
+  Found 32 session files under ...
+  CONVERTED  Brazil_wetseason_CMAP.ACE.sav
+  CONVERTED  Miscellaneous/Japan_midsummer_drought.ACE.sav
+  ...
+  Done: 32 converted, 0 skipped, 0 failed.
+
+If any line says FAILED, copy the whole IDL output and send it back.
+Running it again is safe: finished files are SKIPPED (add /OVERWRITE at the
+end of the second command to redo them).
+
+When it is done, let Box sync, then tell Brian.
