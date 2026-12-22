@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "382e4441-182a-5eb6-b86a-9bbe77dd74a4",
+      "title": "200mb easterlies goto global zonal",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/e_200mb_easterlies_goto_global_zonal.ACE.sav` (saved Sat Aug  5 23:32:00 2006).\n\nIDL overlaid wind vectors on the map (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-05T23:32:00",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "uwnd.200.NCEP",
+        "int": [208, 54],
+        "box": [20.0, 27.5, 267.5, 285.0],
+        "mapzoom": [1.25, 58.75, -123.75, 3.75],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "e_200mb_easterlies_goto_global_zonal",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/e_200mb_easterlies_goto_global_zonal.ACE.sav",
+        "idl_dataset": "uwnd.200.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 4
+    }
+  ]
+}

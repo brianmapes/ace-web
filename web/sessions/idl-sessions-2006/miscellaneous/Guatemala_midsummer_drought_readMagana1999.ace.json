@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "054ba914-c089-5402-b5d0-3cd247681566",
+      "title": "Guatemala midsummer drought readMagana1999",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Guatemala_midsummer_drought_readMagana1999.ACE.sav` (saved Wed Aug  2 16:31:18 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-02T16:31:18",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [212, 58],
+        "box": [16.25, 16.25, 268.75, 268.75],
+        "mapzoom": [2.5, 30.0, -110.0, -70.0],
+        "lonc": 0,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Guatemala_midsummer_drought_readMagana1999",
+        "idl_file": "Miscellaneous/Guatemala_midsummer_drought_readMagana1999.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

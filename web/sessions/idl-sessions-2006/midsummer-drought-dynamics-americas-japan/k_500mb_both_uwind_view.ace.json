@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "84def6af-9fd6-5866-82cb-8d1c91607234",
+      "title": "500mb both uwind view",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/k_500mb_both_uwind_view.ACE.sav` (saved Thu Aug 10 12:21:48 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-10T12:21:48",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "uwnd.500.NCEP",
+        "int": [212, 46],
+        "box": [27.5, 35.0, 72.5, 192.5],
+        "mapzoom": [1.25, 73.75, 66.25, 296.25],
+        "lonc": 180,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "k_500mb_both_uwind_view",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/k_500mb_both_uwind_view.ACE.sav",
+        "idl_dataset": "uwnd.500.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 10
+    }
+  ]
+}

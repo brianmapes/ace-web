@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "c1fe4218-0562-504d-88a2-9d992d07244f",
+      "title": "500mb both Highs",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/j_500mb_both_Highs.ACE.sav` (saved Thu Aug 10 12:20:02 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-10T12:20:02",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "hgt.500.NCEP",
+        "int": [207, 51],
+        "box": [40.0, 40.0, 135.0, 135.0],
+        "mapzoom": [-1.25, 76.25, 28.75, 303.75],
+        "lonc": 180,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "j_500mb_both_Highs",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/j_500mb_both_Highs.ACE.sav",
+        "idl_dataset": "hgt.500.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 9
+    }
+  ]
+}

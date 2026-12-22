@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "d0bf1d8b-e6fb-51ed-ad23-d77339970d4f",
+      "title": "Surface v wind eastern oceans",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Surface_v_wind_eastern_oceans.ACE.sav` (saved Wed Aug  2 17:32:32 2006).\n\nIDL overlaid wind vectors on the map (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.97.",
+      "created": "2006-08-02T17:32:32",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "vwnd.0.NCEP",
+        "int": [153, 58],
+        "box": [20.0, 20.0, 342.5, 342.5],
+        "mapzoom": [-31.25, 41.25, -166.25, 13.75],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.97,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Surface_v_wind_eastern_oceans",
+        "idl_file": "Miscellaneous/Surface_v_wind_eastern_oceans.ACE.sav",
+        "idl_dataset": "vwnd.0.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

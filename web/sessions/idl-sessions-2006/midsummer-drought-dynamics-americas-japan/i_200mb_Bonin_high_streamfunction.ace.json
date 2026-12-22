@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "81d6a9d3-ab48-5b13-9a74-4df69dfa015e",
+      "title": "200mb Bonin high streamfunction",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/i_200mb_Bonin_high_streamfunction.ACE.sav` (saved Thu Aug 10 12:12:52 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-10T12:12:52",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "psi.200.NCEP",
+        "int": [215, 54],
+        "box": [42.5, 45.0, 132.5, 132.5],
+        "lonc": 0,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "i_200mb_Bonin_high_streamfunction",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/i_200mb_Bonin_high_streamfunction.ACE.sav",
+        "idl_dataset": "psi.200.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 8
+    }
+  ]
+}

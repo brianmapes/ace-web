@@ -1,0 +1,1362 @@
+{
+ "format": "ace-session-index/1",
+ "generated": "2026-12-22T03:23:27Z",
+ "folders": [
+  "IDL sessions (2006)",
+  "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+  "IDL sessions (2006)/Miscellaneous"
+ ],
+ "sessions": [
+  {
+   "path": "idl-sessions-2006/Brazil_wetseason_CMAP.ace.json",
+   "id": "40998417-58df-587d-bb7e-f99fa7484c6c",
+   "title": "Brazil wetseason CMAP",
+   "folder": "IDL sessions (2006)",
+   "notes": "Converted from the IDL ACE session file `Brazil_wetseason_CMAP.ACE.sav` (saved Sun Oct 29 22:34:02 2006).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-10-29T22:34:02",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     0,
+     157
+    ],
+    "t0": 181,
+    "box": [
+     -18.75,
+     -18.75,
+     318.75,
+     318.75
+    ],
+    "mapzoom": [
+     -42.5,
+     -7.5,
+     -85.0,
+     -2.5
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Brazil_wetseason_CMAP",
+    "idl_file": "Brazil_wetseason_CMAP.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/SouthContinents_wetseason_CMAP.ace.json",
+   "id": "1984db1f-5c49-5867-82aa-b0aab37138a5",
+   "title": "SouthContinents wetseason CMAP",
+   "folder": "IDL sessions (2006)",
+   "notes": "Converted from the IDL ACE session file `SouthContinents_wetseason_CMAP.ACE.sav` (saved Mon May  7 16:06:53 2012).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2012-05-07T16:06:53",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     0,
+     157
+    ],
+    "t0": 181,
+    "box": [
+     -33.75,
+     -23.75,
+     278.75,
+     476.25
+    ],
+    "mapzoom": [
+     -52.5,
+     40.0,
+     -95.0,
+     117.5
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "SouthContinents_wetseason_CMAP",
+    "idl_file": "SouthContinents_wetseason_CMAP.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/a_florida_mexico_gauge_HFanomalies.ace.json",
+   "id": "66771ebb-9ba4-54c6-8eb1-9ea49e8a7267",
+   "title": "florida mexico gauge HFanomalies",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/a_florida_mexico_gauge_HFanomalies.ACE.sav` (saved Sat Aug  5 23:15:32 2006).\n\nNeeds dataset precip.0.nam, which is not in the store yet.\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:15:32",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.nam",
+    "int": [
+     216,
+     54
+    ],
+    "box": [
+     11.0,
+     29.0,
+     258.0,
+     280.0
+    ],
+    "mapzoom": [
+     10.5,
+     53.5,
+     229.5,
+     295.5
+    ],
+    "lonc": 180,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "a_florida_mexico_gauge_HFanomalies",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/a_florida_mexico_gauge_HFanomalies.ACE.sav",
+    "idl_dataset": "precip.0.nam",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 0
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/b_florida_mexico_CMAP_HFanomalies.ace.json",
+   "id": "eb3e0bfc-93de-546f-b7d8-26f23ab57746",
+   "title": "florida mexico CMAP HFanomalies",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/b_florida_mexico_CMAP_HFanomalies.ACE.sav` (saved Sat Aug  5 23:17:36 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:17:36",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     216,
+     54
+    ],
+    "box": [
+     8.75,
+     26.25,
+     253.75,
+     278.75
+    ],
+    "mapzoom": [
+     0.0,
+     52.5,
+     -132.5,
+     -52.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "b_florida_mexico_CMAP_HFanomalies",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/b_florida_mexico_CMAP_HFanomalies.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 1
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/c_EPAC_Americas_CMAP_HFanomalies_HFeof.ace.json",
+   "id": "f9bcc796-b876-5069-bb5f-6ef1307c2550",
+   "title": "EPAC Americas CMAP HFanomalies HFeof",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/c_EPAC_Americas_CMAP_HFanomalies_HFeof.ACE.sav` (saved Sat Aug  5 23:22:46 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:22:46",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     210,
+     48
+    ],
+    "box": [
+     3.75,
+     36.25,
+     218.75,
+     293.75
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2,
+    "tab": "eof"
+   },
+   "source": {
+    "name": "c_EPAC_Americas_CMAP_HFanomalies_HFeof",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/c_EPAC_Americas_CMAP_HFanomalies_HFeof.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 2
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/d_Atlantic_SLP_GulfMex_animate.ace.json",
+   "id": "cfa9167d-c0aa-5f26-a10a-b002ecba40b8",
+   "title": "Atlantic SLP GulfMex animate",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_animate.ACE.sav` (saved Sat Aug  5 23:26:18 2006).\n\nThis view was meant to be animated through the season (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:26:18",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "slp.0.NCEP",
+    "int": [
+     207,
+     52
+    ],
+    "box": [
+     20.0,
+     27.5,
+     267.5,
+     285.0
+    ],
+    "mapzoom": [
+     1.25,
+     58.75,
+     -123.75,
+     3.75
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "d_Atlantic_SLP_GulfMex_animate",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_animate.ACE.sav",
+    "idl_dataset": "slp.0.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 3
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/d_Atlantic_SLP_GulfMex_GFDLmodel.ace.json",
+   "id": "5be6f908-b75c-531d-8d35-0855e5c0f78c",
+   "title": "Atlantic SLP GulfMex GFDLmodel",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_GFDLmodel.ACE.sav` (saved Sat Aug  5 23:28:24 2006).\n\nNeeds dataset slp.0.GFDL, which is not in the store yet.\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:28:24",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "slp.0.GFDL",
+    "int": [
+     207,
+     52
+    ],
+    "box": [
+     19.8674,
+     27.6326,
+     268.125,
+     284.375
+    ],
+    "mapzoom": [
+     1.25,
+     58.75,
+     -123.75,
+     3.75
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "d_Atlantic_SLP_GulfMex_GFDLmodel",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/d_Atlantic_SLP_GulfMex_GFDLmodel.ACE.sav",
+    "idl_dataset": "slp.0.GFDL",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 3
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/e_200mb_easterlies_goto_global_zonal.ace.json",
+   "id": "382e4441-182a-5eb6-b86a-9bbe77dd74a4",
+   "title": "200mb easterlies goto global zonal",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/e_200mb_easterlies_goto_global_zonal.ACE.sav` (saved Sat Aug  5 23:32:00 2006).\n\nIDL overlaid wind vectors on the map (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:32:00",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "uwnd.200.NCEP",
+    "int": [
+     208,
+     54
+    ],
+    "box": [
+     20.0,
+     27.5,
+     267.5,
+     285.0
+    ],
+    "mapzoom": [
+     1.25,
+     58.75,
+     -123.75,
+     3.75
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "e_200mb_easterlies_goto_global_zonal",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/e_200mb_easterlies_goto_global_zonal.ACE.sav",
+    "idl_dataset": "uwnd.200.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 4
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/f_850mb_easterlies_zonalmean.ace.json",
+   "id": "a39b5487-994f-59fd-96e7-d3a390112829",
+   "title": "850mb easterlies zonalmean",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/f_850mb_easterlies_zonalmean.ACE.sav` (saved Sat Aug  5 23:37:12 2006).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-05T23:37:12",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "uwnd.850.NCEP",
+    "int": [
+     208,
+     54
+    ],
+    "box": [
+     27.5,
+     32.5,
+     185.0,
+     532.5
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "f_850mb_easterlies_zonalmean",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/f_850mb_easterlies_zonalmean.ACE.sav",
+    "idl_dataset": "uwnd.850.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 5
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/g_200mb_velocity_potential_HF_Americas.ace.json",
+   "id": "5c692730-df4c-59c4-8798-86f0e58701c7",
+   "title": "200mb velocity potential HF Americas",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/g_200mb_velocity_potential_HF_Americas.ACE.sav` (saved Thu Aug 10 12:08:38 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:08:38",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "chi.200.NCEP",
+    "int": [
+     208,
+     54
+    ],
+    "box": [
+     -5.0,
+     30.0,
+     255.0,
+     312.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "g_200mb_velocity_potential_HF_Americas",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/g_200mb_velocity_potential_HF_Americas.ACE.sav",
+    "idl_dataset": "chi.200.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 6
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/h_200mb_Asian_jeat_weakened.ace.json",
+   "id": "b17b8765-bbf2-5d22-a54d-803f99cc5925",
+   "title": "200mb Asian jeat weakened",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/h_200mb_Asian_jeat_weakened.ACE.sav` (saved Thu Aug 10 12:11:32 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:11:32",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "uwnd.200.NCEP",
+    "int": [
+     215,
+     54
+    ],
+    "box": [
+     30.0,
+     40.0,
+     37.5,
+     155.0
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "h_200mb_Asian_jeat_weakened",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/h_200mb_Asian_jeat_weakened.ACE.sav",
+    "idl_dataset": "uwnd.200.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 7
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/i_200mb_Bonin_high_streamfunction.ace.json",
+   "id": "81d6a9d3-ab48-5b13-9a74-4df69dfa015e",
+   "title": "200mb Bonin high streamfunction",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/i_200mb_Bonin_high_streamfunction.ACE.sav` (saved Thu Aug 10 12:12:52 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:12:52",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "psi.200.NCEP",
+    "int": [
+     215,
+     54
+    ],
+    "box": [
+     42.5,
+     45.0,
+     132.5,
+     132.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "i_200mb_Bonin_high_streamfunction",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/i_200mb_Bonin_high_streamfunction.ACE.sav",
+    "idl_dataset": "psi.200.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 8
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/i_850mb_Pacific_high_streamfunction.ace.json",
+   "id": "58ffb286-36ba-5dbf-a35b-8ff932f41775",
+   "title": "850mb Pacific high streamfunction",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/i_850mb_Pacific_high_streamfunction.ACE.sav` (saved Thu Aug 10 12:15:14 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:15:14",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "psi.850.NCEP",
+    "int": [
+     207,
+     51
+    ],
+    "box": [
+     37.5,
+     42.5,
+     172.5,
+     190.0
+    ],
+    "mapzoom": [
+     3.75,
+     76.25,
+     103.75,
+     296.25
+    ],
+    "lonc": 180,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "i_850mb_Pacific_high_streamfunction",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/i_850mb_Pacific_high_streamfunction.ACE.sav",
+    "idl_dataset": "psi.850.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 8
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/j_500mb_both_Highs.ace.json",
+   "id": "c1fe4218-0562-504d-88a2-9d992d07244f",
+   "title": "500mb both Highs",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/j_500mb_both_Highs.ACE.sav` (saved Thu Aug 10 12:20:02 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:20:02",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "hgt.500.NCEP",
+    "int": [
+     207,
+     51
+    ],
+    "box": [
+     40.0,
+     40.0,
+     135.0,
+     135.0
+    ],
+    "mapzoom": [
+     -1.25,
+     76.25,
+     28.75,
+     303.75
+    ],
+    "lonc": 180,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "j_500mb_both_Highs",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/j_500mb_both_Highs.ACE.sav",
+    "idl_dataset": "hgt.500.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 9
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/k_500mb_both_uwind_view.ace.json",
+   "id": "84def6af-9fd6-5866-82cb-8d1c91607234",
+   "title": "500mb both uwind view",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/k_500mb_both_uwind_view.ACE.sav` (saved Thu Aug 10 12:21:48 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:21:48",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "uwnd.500.NCEP",
+    "int": [
+     212,
+     46
+    ],
+    "box": [
+     27.5,
+     35.0,
+     72.5,
+     192.5
+    ],
+    "mapzoom": [
+     1.25,
+     73.75,
+     66.25,
+     296.25
+    ],
+    "lonc": 180,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "k_500mb_both_uwind_view",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/k_500mb_both_uwind_view.ACE.sav",
+    "idl_dataset": "uwnd.500.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 10
+  },
+  {
+   "path": "idl-sessions-2006/midsummer-drought-dynamics-americas-japan/l_Japan_midsummer_rain_deficit.ace.json",
+   "id": "49669ee9-f625-5dda-b8a8-4177fecc229c",
+   "title": "Japan midsummer rain deficit",
+   "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+   "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/l_Japan_midsummer_rain_deficit.ACE.sav` (saved Thu Aug 10 12:57:10 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:57:10",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     221,
+     51
+    ],
+    "box": [
+     33.75,
+     38.75,
+     131.25,
+     156.25
+    ],
+    "mapzoom": [
+     22.5,
+     50.0,
+     115.0,
+     167.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "l_Japan_midsummer_rain_deficit",
+    "idl_file": "Midsummer_drought_dynamics_Americas_Japan/l_Japan_midsummer_rain_deficit.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   },
+   "order": 11
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Arizona_monsoon_onset_date_OLRdrop_July.ace.json",
+   "id": "69803750-6bfe-5430-9404-62c7e06cfa0d",
+   "title": "Arizona monsoon onset date OLRdrop July",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Arizona_monsoon_onset_date_OLRdrop_July.ACE.sav` (saved Thu Aug 10 12:44:46 2006).\n\nIDL settings: map = event dates (isochrones); events = fall, periods 25–140 d, significance ≥ 0.95.",
+   "created": "2006-08-10T12:44:46",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "int": [
+     156,
+     77
+    ],
+    "box": [
+     35.0,
+     35.0,
+     247.5,
+     247.5
+    ],
+    "mapzoom": [
+     6.25,
+     41.25,
+     -116.25,
+     -73.75
+    ],
+    "lonc": 0,
+    "disp": "onset",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.95,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Arizona_monsoon_onset_date_OLRdrop_July",
+    "idl_file": "Miscellaneous/Arizona_monsoon_onset_date_OLRdrop_July.ACE.sav",
+    "idl_dataset": "olr.0.NOAA",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT.ace.json",
+   "id": "07577e07-9878-57d5-b755-be86b89ce878",
+   "title": "Asia v stationary waves daily W-Estreaks SEE TIMELON PLOT",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT.ACE.sav` (saved Thu Aug 10 12:51:06 2006).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:51:06",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "vwnd.200.NCEP",
+    "int": [
+     209,
+     46
+    ],
+    "box": [
+     40.0,
+     45.0,
+     357.5,
+     502.5
+    ],
+    "mapzoom": [
+     6.25,
+     68.75,
+     -18.75,
+     171.25
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2,
+    "tab": "lontime"
+   },
+   "source": {
+    "name": "Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT",
+    "idl_file": "Miscellaneous/Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT.ACE.sav",
+    "idl_dataset": "vwnd.200.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Atlantic_High_smaller_wavelet_amplitude.ace.json",
+   "id": "6ace9a11-fee8-5aeb-9679-b17be6dfddd7",
+   "title": "Atlantic High smaller wavelet amplitude",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Atlantic_High_smaller_wavelet_amplitude.ACE.sav` (saved Wed Aug  2 17:14:00 2006).\n\nIDL showed the number-of-peaks map, which the web app does not have yet; showing the mean instead.\n\nIDL settings: map = number of peaks; events = fall, periods 25–140 d, significance ≥ 0.97.",
+   "created": "2006-08-02T17:14:00",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "slp.0.NCEP",
+    "int": [
+     182,
+     364
+    ],
+    "box": [
+     22.5,
+     27.5,
+     272.5,
+     292.5
+    ],
+    "mapzoom": [
+     -8.75,
+     53.75,
+     101.25,
+     341.25
+    ],
+    "lonc": 180,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.97,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Atlantic_High_smaller_wavelet_amplitude",
+    "idl_file": "Miscellaneous/Atlantic_High_smaller_wavelet_amplitude.ACE.sav",
+    "idl_dataset": "slp.0.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Baiu_onset_date_OLRdrop_Tokyo_1Jun.ace.json",
+   "id": "d20495c3-94f2-5c26-adc9-c26f138c6ee3",
+   "title": "Baiu onset date OLRdrop Tokyo 1Jun",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Baiu_onset_date_OLRdrop_Tokyo_1Jun.ACE.sav` (saved Thu Aug 10 12:54:22 2006).\n\nIDL settings: map = event dates (isochrones); events = fall, periods 25–140 d, significance ≥ 0.8.",
+   "created": "2006-08-10T12:54:22",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "int": [
+     146,
+     56
+    ],
+    "box": [
+     35.0,
+     35.0,
+     137.5,
+     137.5
+    ],
+    "mapzoom": [
+     -1.25,
+     41.25,
+     51.25,
+     163.75
+    ],
+    "lonc": 0,
+    "disp": "onset",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Baiu_onset_date_OLRdrop_Tokyo_1Jun",
+    "idl_file": "Miscellaneous/Baiu_onset_date_OLRdrop_Tokyo_1Jun.ACE.sav",
+    "idl_dataset": "olr.0.NOAA",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Brazil_SACZ_seesaw_March_seeEOF_1mode.ace.json",
+   "id": "c3f4d75c-3f2c-53a3-8f3f-2dd081cba245",
+   "title": "Brazil SACZ seesaw March seeEOF 1mode",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Brazil_SACZ_seesaw_March_seeEOF_1mode.ACE.sav` (saved Thu Aug 10 12:27:14 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:27:14",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     73,
+     28
+    ],
+    "t0": 181,
+    "box": [
+     -38.75,
+     -8.75,
+     298.75,
+     343.75
+    ],
+    "mapzoom": [
+     -40.0,
+     -7.5,
+     -75.0,
+     -7.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2,
+    "tab": "eof"
+   },
+   "source": {
+    "name": "Brazil_SACZ_seesaw_March_seeEOF_1mode",
+    "idl_file": "Miscellaneous/Brazil_SACZ_seesaw_March_seeEOF_1mode.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Brazil_SACZ_wet_March.ace.json",
+   "id": "ec3b19f0-9c0f-50c9-93f9-7ceeb9e66632",
+   "title": "Brazil SACZ wet March",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Brazil_SACZ_wet_March.ACE.sav` (saved Thu Aug 10 12:24:50 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-10T12:24:50",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     73,
+     28
+    ],
+    "t0": 181,
+    "box": [
+     -23.75,
+     -16.25,
+     316.25,
+     331.25
+    ],
+    "mapzoom": [
+     -40.0,
+     -7.5,
+     -75.0,
+     -7.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Brazil_SACZ_wet_March",
+    "idl_file": "Miscellaneous/Brazil_SACZ_wet_March.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/EPAC_jet_split_spring_ts_animate_it.ace.json",
+   "id": "e960fa46-3663-51f3-934a-fafce106c0a1",
+   "title": "EPAC jet split spring ts animate it",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/EPAC_jet_split_spring_ts_animate_it.ACE.sav` (saved Wed Aug  2 17:23:38 2006).\n\nNeeds dataset uwnd.150.NCEP, which is not in the store yet.\n\nThis view was meant to be animated through the season (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.97.",
+   "created": "2006-08-02T17:23:38",
+   "modified": "2026-12-22T03:19:42Z",
+   "state": {
+    "ds": "uwnd.150.NCEP",
+    "int": [
+     128,
+     65
+    ],
+    "box": [
+     22.5,
+     22.5,
+     200.0,
+     200.0
+    ],
+    "mapzoom": [
+     -1.25,
+     61.25,
+     153.75,
+     266.25
+    ],
+    "lonc": 180,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.97,
+    "nharm": 2
+   },
+   "source": {
+    "name": "EPAC_jet_split_spring_ts_animate_it",
+    "idl_file": "Miscellaneous/EPAC_jet_split_spring_ts_animate_it.ACE.sav",
+    "idl_dataset": "uwnd.150.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Guatemala_midsummer_drought_readMagana1999.ace.json",
+   "id": "054ba914-c089-5402-b5d0-3cd247681566",
+   "title": "Guatemala midsummer drought readMagana1999",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Guatemala_midsummer_drought_readMagana1999.ACE.sav` (saved Wed Aug  2 16:31:18 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-02T16:31:18",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     212,
+     58
+    ],
+    "box": [
+     16.25,
+     16.25,
+     268.75,
+     268.75
+    ],
+    "mapzoom": [
+     2.5,
+     30.0,
+     -110.0,
+     -70.0
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Guatemala_midsummer_drought_readMagana1999",
+    "idl_file": "Miscellaneous/Guatemala_midsummer_drought_readMagana1999.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Guatemala_midsummer_drought_velocity_potential.ace.json",
+   "id": "9ce6c8d6-89a0-517e-8710-d212624997ff",
+   "title": "Guatemala midsummer drought velocity potential",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Guatemala_midsummer_drought_velocity_potential.ACE.sav` (saved Wed Aug  2 23:48:52 2006).\n\nNeeds dataset chi.250.NCEP, which is not in the store yet.\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-02T23:48:52",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "chi.250.NCEP",
+    "int": [
+     212,
+     52
+    ],
+    "box": [
+     -20.0,
+     30.0,
+     267.5,
+     312.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Guatemala_midsummer_drought_velocity_potential",
+    "idl_file": "Miscellaneous/Guatemala_midsummer_drought_velocity_potential.ACE.sav",
+    "idl_dataset": "chi.250.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Hotcold_continents_annual_seetimelon.ace.json",
+   "id": "e636e5c4-8209-5a7e-9f51-215d3485ff17",
+   "title": "Hotcold continents annual seetimelon",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Hotcold_continents_annual_seetimelon.ACE.sav` (saved Wed Aug  2 16:21:50 2006).\n\nIDL settings: map = annual amplitude; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-02T16:21:50",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "air.0.NCEP",
+    "int": [
+     191,
+     222
+    ],
+    "box": [
+     35.0,
+     60.0,
+     182.5,
+     535.0
+    ],
+    "lonc": 0,
+    "disp": "a1amp",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2,
+    "tab": "lontime"
+   },
+   "source": {
+    "name": "Hotcold_continents_annual_seetimelon",
+    "idl_file": "Miscellaneous/Hotcold_continents_annual_seetimelon.ACE.sav",
+    "idl_dataset": "air.0.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/India_monsoon_onset_date_OLRdrop_Mumbai.ace.json",
+   "id": "661ef132-4234-5dfd-8586-f18b3d455a59",
+   "title": "India monsoon onset date OLRdrop Mumbai",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/India_monsoon_onset_date_OLRdrop_Mumbai.ACE.sav` (saved Thu Aug 10 12:55:32 2006).\n\nIDL used olr.0.NCEP, which is not in the store; this session uses olr.0.NOAA (NOAA interpolated OLR) instead.\n\nIDL settings: map = event dates (isochrones); events = fall, periods 25–140 d, significance ≥ 0.8.",
+   "created": "2006-08-10T12:55:32",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "olr.0.NOAA",
+    "int": [
+     152,
+     66
+    ],
+    "box": [
+     17.5,
+     17.5,
+     72.5,
+     72.5
+    ],
+    "mapzoom": [
+     6.25,
+     33.75,
+     46.25,
+     101.25
+    ],
+    "lonc": 0,
+    "disp": "onset",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.8,
+    "nharm": 2
+   },
+   "source": {
+    "name": "India_monsoon_onset_date_OLRdrop_Mumbai",
+    "idl_file": "Miscellaneous/India_monsoon_onset_date_OLRdrop_Mumbai.ACE.sav",
+    "idl_dataset": "olr.0.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/ITCZ_western_hemisphere_see_timelat_animate.ace.json",
+   "id": "f834e794-535b-5e7c-a1a5-ef6bc5323f31",
+   "title": "ITCZ western hemisphere see timelat animate",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/ITCZ_western_hemisphere_see_timelat_animate.ACE.sav` (saved Wed Aug  2 16:23:40 2006).\n\nThis view was meant to be animated through the season (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-02T16:23:40",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     182,
+     362
+    ],
+    "box": [
+     -28.75,
+     31.25,
+     183.75,
+     358.75
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2,
+    "tab": "lattime"
+   },
+   "source": {
+    "name": "ITCZ_western_hemisphere_see_timelat_animate",
+    "idl_file": "Miscellaneous/ITCZ_western_hemisphere_see_timelat_animate.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Japan_midsummer_drought.ace.json",
+   "id": "9523ea1b-470c-52e5-ae2f-03609c2eebb8",
+   "title": "Japan midsummer drought",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Japan_midsummer_drought.ACE.sav` (saved Wed Aug  2 16:33:22 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-02T16:33:22",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     221,
+     51
+    ],
+    "box": [
+     33.75,
+     38.75,
+     131.25,
+     156.25
+    ],
+    "mapzoom": [
+     22.5,
+     50.0,
+     115.0,
+     167.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Japan_midsummer_drought",
+    "idl_file": "Miscellaneous/Japan_midsummer_drought.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Nigeria_little_dryseason_read_JClim2006.ace.json",
+   "id": "052903ba-ad94-5858-855b-4434d483f409",
+   "title": "Nigeria little dryseason read JClim2006",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Nigeria_little_dryseason_read_JClim2006.ACE.sav` (saved Wed Aug  2 16:27:12 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+   "created": "2006-08-02T16:27:12",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "precip.0.CMAP",
+    "int": [
+     213,
+     40
+    ],
+    "box": [
+     6.25,
+     6.25,
+     351.25,
+     363.75
+    ],
+    "mapzoom": [
+     -7.5,
+     22.5,
+     -22.5,
+     27.5
+    ],
+    "lonc": 0,
+    "disp": "anom",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.99,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Nigeria_little_dryseason_read_JClim2006",
+    "idl_file": "Miscellaneous/Nigeria_little_dryseason_read_JClim2006.ACE.sav",
+    "idl_dataset": "precip.0.CMAP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Pacific_High_big_wavelet_amplitude.ace.json",
+   "id": "bf07f046-4dc5-5477-9edd-5bde1e24b1a7",
+   "title": "Pacific High big wavelet amplitude",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Pacific_High_big_wavelet_amplitude.ACE.sav` (saved Wed Aug  2 17:13:44 2006).\n\nIDL showed the number-of-peaks map, which the web app does not have yet; showing the mean instead.\n\nIDL settings: map = number of peaks; events = fall, periods 25–140 d, significance ≥ 0.97.",
+   "created": "2006-08-02T17:13:44",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "slp.0.NCEP",
+    "int": [
+     182,
+     364
+    ],
+    "box": [
+     35.0,
+     42.5,
+     182.5,
+     197.5
+    ],
+    "mapzoom": [
+     -8.75,
+     53.75,
+     101.25,
+     341.25
+    ],
+    "lonc": 180,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.97,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Pacific_High_big_wavelet_amplitude",
+    "idl_file": "Miscellaneous/Pacific_High_big_wavelet_amplitude.ACE.sav",
+    "idl_dataset": "slp.0.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  },
+  {
+   "path": "idl-sessions-2006/miscellaneous/Surface_v_wind_eastern_oceans.ace.json",
+   "id": "d0bf1d8b-e6fb-51ed-ad23-d77339970d4f",
+   "title": "Surface v wind eastern oceans",
+   "folder": "IDL sessions (2006)/Miscellaneous",
+   "notes": "Converted from the IDL ACE session file `Miscellaneous/Surface_v_wind_eastern_oceans.ACE.sav` (saved Wed Aug  2 17:32:32 2006).\n\nIDL overlaid wind vectors on the map (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.97.",
+   "created": "2006-08-02T17:32:32",
+   "modified": "2026-12-22T03:19:43Z",
+   "state": {
+    "ds": "vwnd.0.NCEP",
+    "int": [
+     153,
+     58
+    ],
+    "box": [
+     20.0,
+     20.0,
+     342.5,
+     342.5
+    ],
+    "mapzoom": [
+     -31.25,
+     41.25,
+     -166.25,
+     13.75
+    ],
+    "lonc": 0,
+    "disp": "mean",
+    "kind": "fall",
+    "band": [
+     25,
+     140
+    ],
+    "sig": 0.97,
+    "nharm": 2
+   },
+   "source": {
+    "name": "Surface_v_wind_eastern_oceans",
+    "idl_file": "Miscellaneous/Surface_v_wind_eastern_oceans.ACE.sav",
+    "idl_dataset": "vwnd.0.NCEP",
+    "converted_by": "aceprep sessions import-idl"
+   }
+  }
+ ]
+}

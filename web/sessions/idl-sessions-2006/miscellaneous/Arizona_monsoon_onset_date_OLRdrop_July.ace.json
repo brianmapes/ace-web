@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "69803750-6bfe-5430-9404-62c7e06cfa0d",
+      "title": "Arizona monsoon onset date OLRdrop July",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Arizona_monsoon_onset_date_OLRdrop_July.ACE.sav` (saved Thu Aug 10 12:44:46 2006).\n\nIDL settings: map = event dates (isochrones); events = fall, periods 25–140 d, significance ≥ 0.95.",
+      "created": "2006-08-10T12:44:46",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "int": [156, 77],
+        "box": [35.0, 35.0, 247.5, 247.5],
+        "mapzoom": [6.25, 41.25, -116.25, -73.75],
+        "lonc": 0,
+        "disp": "onset",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.95,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Arizona_monsoon_onset_date_OLRdrop_July",
+        "idl_file": "Miscellaneous/Arizona_monsoon_onset_date_OLRdrop_July.ACE.sav",
+        "idl_dataset": "olr.0.NOAA",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

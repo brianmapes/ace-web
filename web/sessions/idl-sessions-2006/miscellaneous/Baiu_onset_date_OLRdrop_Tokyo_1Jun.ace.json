@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "d20495c3-94f2-5c26-adc9-c26f138c6ee3",
+      "title": "Baiu onset date OLRdrop Tokyo 1Jun",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Baiu_onset_date_OLRdrop_Tokyo_1Jun.ACE.sav` (saved Thu Aug 10 12:54:22 2006).\n\nIDL settings: map = event dates (isochrones); events = fall, periods 25–140 d, significance ≥ 0.8.",
+      "created": "2006-08-10T12:54:22",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "int": [146, 56],
+        "box": [35.0, 35.0, 137.5, 137.5],
+        "mapzoom": [-1.25, 41.25, 51.25, 163.75],
+        "lonc": 0,
+        "disp": "onset",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Baiu_onset_date_OLRdrop_Tokyo_1Jun",
+        "idl_file": "Miscellaneous/Baiu_onset_date_OLRdrop_Tokyo_1Jun.ACE.sav",
+        "idl_dataset": "olr.0.NOAA",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

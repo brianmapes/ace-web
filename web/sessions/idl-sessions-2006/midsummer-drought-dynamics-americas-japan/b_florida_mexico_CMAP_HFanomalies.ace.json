@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "eb3e0bfc-93de-546f-b7d8-26f23ab57746",
+      "title": "florida mexico CMAP HFanomalies",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/b_florida_mexico_CMAP_HFanomalies.ACE.sav` (saved Sat Aug  5 23:17:36 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-05T23:17:36",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [216, 54],
+        "box": [8.75, 26.25, 253.75, 278.75],
+        "mapzoom": [0.0, 52.5, -132.5, -52.5],
+        "lonc": 0,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "b_florida_mexico_CMAP_HFanomalies",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/b_florida_mexico_CMAP_HFanomalies.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 1
+    }
+  ]
+}

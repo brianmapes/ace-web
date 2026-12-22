@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "1984db1f-5c49-5867-82aa-b0aab37138a5",
+      "title": "SouthContinents wetseason CMAP",
+      "folder": "IDL sessions (2006)",
+      "notes": "Converted from the IDL ACE session file `SouthContinents_wetseason_CMAP.ACE.sav` (saved Mon May  7 16:06:53 2012).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2012-05-07T16:06:53",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [0, 157],
+        "t0": 181,
+        "box": [-33.75, -23.75, 278.75, 476.25],
+        "mapzoom": [-52.5, 40.0, -95.0, 117.5],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "SouthContinents_wetseason_CMAP",
+        "idl_file": "SouthContinents_wetseason_CMAP.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "9523ea1b-470c-52e5-ae2f-03609c2eebb8",
+      "title": "Japan midsummer drought",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Japan_midsummer_drought.ACE.sav` (saved Wed Aug  2 16:33:22 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-02T16:33:22",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [221, 51],
+        "box": [33.75, 38.75, 131.25, 156.25],
+        "mapzoom": [22.5, 50.0, 115.0, 167.5],
+        "lonc": 0,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Japan_midsummer_drought",
+        "idl_file": "Miscellaneous/Japan_midsummer_drought.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

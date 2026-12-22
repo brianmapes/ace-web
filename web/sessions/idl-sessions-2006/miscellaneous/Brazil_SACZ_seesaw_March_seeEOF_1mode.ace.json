@@ -1,0 +1,33 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "c3f4d75c-3f2c-53a3-8f3f-2dd081cba245",
+      "title": "Brazil SACZ seesaw March seeEOF 1mode",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Brazil_SACZ_seesaw_March_seeEOF_1mode.ACE.sav` (saved Thu Aug 10 12:27:14 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-10T12:27:14",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [73, 28],
+        "t0": 181,
+        "box": [-38.75, -8.75, 298.75, 343.75],
+        "mapzoom": [-40.0, -7.5, -75.0, -7.5],
+        "lonc": 0,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2,
+        "tab": "eof"
+      },
+      "source": {
+        "name": "Brazil_SACZ_seesaw_March_seeEOF_1mode",
+        "idl_file": "Miscellaneous/Brazil_SACZ_seesaw_March_seeEOF_1mode.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

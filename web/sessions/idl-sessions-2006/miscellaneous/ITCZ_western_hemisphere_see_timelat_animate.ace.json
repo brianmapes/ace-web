@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "f834e794-535b-5e7c-a1a5-ef6bc5323f31",
+      "title": "ITCZ western hemisphere see timelat animate",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/ITCZ_western_hemisphere_see_timelat_animate.ACE.sav` (saved Wed Aug  2 16:23:40 2006).\n\nThis view was meant to be animated through the season (not in the web app yet).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-02T16:23:40",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [182, 362],
+        "box": [-28.75, 31.25, 183.75, 358.75],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2,
+        "tab": "lattime"
+      },
+      "source": {
+        "name": "ITCZ_western_hemisphere_see_timelat_animate",
+        "idl_file": "Miscellaneous/ITCZ_western_hemisphere_see_timelat_animate.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

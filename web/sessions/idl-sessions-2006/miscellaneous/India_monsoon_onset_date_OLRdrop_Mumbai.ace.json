@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "661ef132-4234-5dfd-8586-f18b3d455a59",
+      "title": "India monsoon onset date OLRdrop Mumbai",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/India_monsoon_onset_date_OLRdrop_Mumbai.ACE.sav` (saved Thu Aug 10 12:55:32 2006).\n\nIDL used olr.0.NCEP, which is not in the store; this session uses olr.0.NOAA (NOAA interpolated OLR) instead.\n\nIDL settings: map = event dates (isochrones); events = fall, periods 25–140 d, significance ≥ 0.8.",
+      "created": "2006-08-10T12:55:32",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "olr.0.NOAA",
+        "int": [152, 66],
+        "box": [17.5, 17.5, 72.5, 72.5],
+        "mapzoom": [6.25, 33.75, 46.25, 101.25],
+        "lonc": 0,
+        "disp": "onset",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      },
+      "source": {
+        "name": "India_monsoon_onset_date_OLRdrop_Mumbai",
+        "idl_file": "Miscellaneous/India_monsoon_onset_date_OLRdrop_Mumbai.ACE.sav",
+        "idl_dataset": "olr.0.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

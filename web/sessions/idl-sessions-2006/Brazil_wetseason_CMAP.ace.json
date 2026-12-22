@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "40998417-58df-587d-bb7e-f99fa7484c6c",
+      "title": "Brazil wetseason CMAP",
+      "folder": "IDL sessions (2006)",
+      "notes": "Converted from the IDL ACE session file `Brazil_wetseason_CMAP.ACE.sav` (saved Sun Oct 29 22:34:02 2006).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-10-29T22:34:02",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [0, 157],
+        "t0": 181,
+        "box": [-18.75, -18.75, 318.75, 318.75],
+        "mapzoom": [-42.5, -7.5, -85.0, -2.5],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Brazil_wetseason_CMAP",
+        "idl_file": "Brazil_wetseason_CMAP.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

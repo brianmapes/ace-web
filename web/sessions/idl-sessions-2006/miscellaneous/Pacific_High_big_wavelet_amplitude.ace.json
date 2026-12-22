@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "bf07f046-4dc5-5477-9edd-5bde1e24b1a7",
+      "title": "Pacific High big wavelet amplitude",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Pacific_High_big_wavelet_amplitude.ACE.sav` (saved Wed Aug  2 17:13:44 2006).\n\nIDL showed the number-of-peaks map, which the web app does not have yet; showing the mean instead.\n\nIDL settings: map = number of peaks; events = fall, periods 25–140 d, significance ≥ 0.97.",
+      "created": "2006-08-02T17:13:44",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "slp.0.NCEP",
+        "int": [182, 364],
+        "box": [35.0, 42.5, 182.5, 197.5],
+        "mapzoom": [-8.75, 53.75, 101.25, 341.25],
+        "lonc": 180,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.97,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Pacific_High_big_wavelet_amplitude",
+        "idl_file": "Miscellaneous/Pacific_High_big_wavelet_amplitude.ACE.sav",
+        "idl_dataset": "slp.0.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

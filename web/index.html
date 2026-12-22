@@ -9,6 +9,12 @@
 <body>
 <header id="controls">
   <span class="brand" title="Annual Cycle Explorer">ACE</span>
+  <button id="btn-sessions" aria-expanded="false" aria-controls="drawer" title="Saved views: the published library and your workspace">☰ Sessions</button>
+  <button id="btn-save" title="Save this view, with a title and notes">Save view…</button>
+  <button id="btn-link" title="Copy a link to exactly this view">Copy link</button>
+  <span class="popwrap"><button id="btn-openwith" title="Open this view with another dataset in a new tab (for comparisons)">Open with…</button>
+    <div id="openwith" class="popover" hidden></div></span>
+  <span class="sep"></span>
   <label title="Data source (reanalysis, observations or model)">Source <select id="pick-source"></select></label>
   <label title="Physical field">Field <select id="pick-field"></select></label>
   <label title="Level in hPa; 0 means surface or column-integrated">Level <select id="pick-level"></select></label>
@@ -40,6 +46,69 @@
   <span class="grow"></span>
   <span id="status" class="muted" aria-live="polite"></span>
 </header>
+<div id="resume" class="notice" hidden></div>
+<div id="sessionbar" hidden></div>
+<aside id="drawer" hidden aria-label="Sessions">
+  <div class="drawer-head">
+    <input id="drawer-search" type="search" placeholder="Search titles, notes, folders, datasets…" aria-label="Search sessions">
+    <button id="drawer-close" class="mini" title="Close (Esc)">×</button>
+  </div>
+  <div class="drawer-tools">
+    <button id="btn-import" title="Bring in .ace.json files (you can also drop them onto the page)">Import…</button>
+    <input id="import-file" type="file" accept=".json,application/json" multiple hidden>
+    <button id="btn-select" title="Tick sessions to export them">Select…</button>
+    <span id="select-tools" hidden>
+      <span id="sel-count" class="muted small"></span>
+      <button id="btn-export-sel" title="Download the ticked sessions as one file">Export…</button>
+      <button id="btn-export-lib" title="Choose library folders for the ticked sessions and download them for publishing">Export for library…</button>
+    </span>
+  </div>
+  <div id="drawer-list"></div>
+  <p class="small muted drawer-foot">Sessions are plain <code>.ace.json</code> text files: export them to keep, email or publish them.
+    Cmd/Ctrl-click a title to open it in a new tab.</p>
+</aside>
+
+<dialog id="dlg-save">
+  <form method="dialog">
+    <h3 id="save-heading">Save this view</h3>
+    <label>Title <input id="save-title" required></label>
+    <label>Folder <input id="save-folder" list="folder-options" placeholder="e.g. Monsoons/Asia (use / for sub-folders)"></label>
+    <datalist id="folder-options"></datalist>
+    <label>Author <input id="save-author" placeholder="your name (optional)"></label>
+    <label>Notes <textarea id="save-notes" rows="8" placeholder="What to look at, why it matters, references… (*italic*, **bold**, [links](https://…))"></textarea></label>
+    <label id="save-update-row" class="check"><input type="checkbox" id="save-update"> Update “<span id="save-update-title"></span>” instead of saving a new session</label>
+    <label id="save-state-row" class="check"><input type="checkbox" id="save-state"> Also replace its view with the current view</label>
+    <div class="buttons">
+      <button id="save-ws" class="primary">Save to workspace</button>
+      <button id="save-file" title="Save to the workspace and download it as a file">Save and download file</button>
+      <button id="save-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-import">
+  <form method="dialog">
+    <h3>Import sessions</h3>
+    <p class="small muted">They go into this browser's workspace. Unknown fields are kept.</p>
+    <p id="imp-errors" class="warn small"></p>
+    <div class="scroll"><table><thead><tr><th></th><th>Title</th><th>Author</th><th>Folder</th><th>Dataset</th><th>Already have it?</th></tr></thead>
+      <tbody id="imp-rows"></tbody></table></div>
+    <label>Put them under folder (optional) <input id="imp-folder" placeholder="e.g. From colleagues/Smith 2027"></label>
+    <div class="buttons"><button id="imp-ok" class="primary">Import</button><button id="imp-cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-library">
+  <form method="dialog">
+    <h3>Export for library</h3>
+    <p class="small muted">Choose the library folder for each session (newcomers see “Start here” first).
+      The download is ready for <code>aceprep sessions add</code>.</p>
+    <label>Set all to <input id="lib-all" list="folder-options-lib" placeholder="folder"></label>
+    <datalist id="folder-options-lib"></datalist>
+    <div class="scroll"><table><thead><tr><th>Title</th><th>Library folder</th></tr></thead><tbody id="lib-rows"></tbody></table></div>
+    <div class="buttons"><button id="lib-ok" class="primary">Download</button><button id="lib-cancel">Cancel</button></div>
+  </form>
+</dialog>
 
 <main id="layout">
   <section id="panel-map" class="panel">

@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "07577e07-9878-57d5-b755-be86b89ce878",
+      "title": "Asia v stationary waves daily W-Estreaks SEE TIMELON PLOT",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT.ACE.sav` (saved Thu Aug 10 12:51:06 2006).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-10T12:51:06",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "vwnd.200.NCEP",
+        "int": [209, 46],
+        "box": [40.0, 45.0, 357.5, 502.5],
+        "mapzoom": [6.25, 68.75, -18.75, 171.25],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2,
+        "tab": "lontime"
+      },
+      "source": {
+        "name": "Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT",
+        "idl_file": "Miscellaneous/Asia_v_stationary_waves_daily_W-Estreaks__SEE_TIMELON_PLOT.ACE.sav",
+        "idl_dataset": "vwnd.200.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

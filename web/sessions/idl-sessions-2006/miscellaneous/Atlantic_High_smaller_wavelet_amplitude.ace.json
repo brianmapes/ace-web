@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "6ace9a11-fee8-5aeb-9679-b17be6dfddd7",
+      "title": "Atlantic High smaller wavelet amplitude",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Atlantic_High_smaller_wavelet_amplitude.ACE.sav` (saved Wed Aug  2 17:14:00 2006).\n\nIDL showed the number-of-peaks map, which the web app does not have yet; showing the mean instead.\n\nIDL settings: map = number of peaks; events = fall, periods 25–140 d, significance ≥ 0.97.",
+      "created": "2006-08-02T17:14:00",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "slp.0.NCEP",
+        "int": [182, 364],
+        "box": [22.5, 27.5, 272.5, 292.5],
+        "mapzoom": [-8.75, 53.75, 101.25, 341.25],
+        "lonc": 180,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.97,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Atlantic_High_smaller_wavelet_amplitude",
+        "idl_file": "Miscellaneous/Atlantic_High_smaller_wavelet_amplitude.ACE.sav",
+        "idl_dataset": "slp.0.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

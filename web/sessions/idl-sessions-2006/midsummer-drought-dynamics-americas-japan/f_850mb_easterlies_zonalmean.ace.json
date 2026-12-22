@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "a39b5487-994f-59fd-96e7-d3a390112829",
+      "title": "850mb easterlies zonalmean",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/f_850mb_easterlies_zonalmean.ACE.sav` (saved Sat Aug  5 23:37:12 2006).\n\nIDL settings: map = mean; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-05T23:37:12",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "uwnd.850.NCEP",
+        "int": [208, 54],
+        "box": [27.5, 32.5, 185.0, 532.5],
+        "lonc": 0,
+        "disp": "mean",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "f_850mb_easterlies_zonalmean",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/f_850mb_easterlies_zonalmean.ACE.sav",
+        "idl_dataset": "uwnd.850.NCEP",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 5
+    }
+  ]
+}

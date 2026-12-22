@@ -1,0 +1,31 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "052903ba-ad94-5858-855b-4434d483f409",
+      "title": "Nigeria little dryseason read JClim2006",
+      "folder": "IDL sessions (2006)/Miscellaneous",
+      "notes": "Converted from the IDL ACE session file `Miscellaneous/Nigeria_little_dryseason_read_JClim2006.ACE.sav` (saved Wed Aug  2 16:27:12 2006).\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-02T16:27:12",
+      "modified": "2026-12-22T03:19:43Z",
+      "state": {
+        "ds": "precip.0.CMAP",
+        "int": [213, 40],
+        "box": [6.25, 6.25, 351.25, 363.75],
+        "mapzoom": [-7.5, 22.5, -22.5, 27.5],
+        "lonc": 0,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "Nigeria_little_dryseason_read_JClim2006",
+        "idl_file": "Miscellaneous/Nigeria_little_dryseason_read_JClim2006.ACE.sav",
+        "idl_dataset": "precip.0.CMAP",
+        "converted_by": "aceprep sessions import-idl"
+      }
+    }
+  ]
+}

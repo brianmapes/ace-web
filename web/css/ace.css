@@ -59,3 +59,57 @@ body { display: flex; flex-direction: column; }
 .tabview canvas { position: absolute; inset: 0; touch-action: none; }
 .tabreadout { padding: 2px 8px; border-top: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-variant-numeric: tabular-nums; min-height: 1.4em; }
+
+/* sessions */
+#controls button { cursor: pointer; }
+.popwrap { position: relative; }
+.popover { position: absolute; top: 120%; left: 0; z-index: 30; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 8px 10px; width: 320px; max-height: 60vh; overflow: auto; }
+.popover h4 { margin: 8px 0 2px; font-size: 12px; color: var(--muted); }
+.popover a { display: block; padding: 2px 4px; text-decoration: none; color: #1f5fa8; }
+.popover a:hover { background: #eef3fa; }
+.notice, #sessionbar { margin: 0 8px; padding: 4px 10px; background: #fff8e1; border: 1px solid #ecd9a0; border-radius: 4px; }
+.notice a { font-weight: 600; margin: 0 6px; }
+#sessionbar { display: flex; align-items: flex-start; gap: 8px; background: #eef3fa; border-color: #c9d7ea; max-height: 30vh; overflow: auto; }
+#sessionbar[hidden], .notice[hidden] { display: none; }
+#sessionbar details { flex: 1; }
+#sessionbar summary { cursor: pointer; }
+#sessionbar .notes p { margin: 4px 0; }
+#drawer { position: fixed; z-index: 20; top: 0; left: 0; bottom: 0; width: min(420px, 92vw); background: var(--panel);
+  border-right: 1px solid var(--line); box-shadow: 4px 0 24px rgba(0,0,0,.15); display: flex; flex-direction: column; }
+#drawer[hidden] { display: none; }
+.drawer-head { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+.drawer-head input { flex: 1; font: inherit; padding: 4px 6px; }
+.drawer-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.drawer-tools button { font: inherit; }
+#drawer-list { flex: 1; overflow: auto; padding: 4px 10px 10px; }
+#drawer-list h3 { font-size: 13px; margin: 10px 0 4px; }
+#drawer-list details { margin-left: 4px; }
+#drawer-list summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+#drawer-list .kids { margin-left: 12px; }
+.entry { display: flex; align-items: baseline; gap: 6px; padding: 2px 0; }
+.entry a { flex: 1; text-decoration: none; color: #1f5fa8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry a:hover { text-decoration: underline; }
+.entry .ds { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.entry.missing a { color: #8a8a8a; }
+.drawer-foot { padding: 6px 10px; border-top: 1px solid var(--line); margin: 0; }
+button.mini { font: inherit; font-size: 12px; padding: 0 5px; border: 1px solid var(--line); background: var(--bg); border-radius: 3px; cursor: pointer; }
+button.mini.wide { margin-left: 6px; }
+.small { font-size: 12px; }
+.warn { color: #9a5b00; }
+dialog { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; max-width: min(760px, 94vw); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+dialog::backdrop { background: rgba(0,0,0,.25); }
+dialog h3 { margin: 0 0 8px; }
+dialog label { display: block; margin: 8px 0; }
+dialog label input:not([type=checkbox]), dialog textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: 4px 6px; margin-top: 2px; }
+dialog label.check input { margin-right: 6px; }
+dialog .buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+dialog .buttons button { font: inherit; padding: 4px 12px; }
+dialog button.primary { background: #1f5fa8; color: #fff; border: 1px solid #1f5fa8; border-radius: 4px; }
+dialog .scroll { max-height: 45vh; overflow: auto; border: 1px solid var(--line); }
+dialog table { border-collapse: collapse; width: 100%; font-size: 13px; }
+dialog th, dialog td { text-align: left; padding: 3px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+dialog td input { width: 100%; box-sizing: border-box; font: inherit; }
+body.dropping::after { content: 'Drop .ace.json session files to import them'; position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center; font-size: 22px; background: rgba(31,95,168,.15);
+  border: 4px dashed #1f5fa8; pointer-events: none; }

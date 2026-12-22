@@ -112,3 +112,64 @@ def test_survey_nan_and_constant_pixels():
     off = r.peaks["pix_offset"]
     assert off[0] == 0 and off[-1] == r.peaks["sig"].size
     assert r.peaks["sig"].min() >= 0.80
+
+
+# ---------------------------------------------------------------- sessions
+def _idl_session(tmp_path, name="Miscellaneous/x_Test_onset_see_timelat.session.json", **over):
+    import json as _json
+    info = {"var": "olr", "level": "0", "dataset": "NCEP", "minlat": [16.25, 6.25], "maxlat": [18.75, 33.75],
+            "minlon": [71.25, 46.25], "maxlon": [73.75, 101.25], "dates": [255, 28], "timeshift": 182,
+            "lonshift": 180, "plot_type": 5, "peaktype": 2, "shortcut": 25, "longcut": 140, "siglevel": ".95",
+            "remove_semiannual": 1, "zoomed": 1, "dx": 2.5, "dy": 2.5, "windflag": 0, "anim": 0}
+    info.update(over)
+    p = tmp_path / "idl" / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(_json.dumps({"format": "ace-idl-session/1", "source_file_modified": "Thu Aug 10 12:55:32 2006",
+                              "variables": {"info": info}}))
+    return tmp_path / "idl"
+
+
+def test_import_idl_mapping(tmp_path):
+    from aceprep import sessions as S
+    src = _idl_session(tmp_path)
+    lib = tmp_path / "lib"
+    (dest, s), = S.import_idl(str(src), str(lib), stores=[])
+    st = s["state"]
+    assert st["ds"] == "olr.0.NCEP"                      # no store: kept, flagged in notes
+    assert st["int"] == [73, 28] and st["t0"] == 181     # (255 - 182) % 365, timeshift -> 1 Jul
+    assert st["box"] == [17.5, 17.5, 72.5, 72.5]          # padded edges -> cell centre
+    assert st["lonc"] == 0 and st["mapzoom"] == [6.25, 33.75, 46.25, 101.25]
+    assert st["disp"] == "onset" and st["kind"] == "fall" and st["sig"] == 0.95 and st["nharm"] == 2
+    assert st["tab"] == "lattime"
+    assert s["folder"] == "IDL sessions (2006)/Miscellaneous" and s["title"] == "Test onset see timelat"
+    assert s["order"] == ord("x") - ord("a")
+    assert "Needs dataset olr.0.NCEP" in s["notes"]
+    # stable ids: importing again replaces rather than duplicates
+    (_, s2), = S.import_idl(str(src), str(lib), stores=[])
+    assert s2["id"] == s["id"]
+    assert not S.check_session(s)
+
+
+def test_sessions_add_index_check(tmp_path):
+    import json as _json
+    from aceprep import sessions as S
+    lib = tmp_path / "lib"
+    f = tmp_path / "in.ace.json"
+    f.write_text(_json.dumps({"format": "ace-session/1", "sessions": [
+        {"id": "a", "title": "One", "folder": "Start here", "state": {"ds": "x.0.Y", "box": [0, 1, 2, 3]}, "extra": 5},
+        {"id": "b", "title": "Two", "folder": "Monsoons/Asia", "state": {"ds": "x.0.Y", "disp": "nope"}}]}))
+    paths = S.add([str(f)], str(lib))
+    assert len(paths) == 2 and all(p.endswith(".ace.json") for p in paths)
+    (lib / "folders.json").write_text('{"order": ["Start here"]}')
+    idx = S.build_index(str(lib))
+    assert idx["folders"][0] == "Start here" and "Monsoons/Asia" in idx["folders"]
+    one = [e for e in idx["sessions"] if e["id"] == "a"][0]
+    assert one["extra"] == 5                            # unknown fields kept
+    probs = S.check_library(str(lib), stores=[])
+    assert any("disp" in e for _, e in probs)          # invalid display flagged
+    # same id, new title and folder: the old file is replaced
+    f.write_text(_json.dumps({"format": "ace-session/1", "sessions": [
+        {"id": "a", "title": "One renamed", "folder": "Elsewhere", "state": {"ds": "x.0.Y"}}]}))
+    S.add([str(f)], str(lib))
+    files = [p for p in S.library_files(str(lib)) if S.read_sessions(p)[0]["id"] == "a"]
+    assert len(files) == 1 and "elsewhere" in files[0]

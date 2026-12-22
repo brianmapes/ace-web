@@ -10,12 +10,17 @@ import { initTabs } from './tabs.js';
 import { fetchJSON } from './zarr.js';
 import { SeriesView } from './views/seriesView.js';
 import { WaveletView } from './views/waveletView.js';
-import { dayLabel } from './state.js';
+import { dayLabel, parseHash } from './state.js';
+import { initSessions } from './ui/sessions.js';
 
 const $ = (id) => document.getElementById(id);
 const status = (msg, err) => { const s = $('status'); s.textContent = msg; s.className = err ? 'error' : 'muted'; };
 
 async function main() {
+  // before State rewrites the URL: did the visitor arrive through a link, and did it name a session?
+  const h = parseHash(location.hash);
+  const arrivedWithHash = Object.keys(h).length > 0;
+  const initialRef = h.s || null;
   const state = new State();
   initDividers($('layout'));
 
@@ -33,6 +38,7 @@ async function main() {
     if (want) status(`Dataset ${want} is not in the available sources; showing ${state.get('ds')}.`, true);
   }
   initControls(lib, state);
+  initSessions(state, lib, { arrivedWithHash, initialRef, status });
 
   const readout = $('map-readout');
   const map = new MapView($('map'), {

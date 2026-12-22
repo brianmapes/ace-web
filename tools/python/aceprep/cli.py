@@ -56,6 +56,31 @@ def cmd_list(a):
               f"{d['n_peaks']:8d} peaks  built {d['built']}")
 
 
+def cmd_sessions(a):
+    from . import sessions as S
+    stores = a.store if a.store is not None else S.default_stores()
+    if a.action == "add":
+        for p in S.add(a.files, a.lib, a.folder):
+            print("wrote", p)
+    elif a.action == "import-idl":
+        datasets = S.known_datasets(stores)
+        res = S.import_idl(a.src, a.lib, stores, a.folder)
+        for dest, s in res:
+            flag = "" if s["state"]["ds"] in datasets else "   [needs " + s["state"]["ds"] + "]"
+            print(f"{os.path.relpath(dest, a.lib)}{flag}")
+        print(f"imported {len(res)} sessions")
+    if a.action in ("add", "import-idl", "index"):
+        doc = S.build_index(a.lib)
+        print(f"index.json: {len(doc['sessions'])} sessions in {len(doc['folders'])} folders")
+    if a.action in ("check", "add", "import-idl"):
+        probs = S.check_library(a.lib, stores)
+        for rel, e in probs:
+            print(f"  {rel}: {e}")
+        print("check:", "all good" if not probs else f"{len(probs)} problem(s)")
+        if a.action == "check" and probs:
+            raise SystemExit(1)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="aceprep", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -82,6 +107,21 @@ def main(argv=None):
     t.add_argument("--out", default="web/tests/golden.json")
     t.set_defaults(func=lambda a: print(
         f"wrote {len(__import__('aceprep.golden', fromlist=['export']).export(a.store, a.out)['cases'])} cases to {a.out}"))
+
+    se = sub.add_parser("sessions", help="manage the published session library (web/sessions/)")
+    se.add_argument("--lib", default="web/sessions", help="library folder (default web/sessions)")
+    se.add_argument("--store", action="append", default=None,
+                    help="store(s) whose datasets sessions may use (default: ace_store and web/data/store)")
+    ssub = se.add_subparsers(dest="action", required=True)
+    sa = ssub.add_parser("add", help="add sessions from .ace.json files (one file per session in the library)")
+    sa.add_argument("files", nargs="+")
+    sa.add_argument("--folder", help="put them all in this folder (default: each session's own)")
+    ssub.add_parser("index", help="rewrite index.json")
+    ssub.add_parser("check", help="validate every library file")
+    si = ssub.add_parser("import-idl", help="convert IDL session JSON (from ace_sessions_to_json.pro)")
+    si.add_argument("src", help="folder of *.session.json files")
+    si.add_argument("--folder", default="IDL sessions (2006)", help="top library folder for them")
+    se.set_defaults(func=cmd_sessions)
 
     s = sub.add_parser("serve", help="run the web app locally (Pro mode)")
     s.add_argument("--source", action="append", default=[],

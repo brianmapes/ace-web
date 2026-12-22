@@ -12,6 +12,7 @@ export class Library {
 
   async load(configUrl = 'config.json') {
     const cfg = await fetchJSON(configUrl);
+    this.config = cfg;
     for (const src of cfg.sources || []) {
       const s = { name: src.name, url: src.url, ok: false, datasets: [] };
       try {

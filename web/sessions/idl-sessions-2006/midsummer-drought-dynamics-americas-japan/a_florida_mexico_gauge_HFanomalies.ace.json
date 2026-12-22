@@ -1,0 +1,32 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "66771ebb-9ba4-54c6-8eb1-9ea49e8a7267",
+      "title": "florida mexico gauge HFanomalies",
+      "folder": "IDL sessions (2006)/Midsummer drought dynamics Americas Japan",
+      "notes": "Converted from the IDL ACE session file `Midsummer_drought_dynamics_Americas_Japan/a_florida_mexico_gauge_HFanomalies.ACE.sav` (saved Sat Aug  5 23:15:32 2006).\n\nNeeds dataset precip.0.nam, which is not in the store yet.\n\nIDL settings: map = deviation from harmonic fit; events = fall, periods 25–140 d, significance ≥ 0.99.",
+      "created": "2006-08-05T23:15:32",
+      "modified": "2026-12-22T03:19:42Z",
+      "state": {
+        "ds": "precip.0.nam",
+        "int": [216, 54],
+        "box": [11.0, 29.0, 258.0, 280.0],
+        "mapzoom": [10.5, 53.5, 229.5, 295.5],
+        "lonc": 180,
+        "disp": "anom",
+        "kind": "fall",
+        "band": [25, 140],
+        "sig": 0.99,
+        "nharm": 2
+      },
+      "source": {
+        "name": "a_florida_mexico_gauge_HFanomalies",
+        "idl_file": "Midsummer_drought_dynamics_Americas_Japan/a_florida_mexico_gauge_HFanomalies.ACE.sav",
+        "idl_dataset": "precip.0.nam",
+        "converted_by": "aceprep sessions import-idl"
+      },
+      "order": 0
+    }
+  ]
+}
