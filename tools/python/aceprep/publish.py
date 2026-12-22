@@ -44,6 +44,8 @@ User guide: [USER-GUIDE.md](USER-GUIDE.md)
 
 Build, curate and share your own ACE: [DEVELOPER-MANUAL.md](DEVELOPER-MANUAL.md)
 (session file format: [session-format.md](session-format.md))
+
+Source code (MIT license): https://github.com/brianmapes/ace-web
 """
 
 

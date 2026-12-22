@@ -104,8 +104,8 @@ ACE's datasets are prepared by **aceprep**, a Python tool that computes the harm
 grid cell and writes a web-ready store. It runs on your own computer and works with any daily climatology: model
 output, a different reanalysis, or a computed field.
 
-**Install** (once), from the ACE source repository (github.com/brianmapes/ace-web; private for now, so ask the
-author for access), in a Python 3.10+ environment:
+**Install** (once), from the ACE source repository ([github.com/brianmapes/ace-web](https://github.com/brianmapes/ace-web),
+open source under the MIT license), in a Python 3.10+ environment:
 
 ```
 git clone https://github.com/brianmapes/ace-web.git && cd ace-web

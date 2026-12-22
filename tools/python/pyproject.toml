@@ -7,6 +7,7 @@ name = "aceprep"
 version = "0.1.0"
 description = "Build the ACE (Annual Cycle Explorer) browser database from daily climatologies"
 requires-python = ">=3.10"
+license = {text = "MIT"}
 dependencies = ["numpy", "scipy", "netCDF4", "zarr>=3", "pyyaml"]
 
 [project.scripts]

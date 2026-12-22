@@ -81,7 +81,7 @@ pip install -e tools/python          # installs the `aceprep` command
 aceprep --help
 ```
 
-(For now the source repository is private: ask the author for access.)
+The source is open under the MIT license (`LICENSE`): copy, modify and redistribute it freely.
 
 The web app needs nothing installed: any modern browser (Chrome, Brave,
 Firefox, Safari, Edge).
