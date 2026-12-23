@@ -116,7 +116,7 @@ reference for the manuscript update and for picking the work up later.
 | 8. SLP maps, early vs middle summer | Start here 6 | Two intervals: 20 May–13 Jun and 4–28 Jul |
 | 9. SLP series, Gulf of Mexico and central Pacific | Start here 6, 7 | Series panels |
 | 10. Key West station data; 250 hPa u lat–time | (d) partly via the Lat–time tab | Station data are outside ACE |
-| 11. SACZ wet March, individual years | Start here 8 | (c, d) need the Interannual tab (multi-year data) |
+| 11. SACZ wet March, individual years | Start here 8 | (c–e) made offline from IMERG yearly files; the Interannual tab would make them interactive |
 | 12. January Thaw | Start here 9 | (a) is Marvin (1919), a scanned figure |
 
 ## 8. Open items
@@ -124,5 +124,9 @@ reference for the manuscript update and for picking the work up later.
 - `aceprep ingest`: multi-year data → 365-day climatology, optional xESMF regridding, interannual store writer (the
   format is defined; the writer is stubbed).
 - Full tier on Source Cooperative plus a Zenodo DOI; an Editions page in Pro mode.
-- Interannual tab: a day × year matrix of box-mean anomalies (needed for Fig. 11c–e).
+- Interannual tab: a day × year matrix of box-mean anomalies (as in manuscript Fig. 11c, now made offline from the IMERG
+  yearly files). Requirements from Brian (Dec 2026): **daily** resolution, never forced to pentads; an **adjustable
+  running-mean smoothing** control for display only (1 = none; 11 days suits rainfall), computed continuously across
+  year boundaries; statistics on the unsmoothed daily values. Also: a per-cell year-consistency map (manuscript Fig. 11e:
+  t of interval-A minus interval-B anomaly across years) as a map display.
 - Manuscript update: the user guide (`docs/ACE-user-guide.md`) can serve as its supplement.
