@@ -1,0 +1,25 @@
+{
+  "format": "ace-session/1",
+  "sessions": [
+    {
+      "id": "b7e2c1d4-6a3f-5e88-9c21-4f0d7a1e5b10",
+      "title": "10. Rainy-season onsets in North America (IMERG rainfall)",
+      "folder": "Start here",
+      "author": "B. Mapes",
+      "notes": "Onset map of HF **rises** in IMERG rainfall (GPM V07, 1998–2024), 11 May–20 July: the date of the largest significant rise at each place. The North American monsoon spreads from southern Mexico in late May up the Sierra Madre Occidental (about 19 June) into Arizona and New Mexico (about 4 July), with weak July onsets as far north as Utah and Colorado. The Florida summer rains start in late May (box: south Florida, about 24 May) and the onset reaches the Gulf Coast states in early June and Tennessee by late June. In the series, note also the Florida midsummer dip near 31 July. Compare session 3 (the same onset in OLR) and session 6 (the midsummer dry spell).\n\nRedraws Fig. 7 of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript), which used a 1948–98 US–Mexico gauge climatology (Higgins et al. 2000).",
+      "created": "2026-12-22T19:00:00Z",
+      "modified": "2026-12-22T19:00:00Z",
+      "state": {
+        "ds": "precip.0.IMERG",
+        "box": [25.5, 26.5, 278.5, 279.5],
+        "mapzoom": [13.5, 43, 240, 282],
+        "disp": "onset",
+        "int": [165, 71],
+        "kind": "rise",
+        "band": [25, 140],
+        "sig": 0.8,
+        "nharm": 2
+      }
+    }
+  ]
+}
