@@ -1,6 +1,6 @@
 {
  "format": "ace-session-index/1",
- "generated": "2026-12-22T20:06:02Z",
+ "generated": "2026-12-23T00:25:38Z",
  "folders": [
   "Start here",
   "IDL sessions (2006)",
@@ -268,15 +268,15 @@
    "title": "8. Wet March in the South Atlantic convergence zone",
    "folder": "Start here",
    "author": "B. Mapes",
-   "notes": "CMAP rainfall: HF anomaly (data minus the 2-harmonic fit) for March. The SACZ box (15–25S, 45–25W) is wetter in March than the smooth seasonal curve says, after a relatively dry February: a seasonal **stumble**. The manuscript checks it year by year (pentad histograms); that view will come with the Interannual tab.\n\nAfter Fig. 11a–b of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
+   "notes": "IMERG rainfall (GPM V07, 1998–2024): HF anomaly (data minus the 2-harmonic fit) for March. The SACZ box (16–24S, 44–26W) is wetter in March than the smooth seasonal curve says (+0.6 mm/day), after a relatively dry February (−0.3 mm/day): a seasonal **stumble**. Kelly and Mapes (2016) trace the February drying to the Australian monsoon.\n\nYear by year, March is wetter than February (relative to the smooth curve) in 15 of the 22 years 2003–2024, which are independent of the 1979–2002 CMAP data in which the feature was first noticed. The same view in CMAP is in the folder IDL sessions 2006.\n\nAfter Fig. 11 of Mapes, Buenning et al. (2005), *Strides, steps and stumbles in the march of the seasons* (unpublished manuscript).",
    "created": "2026-12-21T00:00:00Z",
    "state": {
-    "ds": "precip.0.CMAP",
+    "ds": "precip.0.IMERG",
     "box": [
-     -23.75,
-     -16.25,
-     316.25,
-     333.75
+     -23.5,
+     -16.5,
+     316.5,
+     333.5
     ],
     "mapzoom": [
      -42.5,
@@ -299,7 +299,7 @@
     "sig": 0.8,
     "nharm": 2
    },
-   "modified": "2026-12-22T06:22:58Z"
+   "modified": "2026-12-22T18:00:00Z"
   },
   {
    "path": "start-here/9.-The-January-Thaw-real-or-a-statistical-phantom.ace.json",

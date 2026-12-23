@@ -9,6 +9,7 @@ starter:
     # observations and reanalysis (1968-96 / 1979-96 / 1979-2002 climatologies from the 2006 ACE DVD)
     - olr.0.NOAA
     - precip.0.CMAP
+    - precip.0.IMERG     # GPM IMERG V07 Final, 1998-2024, 1 deg (derived_climatologies/code/fetch_imerg.py)
     - air.0.NCEP
     - slp.0.NCEP
     - vwnd.0.NCEP
@@ -24,4 +25,5 @@ starter:
     - insol.0.AD2000
     - insol.0.LGM
     - insol.0.LGMdiff
+  # kept local for now: precip.0.IMERG05 (0.5 deg, 664 MB)
   # kept local for now (experimental): Ks.200.NCEP raylat.200.NCEP raywest.200.NCEP rws.200.NCEP eady.700.NCEP

@@ -63,7 +63,7 @@ year on the series and see it as a map. Every view has its own link, and you can
 <p>For a printable guide with a worked example, figures and data preparation, see the
 <a href="https://github.com/brianmapes/ace/blob/main/USER-GUIDE.md" target="_blank" rel="noopener">ACE user guide</a>.</p>
 <ol>
-  <li><b>Pick data</b> in the header: <i>Source</i> (e.g. NCEP reanalysis, CMAP rainfall, NOAA OLR), <i>Field</i> and
+  <li><b>Pick data</b> in the header: <i>Source</i> (e.g. NCEP reanalysis, CMAP or IMERG rainfall, NOAA OLR), <i>Field</i> and
     <i>Level</i> (in hPa; 0 means the surface or a column total).</li>
   <li><b>Drag a box on the map.</b> The time-series panel shows that box's average year, and the wavelet panel below
     it shows where in the year the sharp changes happen.</li>
@@ -262,7 +262,7 @@ Hover readouts also appear as text below each panel.</p>
 from the NCEP reanalysis. If a session needs a dataset that the current sources don't have, ACE says so. New datasets are
 prepared from any daily climatology (or multi-year daily data) with <code>aceprep build</code>; see
 <code>tools/python/README.md</code>.</p>
-<p>Units are those of the original files (e.g. CMAP rainfall in cm/day). Pentad datasets have their dates at the pentad
+<p>Units are those of the original files (e.g. CMAP rainfall in cm/day, IMERG in mm/day). Pentad datasets have their dates at the pentad
 centres in this version; the original IDL ACE placed them about 2 days earlier.</p>
 
 <h2 id="trouble">Troubleshooting</h2>

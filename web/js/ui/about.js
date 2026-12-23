@@ -5,6 +5,8 @@
 const DATA_REFS = {
   NCEP: 'NCEP/NCAR Reanalysis: Kalnay, E., et al., 1996: The NCEP/NCAR 40-Year Reanalysis Project. Bull. Amer. Meteor. Soc., 77, 437–471.',
   CMAP: 'CMAP precipitation: Xie, P., and P. A. Arkin, 1997: Global precipitation: A 17-year monthly analysis based on gauge observations, satellite estimates, and numerical model outputs. Bull. Amer. Meteor. Soc., 78, 2539–2558.',
+  IMERG: 'IMERG precipitation (1998–2024 daily climatology made for ACE): Huffman, G. J., et al., 2023: GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07. Goddard Earth Sciences Data and Information Services Center (GES DISC), https://doi.org/10.5067/GPM/IMERGDF/DAY/07.',
+  IMERG05: 'IMERG precipitation (1998–2024 daily climatology made for ACE): Huffman, G. J., et al., 2023: GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07. Goddard Earth Sciences Data and Information Services Center (GES DISC), https://doi.org/10.5067/GPM/IMERGDF/DAY/07.',
   NOAA: 'NOAA interpolated OLR: Liebmann, B., and C. A. Smith, 1996: Description of a complete (interpolated) outgoing longwave radiation dataset. Bull. Amer. Meteor. Soc., 77, 1275–1277.',
 };
 

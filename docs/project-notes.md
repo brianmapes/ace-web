@@ -69,6 +69,12 @@ reference for the manuscript update and for picking the work up later.
   - obs/reanalysis: olr.0.NOAA, precip.0.CMAP; air.0, slp.0, vwnd.0, uwnd.850, uwnd.500, uwnd.200, vwnd.200,
     hgt.500, psi.850, psi.200, chi.200 (all .NCEP);
   - computed: insol.0.AD2000, insol.0.LGM, insol.0.LGMdiff;
+  - precip.0.IMERG (1°, published) and precip.0.IMERG05 (0.5°, local, 664 MB): GPM IMERG V07 Final daily, 1998–2024;
+    a few minutes each to build. Made by `derived_climatologies/code/fetch_imerg.py` (OPeNDAP fetch of `precipitation`
+    only, about 7 MB a day; averaged to 0.5° on arrival; keeps yearly 1° daily files for interannual work) and
+    `make_clim.py`. The full fetch took about 2.5 h with 8 parallel requests. The 1° yearly files (2.5 GB) are in the
+    scratch folder only; copy them to Box before they are lost if the Interannual tab is to use them.
+  - also local: air.0.NCEP4867, air.0.NCEP9725 (January Thaw retest periods);
   - experimental, local only: Ks.200, raylat.200, raywest.200, rws.200, eady.700 (all .NCEP).
 - **Insolation** (`~/Box/ACEworld/derived_climatologies/code/insolation.py`):
   - method: exact Kepler orbit; 365-day calendar with the vernal equinox fixed at 21 March (as PMIP does);
