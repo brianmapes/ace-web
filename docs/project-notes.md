@@ -69,7 +69,8 @@ reference for the manuscript update and for picking the work up later.
   - obs/reanalysis: olr.0.NOAA, precip.0.CMAP; air.0, slp.0, vwnd.0, uwnd.850, uwnd.500, uwnd.200, vwnd.200,
     hgt.500, psi.850, psi.200, chi.200 (all .NCEP);
   - computed: insol.0.AD2000, insol.0.LGM, insol.0.LGMdiff;
-  - precip.0.IMERG (1°, published) and precip.0.IMERG05 (0.5°, local, 664 MB): GPM IMERG V07 Final daily, 1998–2024;
+  - precip.0.IMERG (1°, published), precip.0.IMERG05Am (0.5°, Americas 50°S–55°N, 135°W–15°W, 141 MB, published;
+    cut from the global file with xarray) and precip.0.IMERG05 (0.5° global, local, 664 MB): GPM IMERG V07 Final daily, 1998–2024;
     a few minutes each to build. Made by `derived_climatologies/code/fetch_imerg.py` (OPeNDAP fetch of `precipitation`
     only, about 7 MB a day; averaged to 0.5° on arrival; keeps yearly 1° daily files for interannual work) and
     `make_clim.py`. The full fetch took about 2.5 h with 8 parallel requests. The 1° yearly files (2.5 GB, for the Interannual tab)
