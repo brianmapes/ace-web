@@ -77,6 +77,10 @@ when a box crosses the map seam.
 | `tfield` | `total` | lat-time / lon-time field: `total` or `dev` (the HF component: data minus the harmonic fit) |
 | `efield` | `dev` | EOF field: `dev` or `total` |
 | `emode` | `1` | EOF mode shown: 1, 2 or 3 |
+| `ifield` | `dev` | Interannual field: `dev` (each day minus the climatological harmonic fit) or `total` |
+| `ismooth` | `1` | Interannual display smoothing: running-mean width in days (1 = none) |
+| `icomp` | `zero` | Interannual bars: `zero` (interval mean), `before` or `after` (interval minus the equal span before/after it) |
+| `iyears` | none | Interannual years used for the statistics, `[first, last]`; absent = all |
 
 ## Where sessions live
 

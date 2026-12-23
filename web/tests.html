@@ -21,6 +21,7 @@ Values must agree to 1e-4 (relative) and peak lists must be identical.</p>
 import { analyze, erf } from './js/analysis/core.js';
 import { Library } from './js/data.js';
 import { fetchJSON } from './js/zarr.js';
+import { tPValue, signTestP, runningMean } from './js/analysis/stats.js';
 import { deviations, reduceCells, eofModes, windowDays } from './js/analysis/eof.js';
 
 const rows = document.querySelector('#results tbody');
@@ -50,6 +51,15 @@ async function run() {
   const erfCases = [[0.5, 0.5204998778130465], [1, 0.8427007929497149], [2.5, 0.9995930479825550], [3.5, 0.9999992569016276]];
   const erfErr = Math.max(...erfCases.map(([x, v]) => Math.abs(erf(x) - v)));
   report('erf accuracy', erfErr < 1e-13, `max error ${erfErr.toExponential(2)}`);
+
+  // Interannual statistics against scipy (stats.t.sf*2, stats.binomtest two-sided)
+  const tCases = [[2.10, 21, 0.04798847950422784], [0.5, 5, 0.6382988716409291], [4.2, 2, 0.05228326694629917]];
+  const tErr = Math.max(...tCases.map(([t, df, p]) => Math.abs(tPValue(t, df) - p)));
+  report('t-test p-values', tErr < 1e-9, `max error ${tErr.toExponential(2)}`);
+  const sErr = Math.max(Math.abs(signTestP(16, 22) - 0.052478790283203125), Math.abs(signTestP(3, 10) - 0.34375));
+  report('sign-test p-values', sErr < 1e-9, `max error ${sErr.toExponential(2)}`);
+  const rm = runningMean([1, 2, NaN, 4, 5, 6], 3);
+  report('running mean (NaN-aware, missing days kept missing)', rm[0] === 1.5 && rm[1] === 1.5 && !(rm[2] === rm[2]) && rm[3] === 4.5 && rm[5] === 5.5, Array.from(rm).join(', '));
 
   const golden = await fetchJSON('tests/golden.json');
   const lib = await new Library().load('config.json');

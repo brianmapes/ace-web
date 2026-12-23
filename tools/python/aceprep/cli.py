@@ -1,4 +1,4 @@
-"""Command line: aceprep build | compare-legacy | list."""
+"""Command line: aceprep build | interann | sessions | serve | publish | list."""
 from __future__ import annotations
 
 import argparse
@@ -136,6 +136,15 @@ def main(argv=None):
     pb.add_argument("--out", required=True, help="site folder (e.g. a clone of the GitHub Pages repository)")
     pb.add_argument("--store", default="ace_store")
     pb.set_defaults(func=lambda a: __import__("aceprep.publish", fromlist=["cmd_publish"]).cmd_publish(a))
+
+    ia = sub.add_parser("interann", help="add each year's daily data to a dataset (for the Interannual tab)")
+    ia.add_argument("name", help="dataset already in the store, e.g. precip.0.IMERG")
+    ia.add_argument("files", nargs="+", help="NetCDF files of daily data with a time coordinate (e.g. one per year)")
+    ia.add_argument("--var", help="variable name (default: the 3-D variable)")
+    ia.add_argument("--store", default="ace_store")
+    ia.add_argument("--round", type=float, help="round values to this step before compressing (e.g. 0.01)")
+    ia.add_argument("--min-days", type=int, default=365, help="skip years with fewer days (default 365)")
+    ia.set_defaults(func=lambda a: __import__("aceprep.interann", fromlist=["cmd_interann"]).cmd_interann(a))
 
     l = sub.add_parser("list", help="list datasets in the store")
     l.add_argument("--store", default="ace_store")

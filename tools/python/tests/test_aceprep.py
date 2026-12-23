@@ -173,3 +173,57 @@ def test_sessions_add_index_check(tmp_path):
     S.add([str(f)], str(lib))
     files = [p for p in S.library_files(str(lib)) if S.read_sessions(p)[0]["id"] == "a"]
     assert len(files) == 1 and "elsewhere" in files[0]
+
+
+def _write_year_nc(path, year, lat, lon, value_fn, ndays=None):
+    import datetime as dt
+    import netCDF4
+    days = [dt.date(year, 1, 1) + dt.timedelta(i) for i in range(366)]
+    days = [d for d in days if d.year == year][: ndays]
+    with netCDF4.Dataset(path, "w") as nc:
+        nc.createDimension("time", None); nc.createDimension("lat", lat.size); nc.createDimension("lon", lon.size)
+        t = nc.createVariable("time", "f8", ("time",)); t.units = "days since 1990-01-01"; t.calendar = "standard"
+        t[:] = [(d - dt.date(1990, 1, 1)).days for d in days]
+        nc.createVariable("lat", "f4", ("lat",))[:] = lat
+        nc.createVariable("lon", "f4", ("lon",))[:] = lon
+        v = nc.createVariable("pr", "f4", ("time", "lat", "lon")); v.units = "mm/day"
+        v[:] = np.array([value_fn(d) for d in days], np.float32)[:, None, None] + 0 * lat[:, None] + 0.001 * lon[None, :]
+
+
+def test_interann_matches_grid_drops_feb29_and_partial_years(tmp_path):
+    import datetime as dt
+    import netCDF4
+    import zarr
+    from aceprep.interann import write_interann
+    from aceprep.io import read_climatology
+    from aceprep.store import read_catalog, write_dataset
+    # dataset grid: lat ascending, lon 0..360
+    lat = np.array([-10.0, 0.0, 10.0]); lon = np.array([0.0, 90.0, 180.0, 270.0])
+    clim_nc = tmp_path / "x.day.ltm.nc"
+    with netCDF4.Dataset(clim_nc, "w") as nc:
+        nc.createDimension("time", 365); nc.createDimension("lat", 3); nc.createDimension("lon", 4)
+        nc.createVariable("lat", "f4", ("lat",))[:] = lat
+        nc.createVariable("lon", "f4", ("lon",))[:] = lon
+        v = nc.createVariable("pr", "f4", ("time", "lat", "lon")); v.units = "mm/day"
+        v[:] = np.cos(2 * np.pi * np.arange(365) / 365)[:, None, None] + np.zeros((1, 3, 4))
+    clim = read_climatology(str(clim_nc))
+    write_dataset(str(tmp_path / "store"), "pr.0.TEST", clim, survey(clim.data))
+    # yearly files on another grid order: lat descending, lon -180..180 (cells permuted)
+    flat, flon = lat[::-1], np.array([-180.0, -90.0, 0.0, 90.0])
+    doy = lambda d: (d - dt.date(d.year, 1, 1)).days
+    for y, nd in ((2000, None), (2001, None), (2002, 100)):                 # 2000 is a leap year; 2002 incomplete
+        _write_year_nc(tmp_path / f"y{y}.nc", y, flat, flon, lambda d, y=y: y + doy(d) / 1000, nd)
+    write_interann(str(tmp_path / "store"), "pr.0.TEST", [str(p) for p in sorted(tmp_path.glob("y*.nc"))],
+                   log=lambda m: None)
+    g = zarr.open_group(str(tmp_path / "store" / "pr.0.TEST"), mode="r")
+    assert list(g["interann/years"][:]) == [2000, 2001]
+    d = g["interann/data"][:]                                                 # (3, 4, 2, 365)
+    assert d.shape == (3, 4, 2, 365)
+    # lon offset 0.001*lon identifies the source column; dataset lon 270 is input lon -90
+    np.testing.assert_allclose(d[:, 3, 1, 0] - 2001, 0.001 * -90, atol=3e-4)
+    np.testing.assert_allclose(d[:, 0, 1, 0] - 2001, 0.0, atol=3e-4)
+    # leap year: day index 59 is 1 March (input day of year 60, Feb 29 dropped)
+    np.testing.assert_allclose(d[0, 0, 0, 58], 2000 + 58 / 1000, atol=3e-4)
+    np.testing.assert_allclose(d[0, 0, 0, 59], 2000 + 60 / 1000, atol=3e-4)
+    entry = next(e for e in read_catalog(str(tmp_path / "store")) if e["name"] == "pr.0.TEST")
+    assert entry["interann"] == {"years": [2000, 2001], "nyears": 2}

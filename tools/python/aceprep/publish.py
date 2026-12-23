@@ -5,6 +5,7 @@ editions.yaml (repo root) says which datasets go into each edition:
     starter:
       url: https://brianmapes.github.io/ace/     # public address, used in figure links
       datasets: [olr.0.NOAA, precip.0.CMAP, ...]
+      interann: [precip.0.IMERG]   # optional: also publish these datasets' interannual data
 
 `aceprep publish starter --out ../ace-site` then writes:
 
@@ -94,12 +95,27 @@ def publish(edition: str, out: str, store: str = "ace_store", editions_file: str
     dstore = os.path.join(out, "data", "store")
     os.makedirs(dstore, exist_ok=True)
     nbytes = 0
+    with_ia = set(ed.get("interann") or [])          # datasets whose interannual data are published too
+    entries = []
     for n in want:
-        shutil.copytree(os.path.join(store, n), os.path.join(dstore, n))
+        keep_ia = n in with_ia
+        shutil.copytree(os.path.join(store, n), os.path.join(dstore, n),
+                        ignore=None if keep_ia else shutil.ignore_patterns("interann"))
         for root, _, files in os.walk(os.path.join(dstore, n)):
             nbytes += sum(os.path.getsize(os.path.join(root, f)) for f in files)
+        e = dict(have[n])
+        if not keep_ia or not os.path.isdir(os.path.join(store, n, "interann")):
+            e.pop("interann", None)
+            zj = os.path.join(dstore, n, "zarr.json")
+            if os.path.exists(zj):
+                with open(zj) as f:
+                    meta = json.load(f)
+                meta.get("attributes", {}).pop("interann", None)
+                with open(zj, "w") as f:
+                    json.dump(meta, f, indent=2)
+        entries.append(e)
     with open(os.path.join(dstore, "catalog.json"), "w") as f:
-        json.dump({**catalog, "datasets": [have[n] for n in want]}, f, indent=1)
+        json.dump({**catalog, "datasets": entries}, f, indent=1)
         f.write("\n")
 
     config = {

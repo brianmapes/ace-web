@@ -136,7 +136,7 @@ async function main() {
     const id = ++boxToken; pending.set(id, resolve);
     worker.postMessage({ id, job: 'eof', ...msg });
   });
-  const tabs = initTabs($('tabbar'), $('tabbody'), state, { dataset: () => lib.dataset(state.get('ds')), runEOF, coast, timeCallbacks });
+  const tabs = initTabs($('tabbar'), $('tabbody'), state, { dataset: () => lib.dataset(state.get('ds')), lib, runEOF, coast, timeCallbacks });
   const figures = initFigures({ state, lib, config: lib.config || {}, views: { map, series, wavelet },
     currentTab: () => tabs.current(), currentSession: () => sessions.current() });
   $('btn-figure').addEventListener('click', () => figures.open());

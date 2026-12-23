@@ -30,7 +30,7 @@ Double-click any panel to zoom back out. Press <kbd>?</kbd> for Help, which expl
 | Map | the chosen display for the interval; the box outline | drag: new box · shift-drag or wheel: zoom · double-click: zoom out |
 | Time series | box mean (black), harmonic fit (blue dashed), mean + HF (orange); interval shaded | drag: new interval · shift-drag or wheel: zoom in time |
 | Wavelet | Paul-wavelet amplitude of the HF component over day and period; events as ◆ (crest red, dip blue) and ■ (rise green, fall orange) | as the time series |
-| Lower tabs | **Lat–time** and **Lon–time** sections through the box; **EOF**: leading patterns of the HF component in a window three times the interval | drag: interval |
+| Lower tabs | **Lat–time** and **Lon–time** sections through the box; **EOF**: leading patterns of the HF component in a window three times the interval; **Interannual** (datasets with yearly data, such as IMERG): each year's box mean as a year × day image, with optional smoothing, and per-year interval bars with a t-test across years | drag: interval |
 
 Header controls: **Source / Field / Level** choose the dataset (`field.level.source`, e.g. `uwnd.200.NCEP`; level 0
 means surface or column). **Fit** sets whether the HF component excludes the semiannual harmonic too. **Interval ±

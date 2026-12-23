@@ -168,6 +168,9 @@ ace_store/
       sig                      I_sig
       pix_offset               (nlat·nlon + 1) start offsets: rows of cell k are
                                pix_offset[k] … pix_offset[k+1]−1
+    interann/                  optional: each year's daily data (aceprep interann)
+      data    (lat, lon, year, 365)  chunks 8 × 8 × nyear × 365  ← a box in a few reads
+      years   (year,)
 ```
 
 The climatology is stored twice, chunked two ways. Dragging a box reads a few
@@ -181,6 +184,24 @@ carried along, so you can add `long_name`, `citation`, `tags` or `years`.
 
 A source is any URL (or folder) holding `catalog.json` plus the dataset groups.
 `catalog.json` is rewritten by every `aceprep build` into that store.
+
+**Interannual data** (`interann/`) are the daily values of each year on the
+dataset's own grid, not anomalies: the app subtracts the dataset's harmonic fit,
+so build the climatology from the same years. Day 0 is 1 January and 29 February
+is dropped, as in `clim_ts`. Add them after `aceprep build` (which replaces the
+whole group) from any NetCDF files with a time coordinate, typically one per year:
+
+```bash
+aceprep interann precip.0.IMERG yearly/imerg_1deg_*.nc --round 0.01
+```
+
+Files on another grid order (descending latitude, longitudes −180…180) are
+matched cell by cell; a missing cell is an error. Years with fewer than
+`--min-days` days (default 365) are skipped. `--round` quantizes values before
+compression (IMERG at 1°, 27 years: 2.5 GB raw, 805 MB stored with 0.01 mm/day).
+The catalog entry gains `"interann": {"years": [first, last], "nyears": n}`.
+`aceprep publish` leaves `interann/` out unless the edition lists the dataset
+under `interann:`, because these arrays are large.
 
 ## 5. Running the app locally: `aceprep serve`
 
@@ -366,7 +387,7 @@ web/js/
   data.js           sources, catalog, Dataset objects: boxBlock, meanMap, harm, peaks; chunk cache
   zarr.js           minimal Zarr v3 reader (bytes + gzip codecs, as aceprep writes them)
   displays.js       map display registry
-  tabs.js           lower-tab registry (Lat–time, Lon–time, EOF, Interannual stub)
+  tabs.js           lower-tab registry (Lat–time, Lon–time, EOF, Interannual)
   analysis/         fft.js, core.js (harmonics, wavelet, peaks, I_sig), eof.js, worker.js
   views/            mapView, seriesView, waveletView, hovView, eofView, projection,
                     colormaps, timeaxis, text
@@ -392,6 +413,7 @@ web/js/
 | `kind`, `band`, `sig`, `bg` | `rise`, `[25,140]`, 0.8, `white` | onset-map filters |
 | `tab` | `lattime` | lower tab |
 | `tfield`, `efield`, `emode` | `total`, `dev`, 1 | lower-tab options |
+| `ifield`, `ismooth`, `icomp`, `iyears` | `dev`, 1, `zero`, none | Interannual tab: field, display smoothing (days), bars, years for the statistics |
 
 `toHash` writes only keys that differ from the defaults; `parseHash` ignores
 unknown keys. Adding a key means adding it to `DEFAULTS` (and to `ARRAY_KEYS`
@@ -435,8 +457,10 @@ it up with no other change.
 - `refresh(view, st, ctx)`: fetches data (`ctx.dataset()`) and calls the view.
 
 Only the visible tab is built and refreshed. `HovView` (a pixel image over
-y × day of year) and `EofView` are reusable for new tabs. The `interann` tab is
-a stub showing where an interannual (year × day) view will go.
+y × day of year), `EofView` and `InterannView` (year × day image plus per-year
+bars) are reusable for new tabs. The Interannual tab reads `interann/` through
+`Dataset.boxInterann(box)`; its statistics (t-test, sign test, running mean) are
+in `analysis/stats.js` and are checked in `tests.html` against scipy.
 
 **Help text** lives in `web/help.html`; the About box in `web/js/ui/about.js`.
 
@@ -507,9 +531,11 @@ from NetCDF climatologies.
 
 Not built yet, with the hooks already in place:
 
-- `aceprep ingest`: multi-year daily data → climatology, optional regridding,
-  optional interannual anomaly store `(lat, lon, year, 365)`.
-- The Interannual tab: the box-mean anomaly as a year × day image, composites.
+- `aceprep ingest`: multi-year daily data → climatology plus `interann/` in one
+  step, with optional regridding (today: make the climatology yourself, then
+  `aceprep build` and `aceprep interann`).
+- Interannual: a per-cell year-consistency map display (t across years of the
+  interval-minus-span anomaly), and composites by an index such as ENSO.
 - A large-collection tier on an object store, with a Zenodo snapshot and DOI.
 - An Editions page in Pro mode for choosing datasets per edition by checkbox.
 - Locked colour scales across tabs, wind vectors, animation, difference maps.

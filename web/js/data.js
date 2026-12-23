@@ -153,6 +153,43 @@ export class Dataset {
     return { lats, lons, block, latv, lonv };
   }
 
+  // Interannual data (catalog "interann" entry and <name>/interann/ arrays), if any.
+  get hasInterann() { return !!this.entry.interann; }
+
+  // cos(lat)-weighted box mean of each year's daily values, NaN-aware:
+  // {years: Int32Array(ny), rows: Float64Array(ny*365) (year-major, day 0 = Jan 1), ncells}
+  async boxInterann(box) {
+    if (!this.hasInterann) throw new Error(`no interannual data for ${this.name}`);
+    const { lats, lons } = this.boxCells(box);
+    if (!lats.length || !lons.length) throw new Error('the box contains no grid cells');
+    if (!this._iyears) this._iyears = this.array('interann/years').then((a) => a.get()).then((r) => Int32Array.from(r.data));
+    const a = await this.array('interann/data');
+    a.maxCache = 24;                               // chunks hold every day of every year: keep few
+    const years = await this._iyears, ny = years.length;
+    const [cy, cx, , cz] = a.chunks, per = ny * cz;
+    const tiles = new Map();
+    for (const j of lats) for (const i of lons) {
+      const key = `${Math.floor(j / cy)},${Math.floor(i / cx)}`;
+      if (!tiles.has(key)) tiles.set(key, []);
+      tiles.get(key).push([j, i]);
+    }
+    const num = new Float64Array(ny * NDAYS), den = new Float64Array(ny * NDAYS);
+    await Promise.all([...tiles.entries()].map(async ([key, cells]) => {
+      const [ty, tx] = key.split(',').map(Number);
+      const block = await a.chunk([ty, tx, 0, 0]);
+      for (const [j, i] of cells) {
+        const w = this.coslat[j], off = ((j - ty * cy) * cx + (i - tx * cx)) * per;
+        for (let k = 0; k < ny * NDAYS; k++) {
+          const v = block[off + k];
+          if (v === v) { num[k] += w * v; den[k] += w; }
+        }
+      }
+    }));
+    const rows = new Float64Array(ny * NDAYS);
+    for (let k = 0; k < rows.length; k++) rows[k] = den[k] ? num[k] / den[k] : NaN;
+    return { years, rows, ncells: lats.length * lons.length };
+  }
+
   // harmonic coefficients (5 x ncells) of the given cells
   async harmCells(lats, lons) {
     const h = await this.harm(), n = this.nlat * this.nlon, nc = lats.length * lons.length;

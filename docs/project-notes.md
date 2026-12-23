@@ -14,7 +14,7 @@ reference for the manuscript update and for picking the work up later.
 - **App**: plain ES modules with no build step and no framework, its own canvas drawing, data read from Zarr v3
   stores with a small built-in reader, heavy analysis in a Web Worker, and the whole view state in the URL.
 - **Layout**: one browser tab. Map at top left, time series and wavelet at top right, lower tabs (Lat–time, Lon–time,
-  EOF, and an Interannual stub), with draggable dividers. Comparisons use two browser tabs (**Open with…**).
+  EOF, Interannual), with draggable dividers. Comparisons use two browser tabs (**Open with…**).
 
 ## 2. Algorithm (identical in aceprep and the browser)
 
@@ -116,17 +116,17 @@ reference for the manuscript update and for picking the work up later.
 | 8. SLP maps, early vs middle summer | Start here 6 | Two intervals: 20 May–13 Jun and 4–28 Jul |
 | 9. SLP series, Gulf of Mexico and central Pacific | Start here 6, 7 | Series panels |
 | 10. Key West station data; 250 hPa u lat–time | (d) partly via the Lat–time tab | Station data are outside ACE |
-| 11. SACZ wet March, individual years | Start here 8 | (c–e) made offline from IMERG yearly files; the Interannual tab would make them interactive |
+| 11. SACZ wet March, individual years | Start here 8 | (c, d) can be made in the Interannual tab (Pro mode, precip.0.IMERG); (e) offline |
 | 12. January Thaw | Start here 9 | (a) is Marvin (1919), a scanned figure |
 
 ## 8. Open items
 
-- `aceprep ingest`: multi-year data → 365-day climatology, optional xESMF regridding, interannual store writer (the
-  format is defined; the writer is stubbed).
+- `aceprep ingest`: multi-year data → 365-day climatology plus interannual data in one step, optional xESMF
+  regridding (`aceprep interann` already writes the interannual data from yearly files).
 - Full tier on Source Cooperative plus a Zenodo DOI; an Editions page in Pro mode.
-- Interannual tab: a day × year matrix of box-mean anomalies (as in manuscript Fig. 11c, now made offline from the IMERG
-  yearly files). Requirements from Brian (Dec 2026): **daily** resolution, never forced to pentads; an **adjustable
-  running-mean smoothing** control for display only (1 = none; 11 days suits rainfall), computed continuously across
-  year boundaries; statistics on the unsmoothed daily values. Also: a per-cell year-consistency map (manuscript Fig. 11e:
-  t of interval-A minus interval-B anomaly across years) as a map display.
+- Interannual tab: **built** (Dec 2026). Daily data; display-only running-mean smoothing (continuous across year
+  boundaries); per-year bars (interval, or interval minus the span before/after) with a t-test and sign test across
+  years and a year range for out-of-sample tests. Only precip.0.IMERG has interannual data (local, 805 MB; not
+  published). Still to do: a per-cell year-consistency map display (manuscript Fig. 11e), ENSO composites, and a
+  decision on publishing a smaller interannual store (e.g. an Americas subset, or int16).
 - Manuscript update: the user guide (`docs/ACE-user-guide.md`) can serve as its supplement.

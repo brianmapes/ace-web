@@ -139,8 +139,23 @@ each button.</p>
     area-weighted pattern is positive overall.</li>
 </ul>
 <h3>Interannual</h3>
-<p>Reserved for day-of-year × year anomaly plots, which need multi-year data. It will work with datasets that
-include them, in Pro mode first.</p>
+<p>For datasets that carry each year's daily data (at present <b>precip.0.IMERG</b>, 1998–2024, in Pro mode): is a
+feature of the climatology repeated year after year, or the imprint of a few unusual years?</p>
+<ul>
+  <li><b>Image</b>: one row per year (top = first year), the box mean on the same time axis as the series panel.
+    <i>Field</i>: <i>HF</i> is each day minus the smooth climatological curve of the series panel (1 or 2 harmonics,
+    as chosen with <i>Fit</i>); <i>total</i> is the data themselves. With <i>year from</i> set to 1 Jul, rows run
+    July to June.</li>
+  <li><b>Smooth</b>: a centred running mean of 3–31 days, for display only. Rainfall varies so much from day to
+    day that a feature is easier to see after some smoothing; the bars and statistics always use the daily values.</li>
+  <li><b>Bars</b>, one per year: the mean over the interval, or the interval minus the equal span just before (or
+    after) it, e.g. March minus February. The dashed line is their mean. Above the bars: how many years are
+    positive, and a t-test of the bars across years (two-sided; each year counts once, so day-to-day persistence
+    does not inflate the significance). The toolbar line adds the sign test.</li>
+  <li><b>Years</b>: the years used for the statistics (others are drawn grey), e.g. only the years after the ones in
+    which a feature was first noticed, for an out-of-sample test.</li>
+  <li>Drag across the image to set the interval; shift-drag or the wheel zooms time, as in the series panel.</li>
+</ul>
 
 <h2 id="displays">Map displays</h2>
 <table>

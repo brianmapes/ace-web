@@ -18,10 +18,14 @@ export const DEFAULTS = {
   tfield: 'total',        // lat-time / lon-time field: 'total' | 'dev' (HF: data minus the harmonic fit)
   efield: 'dev',          // EOF field: 'dev' | 'total'
   emode: 1,               // EOF mode shown (1-3)
+  ifield: 'dev',          // Interannual field: 'dev' (data minus the climatological fit) | 'total'
+  ismooth: 1,             // Interannual display smoothing: running-mean width in days (1 = none)
+  icomp: 'zero',          // Interannual bars: 'zero' (interval mean) | 'before' | 'after' (interval minus that span)
+  iyears: null,           // Interannual years for the statistics [first, last]; null = all
 };
 
-const ARRAY_KEYS = new Set(['box', 'mapzoom', 'int', 'tszoom', 'band']);
-const NUM_KEYS = new Set(['lonc', 'pedge', 't0', 'nharm', 'sig', 'emode']);
+const ARRAY_KEYS = new Set(['box', 'mapzoom', 'int', 'tszoom', 'band', 'iyears']);
+const NUM_KEYS = new Set(['lonc', 'pedge', 't0', 'nharm', 'sig', 'emode', 'ismooth']);
 
 export function parseHash(hash) {
   const out = {};
